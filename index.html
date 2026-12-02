@@ -4,22 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#8c5c4a">
-  <meta name="description" content="Nara Sereyboth and Yim Somalin's wedding invitation">
   <title>Nara Sereyboth &amp; Yim Somalin — Wedding Invitation</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600&family=Moul&family=Moulpali&family=Cormorant+Garamond:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
-
   <style>
     :root {
       --accent: #8c5c4a;
       --deep: #392621;
-      --dark: #211917;
       --paper: #f7f0e5;
-      --gold: #d5b978;
-      --muted: #d8cabc;
-      --couple-photo: none; /* Later: url("couple.jpg") */
+      --gold: #d8bd7b;
+      --couple-photo: none; /* Later, change to: url("couple.jpg") */
       --khmer: "Kantumruy Pro", "Noto Sans Khmer", sans-serif;
       --moul: "Moul", "Kantumruy Pro", serif;
       --moulpali: "Moulpali", "Kantumruy Pro", serif;
@@ -27,28 +22,16 @@
     }
 
     * { box-sizing: border-box; }
-
-    html {
-      background: var(--dark);
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      color: var(--paper);
-      font-family: var(--khmer);
-    }
-
+    html, body { margin: 0; min-height: 100%; background: #211917; }
+    body { color: var(--paper); font-family: var(--khmer); }
     button, a { font: inherit; }
-
     button:focus-visible, a:focus-visible {
       outline: 3px solid var(--gold);
       outline-offset: 4px;
     }
-
     .hidden { display: none !important; }
 
-    .opening-screen {
+    .opening {
       position: relative;
       isolation: isolate;
       min-height: 100svh;
@@ -56,66 +39,58 @@
       place-items: center;
       overflow-x: hidden;
       overflow-y: auto;
-      padding: 28px 18px 48px;
+      padding: 28px 16px 42px;
       text-align: center;
       background-image:
-        linear-gradient(rgba(18,13,11,.70), rgba(18,13,11,.80)),
+        linear-gradient(rgba(22,15,13,.72), rgba(22,15,13,.82)),
         var(--couple-photo),
-        radial-gradient(ellipse at 50% 80%, rgba(211,183,119,.22), transparent 44%),
+        radial-gradient(ellipse at 50% 76%, rgba(216,189,123,.22), transparent 44%),
         linear-gradient(145deg, #211917, #49322c 52%, #261c19);
       background-position: center;
       background-size: cover;
       transition: opacity 1s ease, visibility 1s ease;
     }
 
-    .opening-screen::before,
-    .opening-screen::after {
+    .opening::before, .opening::after {
       content: "";
       position: absolute;
       z-index: -1;
-      width: min(80vw, 620px);
+      width: min(82vw, 700px);
       aspect-ratio: 1;
       border: 1px solid rgba(234,216,169,.13);
       border-radius: 50%;
-      transform: scaleY(.42) rotate(-28deg);
+      transform: scaleY(.4) rotate(-28deg);
       pointer-events: none;
     }
-
-    .opening-screen::after {
-      width: min(58vw, 460px);
-      transform: scaleY(.42) rotate(28deg);
+    .opening::after {
+      width: min(60vw, 500px);
+      transform: scaleY(.4) rotate(28deg);
     }
 
-    .opening-content {
-      width: min(100%, 720px);
-      position: relative;
-    }
-
+    .opening-content { width: min(100%, 760px); position: relative; }
     .heading-km {
-      margin: 0 auto 7px;
-      padding: .25em .1em;
+      margin: 0 auto 3px;
+      padding: .25em .12em;
       color: #ead8a9;
-      font: clamp(1rem, 4vw, 1.55rem)/2 var(--moul);
+      font: clamp(1rem, 4vw, 1.5rem)/2 var(--moul);
     }
-
     .heading-en {
-      margin: 0 auto;
+      margin: 0;
       color: #ead8a9;
-      font: clamp(1.3rem, 4vw, 1.8rem) "Pinyon Script", var(--serif);
+      font: clamp(1.3rem, 4vw, 1.9rem) "Pinyon Script", var(--serif);
     }
 
     .scene {
-      width: min(90vw, 500px);
-      margin: 28px auto 38px;
-      perspective: 1200px;
+      width: min(92vw, 650px);
+      margin: 24px auto 28px;
+      perspective: 1400px;
       touch-action: manipulation;
     }
-
-    .envelope-button {
+    .open-button {
       display: block;
-      position: relative;
-      width: min(88vw, 450px);
+      width: min(88vw, 620px);
       aspect-ratio: 1.06;
+      position: relative;
       margin: 0 auto;
       padding: 0;
       border: 0;
@@ -124,7 +99,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    .envelope-shell {
+    .envelope {
       position: absolute;
       inset: 0;
       display: block;
@@ -135,33 +110,39 @@
       transform-style: preserve-3d;
       transition: transform .22s ease, opacity .8s ease;
       will-change: transform;
-      filter: drop-shadow(0 24px 27px rgba(0,0,0,.4));
+      filter: drop-shadow(0 25px 28px rgba(0,0,0,.4));
     }
 
-    .env-back {
+    .envelope-back {
       position: absolute;
       inset: 2%;
-      display: block;
       overflow: hidden;
-      border: 1px solid rgba(255,235,188,.32);
-      border-radius: 7px;
+      border: 1px solid rgba(255,235,188,.45);
+      border-radius: 8px;
       background:
-        radial-gradient(ellipse at 28% 18%, rgba(255,255,255,.18), transparent 44%),
-        repeating-linear-gradient(12deg, rgba(255,255,255,.018) 0 1px, transparent 1px 4px),
-        linear-gradient(145deg, #a36d58, #8c5c4a 55%, #704638);
-      box-shadow: inset 0 0 22px rgba(57,35,27,.2);
+        radial-gradient(ellipse at 28% 16%, rgba(255,255,255,.19), transparent 43%),
+        repeating-linear-gradient(12deg, rgba(255,255,255,.028) 0 1px, transparent 1px 5px),
+        linear-gradient(145deg, #b17c65, #8c5c4a 56%, #704638);
+      box-shadow: inset 0 0 28px rgba(57,35,27,.24);
     }
-
-    .env-back::before {
+    .envelope-back::before {
       content: "";
       position: absolute;
       inset: 3%;
-      border: 1px solid rgba(232,205,152,.34);
-      border-radius: 4px;
+      border: 1px solid rgba(232,205,152,.48);
+      border-radius: 5px;
+      pointer-events: none;
+    }
+    .envelope-back::after {
+      content: "";
+      position: absolute;
+      inset: 5%;
+      border: 1px solid rgba(255,235,188,.16);
+      border-radius: 3px;
       pointer-events: none;
     }
 
-    .invite-card {
+    .inner-card {
       position: absolute;
       z-index: 2;
       top: 7%;
@@ -171,75 +152,56 @@
       display: grid;
       place-content: center;
       gap: 8px;
-      padding: 20px;
+      padding: 22px;
       color: var(--deep);
       background:
-        repeating-linear-gradient(0deg, rgba(128,95,63,.025) 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(0deg, rgba(128,95,63,.035) 0 1px, transparent 1px 4px),
         #fff8ea;
-      box-shadow: 0 4px 14px rgba(0,0,0,.22);
-      transition: transform 1.35s cubic-bezier(.2,.8,.2,1);
+      box-shadow: 0 4px 16px rgba(0,0,0,.25);
+      transition: transform 1.4s cubic-bezier(.2,.8,.2,1);
     }
-
-    .invite-card small {
+    .inner-card small {
       color: #806d60;
-      font: 500 .7rem var(--serif);
-      letter-spacing: .18em;
+      font: 500 .72rem var(--serif);
+      letter-spacing: .17em;
       text-transform: uppercase;
     }
-
-    .invite-card strong {
-      padding: .18em .1em .25em;
+    .inner-card strong {
+      padding: .2em .12em .3em;
       color: var(--accent);
-      font: clamp(1.1rem, 4vw, 1.5rem)/1.9 var(--moulpali);
+      font: clamp(1.3rem, 5vw, 2rem)/1.9 var(--moulpali);
     }
-
-    .invite-card .card-date {
+    .inner-card .date-small {
       color: #695346;
       font: 1rem var(--serif);
-      letter-spacing: .13em;
+      letter-spacing: .14em;
     }
 
-    .pocket {
+    .folds {
       position: absolute;
       z-index: 3;
       inset: 2%;
-      display: block;
       overflow: hidden;
-      border-radius: 7px;
-      background: linear-gradient(145deg, #9b6652, #79503f);
+      border-radius: 8px;
+      background: linear-gradient(145deg, #a16d57, #805341);
     }
-
-    .pocket::before {
+    .folds::before {
       content: "";
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(135deg, rgba(255,255,255,.17), transparent 43%),
-        linear-gradient(225deg, rgba(48,27,20,.16), transparent 45%);
-      clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+        linear-gradient(135deg, rgba(255,255,255,.2), transparent 44%),
+        linear-gradient(225deg, rgba(51,29,21,.18), transparent 44%);
+      clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
     }
-
-    .pocket::after {
+    .folds::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(30deg, #8c5c4a, #b17d62);
+      background: linear-gradient(35deg, #8c5c4a, #b17b60);
       clip-path: polygon(0 100%, 50% 48%, 100% 100%);
-      filter: drop-shadow(0 -4px 5px rgba(45,28,22,.22));
+      filter: drop-shadow(0 -5px 6px rgba(45,28,22,.28));
     }
-
-    .corner-flourish {
-      position: absolute;
-      z-index: 4;
-      bottom: 7%;
-      color: rgba(232,205,152,.68);
-      font: 2.2rem var(--serif);
-      text-shadow: 0 1px 3px rgba(40,22,17,.5);
-      pointer-events: none;
-    }
-
-    .corner-flourish.left { left: 7%; transform: rotate(-35deg); }
-    .corner-flourish.right { right: 7%; transform: scaleX(-1) rotate(-35deg); }
 
     .flap {
       position: absolute;
@@ -247,146 +209,166 @@
       top: 2%;
       left: 2%;
       width: 96%;
-      height: 61%;
-      display: block;
+      height: 62%;
       transform-origin: 50% 0;
       transform-style: preserve-3d;
-      transition: transform 1.3s cubic-bezier(.34,.04,.2,1);
+      transition: transform 1.35s cubic-bezier(.34,.04,.2,1);
     }
-
-    .flap-face, .flap-back {
+    .flap-face, .flap-lining {
       position: absolute;
       inset: 0;
       display: flex;
-      flex-direction: column;
-      align-items: center;
+      justify-content: center;
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       backface-visibility: hidden;
     }
-
     .flap-face {
-      padding: 6% 8% 0;
+      padding-top: 8%;
       color: #f1dfb0;
       background:
         radial-gradient(ellipse at 50% 18%, rgba(255,255,255,.2), transparent 50%),
-        repeating-linear-gradient(8deg, rgba(255,255,255,.025) 0 1px, transparent 1px 5px),
-        linear-gradient(145deg, #a36d58, #8c5c4a 62%, #714737);
+        repeating-linear-gradient(8deg, rgba(255,255,255,.027) 0 1px, transparent 1px 5px),
+        linear-gradient(145deg, #b17b63, #8c5c4a 62%, #714737);
       filter: drop-shadow(0 6px 7px rgba(37,22,17,.35));
     }
-
     .flap-face::before {
       content: "";
       position: absolute;
-      inset: 5% 6% 18%;
-      border: 1px solid rgba(236,211,160,.4);
+      inset: 5% 6% 16%;
+      border: 1px solid rgba(236,211,160,.45);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       pointer-events: none;
     }
-
-    .flap-back {
-      background: linear-gradient(145deg, #f0dfc7, #d9bea0);
+    .flap-lining {
+      background: linear-gradient(145deg, #f2e3cd, #d7bd9f);
       transform: rotateX(180deg);
     }
-
     .crest {
-      margin-top: 7%;
       color: #f1dfb0;
-      font-size: clamp(1rem, 3vw, 1.5rem);
+      font-size: clamp(1.1rem, 3vw, 1.7rem);
       line-height: 1;
       text-shadow: 0 2px 4px rgba(51,30,21,.5);
     }
 
-    .name-logo {
+    /* Kept outside the triangular clip-path so Khmer marks stay visible. */
+    .name-plaque {
+      position: absolute;
+      z-index: 6;
+      top: 27%;
+      left: 50%;
+      width: 92%;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: clamp(8px, 3vw, 18px);
-      margin-top: 5%;
-      padding: .2em .1em .35em;
-      color: #f2dfad;
-      font: clamp(2rem, 8vw, 3.5rem)/1.7 var(--moulpali);
-      text-shadow: 0 2px 5px rgba(43,25,17,.65), 0 0 9px rgba(238,206,133,.3);
+      gap: clamp(8px, 3vw, 24px);
+      padding: .35em .12em .45em;
+      color: #f6e5b2;
+      font: clamp(2.3rem, 8.5vw, 4.2rem)/2 var(--moulpali);
+      text-shadow:
+        0 1px 0 rgba(255,245,208,.65),
+        0 3px 2px rgba(49,28,20,.8),
+        0 0 10px rgba(234,205,135,.42);
+      white-space: nowrap;
+      pointer-events: none;
+      transform: translateX(-50%);
+    }
+    .name-plaque .heart {
+      color: #e8ca7c;
+      font: .64em var(--serif);
+      text-shadow: 0 2px 3px rgba(49,28,20,.8);
     }
 
-    .name-logo .join {
-      color: #e7c980;
-      font: .75em var(--serif);
-    }
-
-    .seal {
+    .corner {
       position: absolute;
-      z-index: 6;
-      top: 56%;
+      z-index: 4;
+      bottom: 8%;
+      color: #e5ca8c;
+      font: clamp(1.8rem, 5vw, 2.7rem) var(--serif);
+      text-shadow: 0 2px 4px rgba(49,28,20,.6);
+      pointer-events: none;
+    }
+    .corner.left { left: 7%; transform: rotate(-34deg); }
+    .corner.right { right: 7%; transform: scaleX(-1) rotate(-34deg); }
+
+    .wax-seal {
+      position: absolute;
+      z-index: 7;
+      top: 59%;
       left: 50%;
-      width: clamp(58px, 16vw, 82px);
+      width: clamp(66px, 14vw, 92px);
       aspect-ratio: 1;
       display: grid;
       place-items: center;
-      border: 2px solid rgba(255,239,190,.72);
-      border-radius: 46% 54% 50% 48%;
-      color: #f6e8c5;
+      border: 2px solid rgba(255,239,190,.78);
+      border-radius: 48% 52% 46% 54%;
+      color: #fff0c4;
       background:
-        radial-gradient(circle at 32% 27%, #e0c67e, #b28b4e 58%, #765532);
-      box-shadow: 0 5px 12px rgba(44,27,18,.45), inset 0 1px 5px rgba(255,248,216,.75);
-      font: 1.4rem var(--serif);
+        radial-gradient(circle at 32% 25%, #f0d98f, #c5a45d 55%, #8c6838);
+      box-shadow:
+        0 7px 15px rgba(44,27,18,.48),
+        inset 0 2px 5px rgba(255,248,216,.82),
+        inset 0 -5px 8px rgba(102,70,34,.28);
+      font: 1.55rem var(--serif);
       transform: translate(-50%,-50%);
-      transition: transform .5s ease, opacity .5s ease;
+      transition: opacity .5s ease, transform .5s ease;
     }
-
-    .seal::before {
+    .wax-seal::before {
       content: "";
       position: absolute;
       inset: 7px;
-      border: 1px solid rgba(255,242,206,.62);
+      border: 1px solid rgba(255,242,206,.7);
       border-radius: inherit;
     }
-
-    .mouse-glow {
+    .wax-seal::after {
+      content: "✥";
       position: absolute;
-      z-index: 7;
+      color: rgba(255,246,217,.82);
+      font-size: 1rem;
+    }
+
+    .shine {
+      position: absolute;
+      z-index: 8;
       inset: 2%;
-      border-radius: 7px;
+      border-radius: 8px;
       pointer-events: none;
-      background: radial-gradient(circle at var(--light-x,50%) var(--light-y,30%), rgba(255,242,206,.18), transparent 43%);
+      background: radial-gradient(circle at var(--light-x,50%) var(--light-y,25%), rgba(255,245,208,.22), transparent 42%);
       mix-blend-mode: screen;
     }
 
     .open-hint {
       margin: 0;
-      color: rgba(255,250,241,.78);
+      padding: .2em;
+      color: rgba(255,250,241,.8);
       font-size: .9rem;
       line-height: 1.9;
     }
 
-    .opening-screen.is-opening .seal {
-      animation: seal-lift .75s .1s ease forwards;
+    .opening.is-opening .wax-seal {
+      animation: seal-lift .7s .1s ease forwards;
     }
-
-    .opening-screen.is-opening .flap {
+    .opening.is-opening .flap {
       transform: rotateX(180deg);
-      transition-delay: .6s;
+      transition-delay: .55s;
     }
-
-    .opening-screen.flap-behind .flap { z-index: 1; }
-
-    .opening-screen.is-opening .invite-card {
-      transform: translateY(-94%) translateZ(28px);
-      transition-delay: 1.55s;
+    .opening.flap-behind .flap { z-index: 1; }
+    .opening.is-opening .inner-card {
+      transform: translateY(-92%) translateZ(28px);
+      transition-delay: 1.5s;
     }
-
-    .opening-screen.is-opening .envelope-shell {
+    .opening.is-opening .envelope {
       opacity: 0;
-      transform: translate3d(0, 38px, 0) scale(.92);
-      transition: transform .8s 3.15s, opacity .8s 3.15s;
+      transform: translate3d(0, 35px, 0) scale(.93);
+      transition: transform .8s 3.1s, opacity .8s 3.1s;
     }
 
     @keyframes seal-lift {
       0% { transform: translate(-50%,-50%) scale(1); }
-      45% { transform: translate(-50%,-66%) scale(1.1); }
-      100% { transform: translate(90%,-240%) rotate(28deg) scale(.65); opacity: 0; }
+      45% { transform: translate(-50%,-68%) scale(1.1); }
+      100% { transform: translate(85%,-230%) rotate(25deg) scale(.65); opacity: 0; }
     }
 
-    .opening-screen.is-gone {
+    .opening.is-gone {
       position: absolute;
       inset: 0;
       min-height: 0;
@@ -395,7 +377,7 @@
       pointer-events: none;
     }
 
-    .cover-screen {
+    .cover {
       position: absolute;
       inset: 0;
       min-height: 100svh;
@@ -403,57 +385,49 @@
       place-items: center;
       overflow-x: hidden;
       overflow-y: auto;
-      padding: 84px 25px 38px;
+      padding: 82px 24px 36px;
       text-align: center;
       opacity: 0;
       visibility: hidden;
       background-image:
         linear-gradient(rgba(30,21,18,.78), rgba(35,24,20,.84)),
         var(--couple-photo),
-        radial-gradient(ellipse at 50% 40%, rgba(211,183,119,.25), transparent 42%),
+        radial-gradient(ellipse at 50% 40%, rgba(211,183,119,.24), transparent 42%),
         linear-gradient(145deg, #241a18, #4b3029 55%, #2d201d);
       background-position: center;
       background-size: cover;
       transition: opacity 1s ease, visibility 1s ease;
     }
-
-    .cover-screen.is-visible {
+    .cover.is-visible {
       position: relative;
       opacity: 1;
       visibility: visible;
     }
-
-    .cover-screen::before, .cover-screen::after {
+    .cover::before, .cover::after {
       content: "";
       position: absolute;
       inset: 14px;
       border: 1px solid rgba(234,216,169,.28);
       pointer-events: none;
     }
-
-    .cover-screen::after {
-      inset: 21px;
-      border-color: rgba(234,216,169,.13);
-    }
+    .cover::after { inset: 21px; border-color: rgba(234,216,169,.13); }
 
     .topbar {
       position: absolute;
       z-index: 2;
-      top: 23px;
+      top: 22px;
       left: 28px;
       right: 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
-
     .mini-logo {
       color: #ead8a9;
-      font: .95rem/1.8 var(--moulpali);
+      font: .95rem/1.9 var(--moulpali);
       text-decoration: none;
     }
-
-    .language-button {
+    .language {
       padding: 7px 14px;
       border: 1px solid rgba(234,216,169,.55);
       border-radius: 999px;
@@ -461,93 +435,62 @@
       background: rgba(255,250,241,.08);
       cursor: pointer;
     }
-
     .cover-content {
       position: relative;
       z-index: 1;
       width: min(100%, 760px);
       margin: auto;
     }
-
-    .cover-km {
-      margin: 0 auto 8px;
+    .cover-title {
+      margin: 0 auto 10px;
       padding: .25em .1em;
       color: #ead8a9;
       font: clamp(.95rem, 3vw, 1.2rem)/2 var(--moul);
     }
-
-    .cover-en {
-      margin: 0 auto 15px;
-      color: var(--muted);
-      font: 500 .9rem var(--serif);
-      letter-spacing: .2em;
-      text-transform: uppercase;
-    }
-
-    .full-names-km {
+    .full-km {
       margin: 0 auto;
-      padding: .18em .12em .3em;
+      padding: .2em .12em .35em;
       color: #fff5df;
-      font: clamp(1.8rem, 7vw, 3.4rem)/1.9 var(--moulpali);
+      font: clamp(1.8rem, 7vw, 3.3rem)/1.9 var(--moulpali);
     }
-
-    .full-names-en {
-      margin: 4px auto 0;
+    .full-en {
+      margin: 5px auto 0;
       color: #fff5df;
       font: clamp(2rem, 8vw, 4rem)/1.25 "Pinyon Script", var(--serif);
     }
-
-    .romanized-names {
+    .romanized {
       margin: 7px auto 0;
-      color: var(--muted);
+      color: #d8cabc;
       font: 500 1rem var(--serif);
-      letter-spacing: .04em;
     }
-
     .rule {
-      width: 110px;
+      width: 112px;
       height: 1px;
       margin: 17px auto;
       background: linear-gradient(90deg, transparent, var(--gold), transparent);
     }
-
     .invite-line {
-      margin: 0 auto 15px;
+      margin: 0 auto 14px;
       color: #f7f0e5;
       font-size: .98rem;
       line-height: 2;
     }
-
     .date {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 13px;
-      margin: 3px auto 17px;
+      margin: 3px auto 16px;
       padding: 9px 17px;
       border-top: 1px solid rgba(234,216,169,.5);
       border-bottom: 1px solid rgba(234,216,169,.5);
       color: #fff5df;
       font-family: var(--serif);
     }
-
     .date-day { font-size: 2rem; }
     .date-month { font-size: .9rem; letter-spacing: .12em; text-transform: uppercase; }
-
-    .venue-label {
-      margin: 0 auto 6px;
-      color: var(--muted);
-      font-size: .83rem;
-    }
-
-    .venue {
-      max-width: 38em;
-      margin: 0 auto;
-      color: #fff5df;
-      font-size: .98rem;
-      line-height: 2;
-    }
-
+    .venue-label { margin: 0 auto 6px; color: #d8cabc; font-size: .83rem; }
+    .venue { max-width: 38em; margin: 0 auto; color: #fff5df; font-size: .98rem; line-height: 2; }
     .map-link {
       display: inline-block;
       margin-top: 11px;
@@ -558,39 +501,27 @@
       text-decoration: none;
       font-size: .85rem;
     }
-
-    .countdown {
-      margin: 21px auto 0;
-      color: var(--muted);
-      font-size: .85rem;
-      line-height: 1.8;
-    }
-
-    .countdown strong {
-      display: block;
-      color: #ead8a9;
-      font: 500 1.7rem var(--serif);
-    }
+    .countdown { margin: 20px auto 0; color: #d8cabc; font-size: .85rem; line-height: 1.8; }
+    .countdown strong { display: block; color: #ead8a9; font: 500 1.7rem var(--serif); }
+    .credit { margin-top: 24px; color: rgba(216,202,188,.6); font: .75rem var(--serif); }
+    .credit a { color: inherit; }
 
     @media (max-width: 520px) {
-      .opening-screen { padding-inline: 15px; }
-      .scene { width: 94vw; margin: 24px auto 30px; }
-      .envelope-button { width: min(88vw, 410px); }
-      .cover-screen { padding: 76px 25px 30px; }
-      .topbar { top: 18px; left: 27px; right: 27px; }
+      .opening { padding-inline: 12px; }
+      .scene { width: 96vw; margin: 22px auto 24px; }
+      .open-button { width: min(90vw, 440px); }
+      .name-plaque { top: 28%; font-size: clamp(2.25rem, 9vw, 3rem); }
+      .cover { padding: 76px 24px 30px; }
+      .topbar { top: 17px; left: 26px; right: 26px; }
       .rule { margin: 13px auto; }
-      .date { margin-bottom: 12px; }
-      .countdown { margin-top: 15px; }
+      .date { margin-bottom: 11px; }
+      .countdown { margin-top: 14px; }
     }
 
     @media (max-height: 650px) and (min-width: 521px) {
-      .opening-screen, .cover-screen { padding-top: 55px; padding-bottom: 24px; }
-      .scene { margin-block: 17px 22px; }
+      .opening, .cover { padding-top: 45px; padding-bottom: 22px; }
+      .scene { margin-block: 14px 18px; }
       .rule { margin-block: 11px; }
-    }
-
-    @media (hover: none) {
-      .envelope-shell { transition-duration: .35s; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -606,39 +537,39 @@
 
 <body>
   <main>
-    <section class="opening-screen" id="opening">
+    <section class="opening" id="opening">
       <div class="opening-content">
         <p class="heading-km">សិរីសួស្តីអាពាហ៍ពិពាហ៍</p>
         <p class="heading-en">The Wedding Invitation</p>
 
         <div class="scene" id="scene">
-          <button class="envelope-button" id="openButton" type="button"
+          <button class="open-button" id="openButton" type="button"
                   aria-label="បើកសំបុត្រអញ្ជើញ">
-            <span class="envelope-shell" id="envelope">
-              <span class="env-back" aria-hidden="true"></span>
+            <span class="envelope" id="envelope">
+              <span class="envelope-back" aria-hidden="true"></span>
 
-              <span class="invite-card" aria-hidden="true">
+              <span class="inner-card" aria-hidden="true">
                 <small>The wedding of</small>
-                <strong>បុត្រ <span class="join">♥</span> លីន</strong>
-                <span class="card-date">19 · 12 · 2026</span>
+                <strong>បុត្រ ♥ លីន</strong>
+                <span class="date-small">19 · 12 · 2026</span>
               </span>
 
-              <span class="pocket" aria-hidden="true"></span>
-              <span class="corner-flourish left" aria-hidden="true">❧</span>
-              <span class="corner-flourish right" aria-hidden="true">❧</span>
+              <span class="folds" aria-hidden="true"></span>
+              <span class="corner left" aria-hidden="true">❧</span>
+              <span class="corner right" aria-hidden="true">❧</span>
 
               <span class="flap" aria-hidden="true">
-                <span class="flap-face">
-                  <span class="crest">✥</span>
-                  <span class="name-logo">
-                    <span>បុត្រ</span><span class="join">♥</span><span>លីន</span>
-                  </span>
-                </span>
-                <span class="flap-back"></span>
+                <span class="flap-face"><span class="crest">✥</span></span>
+                <span class="flap-lining"></span>
               </span>
 
-              <span class="seal" aria-hidden="true">✥</span>
-              <span class="mouse-glow" aria-hidden="true"></span>
+              <!-- Separate from the clipped flap, so Khmer letters stay intact. -->
+              <span class="name-plaque" aria-hidden="true">
+                <span>បុត្រ</span><span class="heart">♥</span><span>លីន</span>
+              </span>
+
+              <span class="wax-seal" aria-hidden="true"></span>
+              <span class="shine" aria-hidden="true"></span>
             </span>
           </button>
         </div>
@@ -647,27 +578,22 @@
       </div>
     </section>
 
-    <section class="cover-screen" id="cover" aria-label="Wedding invitation cover">
+    <section class="cover" id="cover" aria-label="Wedding invitation cover">
       <header class="topbar">
         <a class="mini-logo km" href="#cover">បុត្រ &amp; លីន</a>
         <a class="mini-logo en hidden" href="#cover">Buth &amp; Lin</a>
-        <button class="language-button" id="languageButton" type="button">EN</button>
+        <button class="language" id="languageButton" type="button">EN</button>
       </header>
 
       <div class="cover-content">
-        <div class="crest" aria-hidden="true">✥</div>
+        <p class="cover-title km">សិរីសួស្តីអាពាហ៍ពិពាហ៍</p>
+        <p class="cover-title en hidden">The Wedding Invitation</p>
 
-        <p class="cover-km km">សិរីសួស្តីអាពាហ៍ពិពាហ៍</p>
-        <p class="cover-en km">The Wedding Invitation</p>
-        <p class="cover-km en hidden">The Wedding Invitation</p>
-        <p class="cover-en en hidden">With joyful hearts</p>
-
-        <h1 class="full-names-km km">ណារ៉ា សិរីបុត្រ <span style="color:#d5b978">♥</span> យឹម សុម៉ាលីន</h1>
-        <h1 class="full-names-en en hidden">Nara &amp; Somalin</h1>
-        <p class="romanized-names en hidden">Nara Sereyboth &amp; Yim Somalin</p>
+        <h1 class="full-km km">ណារ៉ា សិរីបុត្រ <span style="color:#d8bd7b">♥</span> យឹម សុម៉ាលីន</h1>
+        <h1 class="full-en en hidden">Nara &amp; Somalin</h1>
+        <p class="romanized en hidden">Nara Sereyboth &amp; Yim Somalin</p>
 
         <div class="rule" aria-hidden="true"></div>
-
         <p class="invite-line km">សូមគោរពអញ្ជើញចូលរួមក្នុងពិធីអាពាហ៍ពិពាហ៍របស់យើងខ្ញុំ</p>
         <p class="invite-line en hidden">You are warmly invited to celebrate our wedding.</p>
 
@@ -687,6 +613,8 @@
 
         <p class="countdown km">រាប់ថយក្រោយដល់ថ្ងៃមង្គល<strong id="daysKm">—</strong>ថ្ងៃ</p>
         <p class="countdown en hidden">Days until our wedding<strong id="daysEn">—</strong></p>
+
+        <p class="credit">Design inspired by <a href="https://somethphay.me" target="_blank" rel="noopener noreferrer">Someth Phay</a></p>
       </div>
     </section>
   </main>
@@ -708,10 +636,10 @@
       const x = (event.clientX - box.left) / box.width - 0.5;
       const y = (event.clientY - box.top) / box.height - 0.5;
 
-      envelope.style.setProperty("--tilt-x", `${-y * 9}deg`);
-      envelope.style.setProperty("--tilt-y", `${x * 12}deg`);
-      envelope.style.setProperty("--move-x", `${x * 8}px`);
-      envelope.style.setProperty("--move-y", `${y * 7}px`);
+      envelope.style.setProperty("--tilt-x", `${-y * 8}deg`);
+      envelope.style.setProperty("--tilt-y", `${x * 11}deg`);
+      envelope.style.setProperty("--move-x", `${x * 7}px`);
+      envelope.style.setProperty("--move-y", `${y * 6}px`);
       envelope.style.setProperty("--light-x", `${(x + 0.5) * 100}%`);
       envelope.style.setProperty("--light-y", `${(y + 0.5) * 100}%`);
     });
@@ -722,7 +650,7 @@
       envelope.style.setProperty("--move-x", "0px");
       envelope.style.setProperty("--move-y", "0px");
       envelope.style.setProperty("--light-x", "50%");
-      envelope.style.setProperty("--light-y", "30%");
+      envelope.style.setProperty("--light-y", "25%");
     });
 
     openButton.addEventListener("click", () => {
@@ -730,13 +658,13 @@
       opened = true;
       opening.classList.add("is-opening");
 
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      window.setTimeout(() => opening.classList.add("flap-behind"), reducedMotion ? 50 : 2100);
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.setTimeout(() => opening.classList.add("flap-behind"), reduced ? 50 : 2100);
       window.setTimeout(() => {
         opening.classList.add("is-gone");
         cover.classList.add("is-visible");
         window.scrollTo(0, 0);
-      }, reducedMotion ? 120 : 4700);
+      }, reduced ? 120 : 4700);
     });
 
     languageButton.addEventListener("click", () => {
@@ -761,6 +689,7 @@
     function updateCountdown() {
       const weddingDate = new Date("2026-12-19T00:00:00+07:00");
       const days = Math.max(0, Math.ceil((weddingDate.getTime() - Date.now()) / 86400000));
+
       document.getElementById("daysKm").textContent =
         String(days).replace(/[0-9]/g, digit => "០១២៣៤៥៦៧៨៩"[Number(digit)]);
       document.getElementById("daysEn").textContent = days;
