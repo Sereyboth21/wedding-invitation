@@ -1,504 +1,391 @@
 <!doctype html>
 <html lang="km">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#8c5c4a">
-  <title>បុត្រ &amp; លីន — Wedding Invitation</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Kantumruy+Pro:wght@300;400;500;600&family=Moul&family=Moulpali&family=Pinyon+Script&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8c5c4a">
+<meta name="description" content="Nara Sereyboth and Yim Somalin — wedding invitation, 19 December 2026.">
+<meta property="og:title" content="ណារ៉ា សិរីបុត្រ & យឹម សុម៉ាលីន">
+<meta property="og:description" content="Wedding invitation — 19 December 2026">
+<title>បុត្រ &amp; លីន — Wedding Invitation</title>
 
-  <style>
-    :root {
-      --accent: #8c5c4a;
-      --accent-dark: #51352b;
-      --gold: #d5b777;
-      --gold-light: #f1dfad;
-      --cream: #f7f0e5;
-      --dark: #191412;
-      --khmer: "Kantumruy Pro", "Noto Sans Khmer", sans-serif;
-      --moul: "Moul", "Kantumruy Pro", serif;
-      --moulpali: "Moulpali", "Kantumruy Pro", serif;
-      --serif: "Cormorant Garamond", Georgia, serif;
-    }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Kantumruy+Pro:wght@300;400;500;600&family=Moul&family=Moulpali&family=Pinyon+Script&display=swap" rel="stylesheet">
 
-    * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100%; background: var(--dark); }
-    body { color: var(--cream); font-family: var(--khmer); overflow-x: hidden; }
-    button, a { font: inherit; }
-    button:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
-    [hidden] { display: none !important; }
+<style>
+:root {
+  --accent:#8c5c4a;
+  --deep:#34231d;
+  --dark:#191412;
+  --paper:#f7f0e5;
+  --gold:#d5b777;
+  --gold-light:#f1dfad;
+  --khmer:"Kantumruy Pro","Noto Sans Khmer",sans-serif;
+  --moul:"Moul","Kantumruy Pro",serif;
+  --moulpali:"Moulpali","Kantumruy Pro",serif;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --couple-photo:none; /* Later: url("./couple.webp") */
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; background:var(--dark); }
+body { margin:0; color:var(--paper); background:var(--dark); font-family:var(--khmer); overflow-x:hidden; }
+button,a { font:inherit; }
+button:focus-visible,a:focus-visible { outline:3px solid var(--gold); outline-offset:4px; }
+[hidden] { display:none!important; }
+.km-copy { line-height:2; }
+.en-copy { font-family:var(--serif); }
+body[data-lang="km"] .en-copy { display:none!important; }
+body[data-lang="en"] .km-copy { display:none!important; }
 
-    .km-copy { line-height: 2; }
-    .en-copy { font-family: var(--serif); }
-    body[data-lang="km"] .en-copy { display: none !important; }
-    body[data-lang="en"] .km-copy { display: none !important; }
+.language-button {
+  padding:7px 13px;
+  border:1px solid rgba(235,216,173,.62);
+  border-radius:999px;
+  color:var(--paper);
+  background:rgba(25,19,16,.68);
+  cursor:pointer;
+}
+.site-header {
+  position:fixed;
+  z-index:30;
+  inset:0 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:max(12px,env(safe-area-inset-top)) clamp(16px,4vw,42px) 10px;
+  background:linear-gradient(rgba(20,15,13,.65),transparent);
+  transition:background .25s ease,backdrop-filter .25s ease;
+}
+.site-header.scrolled { background:rgba(25,19,16,.88); backdrop-filter:blur(12px); }
+.header-mark { color:var(--gold-light); font:1rem/1.8 var(--moulpali); text-decoration:none; }
 
-    .language-toggle {
-      position: fixed;
-      z-index: 30;
-      top: max(14px, env(safe-area-inset-top));
-      right: 18px;
-      padding: 7px 13px;
-      border: 1px solid rgba(235,216,173,.65);
-      border-radius: 999px;
-      color: var(--cream);
-      background: rgba(25,19,16,.65);
-      cursor: pointer;
-    }
+.opening {
+  min-height:100svh;
+  display:grid;
+  place-items:center;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding:28px 12px 45px;
+  text-align:center;
+  background:
+    linear-gradient(rgba(18,14,12,.78),rgba(18,14,12,.86)),
+    url("./paper-cream.png") center/420px repeat,
+    radial-gradient(ellipse at 50% 72%,rgba(213,183,119,.17),transparent 45%),
+    #1c1714;
+}
+.opening:before,.opening:after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:min(82vw,680px);
+  aspect-ratio:1;
+  border:1px solid rgba(235,216,169,.14);
+  border-radius:50%;
+  transform:scaleY(.39) rotate(-28deg);
+  pointer-events:none;
+}
+.opening:after { width:min(60vw,490px); transform:scaleY(.39) rotate(28deg); }
+.opening-content { width:min(100%,720px); }
+.opening-title-km {
+  margin:0 auto 3px;
+  padding:.3em .1em .38em;
+  color:var(--gold-light);
+  font:clamp(1rem,4vw,1.45rem)/2 var(--moul);
+}
+.opening-title-en {
+  margin:0;
+  color:var(--gold-light);
+  font:clamp(1.45rem,5vw,2.1rem) "Pinyon Script",var(--serif);
+}
+.scene { position:relative; width:min(92vw,620px); margin:24px auto; perspective:1450px; touch-action:manipulation; }
+.scene-shadow {
+  position:absolute;
+  left:9%; right:9%; bottom:-2%; height:10%;
+  border-radius:50%;
+  background:rgba(0,0,0,.68);
+  box-shadow:0 18px 26px rgba(0,0,0,.48);
+  transition:transform 1s ease,opacity 1s ease;
+}
+.open-button {
+  display:block;
+  position:relative;
+  width:min(88vw,570px);
+  aspect-ratio:1.06;
+  margin:auto;
+  padding:0;
+  border:0;
+  background:transparent;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.envelope {
+  position:absolute;
+  inset:0;
+  display:block;
+  transform:translate3d(var(--mx,0px),var(--my,0px),0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transform-style:preserve-3d;
+  transition:transform .24s ease,opacity 1s ease;
+  will-change:transform;
+}
+.envelope-back {
+  position:absolute;
+  z-index:1;
+  inset:2%;
+  border:1px solid rgba(248,225,175,.56);
+  border-radius:7px;
+  background:url("./paper-terracotta.png") center/340px repeat,var(--accent);
+  box-shadow:0 20px 30px rgba(0,0,0,.42),inset 0 0 24px rgba(48,28,22,.22);
+}
+.envelope-back:before {
+  content:"";
+  position:absolute;
+  inset:3%;
+  border:1px solid rgba(239,216,164,.48);
+  border-radius:4px;
+}
+.envelope-back:after {
+  content:"";
+  position:absolute;
+  inset:5%;
+  border:1px solid rgba(255,245,220,.15);
+  border-radius:3px;
+  box-shadow:inset 0 0 18px rgba(50,29,22,.1);
+}
+.invite-card {
+  position:absolute;
+  z-index:2;
+  top:6%; left:9%; right:9%; height:85%;
+  display:grid;
+  align-content:center;
+  justify-items:center;
+  gap:5px;
+  padding:16px;
+  color:var(--deep);
+  background:url("./paper-cream.png") center/330px repeat,var(--paper);
+  box-shadow:0 9px 17px rgba(0,0,0,.34),inset 0 0 19px rgba(105,75,48,.09);
+  transition:transform 1.7s cubic-bezier(.2,.8,.2,1);
+}
+.invite-card small { color:#806d60; font:500 .7rem var(--serif); letter-spacing:.12em; text-transform:uppercase; }
+.invite-card .mini-names {
+  padding:.36em .15em .48em;
+  color:var(--accent);
+  font:clamp(1.8rem,5vw,2.4rem)/2 var(--moulpali);
+}
+.invite-card time { color:#6b5145; font:1rem var(--serif); letter-spacing:.12em; }
 
-    .opening {
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      padding: max(22px, env(safe-area-inset-top)) 12px 42px;
-      text-align: center;
-      background:
-        linear-gradient(rgba(18,14,12,.82), rgba(18,14,12,.87)),
-        url("./paper-cream.png") center / 420px repeat,
-        radial-gradient(ellipse at 50% 72%, rgba(213,183,119,.17), transparent 46%),
-        #1c1714;
-      transition: opacity 1s ease, visibility 1s ease;
-    }
-    .opening::before, .opening::after {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      width: min(82vw, 680px);
-      aspect-ratio: 1;
-      border: 1px solid rgba(235,216,169,.13);
-      border-radius: 50%;
-      transform: scaleY(.39) rotate(-28deg);
-      pointer-events: none;
-    }
-    .opening::after {
-      width: min(60vw, 490px);
-      transform: scaleY(.39) rotate(28deg);
-    }
-    .opening-content { width: min(100%, 720px); }
-    .opening-title-km {
-      margin: 0 auto 3px;
-      padding: .3em .1em .38em;
-      color: var(--gold-light);
-      font: clamp(1rem,4vw,1.45rem)/2 var(--moul);
-    }
-    .opening-title-en {
-      margin: 0;
-      color: var(--gold-light);
-      font: clamp(1.45rem,5vw,2.1rem) "Pinyon Script", var(--serif);
-    }
+.fold-shadow,.fold-panel {
+  position:absolute; inset:2%; display:block; pointer-events:none;
+}
+.fold-shadow { z-index:3; background:rgba(0,0,0,.39); transform:translateY(8px); }
+.fold-panel {
+  z-index:4;
+  background:url("./paper-terracotta.png") center/340px repeat,var(--accent);
+  box-shadow:inset 0 1px 0 rgba(255,241,205,.24);
+}
+.fold-shadow.left,.fold-panel.left { clip-path:polygon(0 0,52% 51%,0 100%); }
+.fold-shadow.right,.fold-panel.right { clip-path:polygon(100% 0,48% 51%,100% 100%); }
+.fold-shadow.bottom,.fold-panel.bottom { clip-path:polygon(0 100%,50% 48%,100% 100%); }
+.fold-panel.bottom { z-index:5; }
 
-    .stage {
-      position: relative;
-      width: min(92vw, 620px);
-      margin: 25px auto;
-      perspective: 1450px;
-      touch-action: manipulation;
-    }
-    .ground-shadow {
-      position: absolute;
-      left: 9%;
-      right: 9%;
-      bottom: -2%;
-      height: 10%;
-      border-radius: 50%;
-      background: rgba(0,0,0,.72);
-      box-shadow: 0 18px 26px rgba(0,0,0,.48);
-      transition: transform 1s ease, opacity 1s ease;
-    }
-    .open-button {
-      display: block;
-      position: relative;
-      width: min(88vw, 570px);
-      aspect-ratio: 1.06;
-      margin: auto;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-    }
+.flap {
+  position:absolute;
+  z-index:6;
+  top:2%; left:2%; width:96%; height:63%;
+  transform-origin:50% 0;
+  transform-style:preserve-3d;
+  transition:transform 1.6s cubic-bezier(.35,.04,.2,1);
+}
+.flap-shadow {
+  position:absolute;
+  z-index:-1;
+  inset:6px -1px -8px;
+  background:rgba(0,0,0,.43);
+  clip-path:polygon(0 0,100% 0,100% 70%,96% 70%,92% 82%,88% 70%,84% 70%,80% 82%,
+    76% 70%,72% 70%,68% 82%,64% 70%,60% 70%,56% 82%,52% 70%,48% 70%,44% 82%,
+    40% 70%,36% 70%,32% 82%,28% 70%,24% 70%,20% 82%,16% 70%,12% 70%,8% 82%,4% 70%,0 70%);
+  transform:translateY(8px);
+}
+.flap-front,.flap-lining {
+  position:absolute;
+  inset:0;
+  backface-visibility:hidden;
+  clip-path:polygon(0 0,100% 0,100% 70%,96% 70%,92% 82%,88% 70%,84% 70%,80% 82%,
+    76% 70%,72% 70%,68% 82%,64% 70%,60% 70%,56% 82%,52% 70%,48% 70%,44% 82%,
+    40% 70%,36% 70%,32% 82%,28% 70%,24% 70%,20% 82%,16% 70%,12% 70%,8% 82%,4% 70%,0 70%);
+}
+.flap-front {
+  background:url("./paper-terracotta.png") center/340px repeat,var(--accent);
+  box-shadow:inset 0 0 19px rgba(52,29,21,.25);
+}
+.flap-lining { background:url("./paper-lining.png") center/340px repeat,#eee2cf; transform:rotateX(180deg); }
 
-    /* 3D parent has no filter; each paper layer carries its own shadow. */
-    .envelope {
-      position: absolute;
-      inset: 0;
-      display: block;
-      transform:
-        translate3d(var(--move-x,0px),var(--move-y,0px),0)
-        rotateX(var(--tilt-x,0deg))
-        rotateY(var(--tilt-y,0deg));
-      transform-style: preserve-3d;
-      transition: transform .24s ease, opacity 1s ease;
-      will-change: transform;
-    }
-    .back-panel {
-      position: absolute;
-      z-index: 1;
-      inset: 2%;
-      border: 1px solid rgba(248,225,175,.56);
-      border-radius: 7px;
-      background: url("./paper-terracotta.png") center / 340px repeat, var(--accent);
-      box-shadow: 0 20px 30px rgba(0,0,0,.42), inset 0 0 24px rgba(48,28,22,.22);
-    }
-    .back-panel::before {
-      content: "";
-      position: absolute;
-      inset: 3%;
-      border: 1px solid rgba(239,216,164,.48);
-      border-radius: 4px;
-      pointer-events: none;
-    }
-    .back-panel::after {
-      content: "";
-      position: absolute;
-      inset: 5%;
-      border: 1px solid rgba(255,245,220,.15);
-      border-radius: 3px;
-      box-shadow: inset 0 0 18px rgba(50,29,22,.1);
-      pointer-events: none;
-    }
+.name-mark {
+  position:relative;
+  width:min(96%,500px);
+  margin:auto;
+  padding:.38em .18em .52em;
+  overflow:visible;
+  text-align:center;
+  pointer-events:none;
+}
+.flap-mark {
+  position:absolute;
+  z-index:8;
+  top:4%;
+  left:50%;
+  width:96%;
+  transform:translateX(-50%);
+}
+.cover-mark { margin:0 auto 10px; }
+.mark-crest { display:block; width:clamp(32px,6vw,46px); height:auto; margin:0 auto -2px; overflow:visible; }
+.mark-row {
+  display:grid;
+  grid-template-columns:1fr minmax(55px,.75fr) 1fr;
+  align-items:center;
+  min-height:clamp(78px,19vw,120px);
+  overflow:visible;
+}
+.mark-name {
+  display:inline-block;
+  padding:.42em .18em .54em;
+  overflow:visible;
+  color:#f4e2b0;
+  background:linear-gradient(105deg,#987243 0%,#f5e5b9 24%,#b58d51 47%,#fff2c8 62%,#a77b42 82%,#ead29a 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  font:clamp(2rem,7.7vw,3.65rem)/2.1 var(--moulpali);
+  white-space:nowrap;
+}
+.mark-groom { justify-self:start; animation:name-left .8s .15s ease both; }
+.mark-bride { justify-self:end; animation:name-right .85s .45s ease both; }
+.mark-bridge { position:relative; display:block; height:58px; overflow:visible; }
+.mark-flourish { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+.mark-flourish path { fill:none; stroke:url(#foil); stroke-width:2.2; stroke-linecap:round; stroke-dasharray:420; stroke-dashoffset:420; }
+.name-mark .mark-flourish path { animation:draw-mark 1.25s .45s ease forwards; }
+.mark-heart {
+  position:absolute;
+  top:47%; left:50%;
+  color:#f3d895;
+  font:1rem var(--serif);
+  opacity:0;
+  transform:translate(-50%,-50%) scale(.35);
+  animation:heart-pop .55s 1s cubic-bezier(.2,1.6,.4,1) forwards;
+}
+.mark-butterfly {
+  position:absolute;
+  top:0; right:0;
+  width:24px; height:20px;
+  opacity:0;
+  animation:butterfly-in .9s .85s ease forwards;
+}
+@keyframes name-left { from {opacity:0;transform:translateX(-12px)} to {opacity:1;transform:translateX(0)} }
+@keyframes name-right { from {opacity:0;transform:translateX(12px)} to {opacity:1;transform:translateX(0)} }
+@keyframes draw-mark { to {stroke-dashoffset:0} }
+@keyframes heart-pop {
+  65% {opacity:1;transform:translate(-50%,-50%) scale(1.3)}
+  100% {opacity:1;transform:translate(-50%,-50%) scale(1)}
+}
+@keyframes butterfly-in {
+  from {opacity:0;transform:translate(12px,7px) rotate(-12deg)}
+  to {opacity:1;transform:translate(0,0) rotate(0)}
+}
+.flap-mark .mark-row { min-height:clamp(72px,16vw,100px); }
+.flap-mark .mark-name { font-size:clamp(1.85rem,7vw,3.25rem); }
 
-    .inner-card {
-      position: absolute;
-      z-index: 2;
-      top: 6%;
-      left: 9%;
-      right: 9%;
-      height: 85%;
-      display: grid;
-      align-content: center;
-      justify-items: center;
-      gap: 6px;
-      padding: 18px;
-      color: var(--accent-dark);
-      background: url("./paper-cream.png") center / 330px repeat, var(--cream);
-      box-shadow: 0 9px 17px rgba(0,0,0,.34), inset 0 0 19px rgba(105,75,48,.09);
-      transition: transform 1.7s cubic-bezier(.2,.8,.2,1);
-    }
-    .inner-card small {
-      color: #806d60;
-      font: 500 .7rem var(--serif);
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-    .inner-card .mini-name {
-      padding: .35em .15em .45em;
-      color: var(--accent);
-      font: clamp(1.65rem,5vw,2.25rem)/2 var(--moulpali);
-    }
-    .inner-card .card-date { color: #6b5145; font: 1rem var(--serif); letter-spacing: .12em; }
+.wax {
+  position:absolute;
+  z-index:10;
+  top:58%; left:50%;
+  width:clamp(72px,15vw,106px);
+  height:auto;
+  overflow:visible;
+  transform:translate(-50%,-50%);
+  transition:transform .6s ease,opacity .6s ease;
+}
+.wax .body { fill:url(#waxGold); stroke:#89643b; stroke-width:2.2; }
+.wax .shine { fill:url(#specular); }
+.wax .emboss { fill:none; stroke:rgba(255,244,205,.9); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+.mouse-light {
+  position:absolute; z-index:11; inset:2%; pointer-events:none;
+  background:radial-gradient(circle at var(--lx,50%) var(--ly,25%),rgba(255,245,210,.2),transparent 40%);
+  mix-blend-mode:screen;
+}
 
-    /* Three folded pocket panels, each with a matching offset shadow. */
-    .fold-shadow, .fold-panel {
-      position: absolute;
-      inset: 2%;
-      display: block;
-      pointer-events: none;
-    }
-    .fold-shadow {
-      z-index: 3;
-      background: rgba(0,0,0,.39);
-      transform: translateY(8px);
-    }
-    .fold-panel {
-      z-index: 4;
-      background: url("./paper-terracotta.png") center / 340px repeat, var(--accent);
-      box-shadow: inset 0 1px 0 rgba(255,241,205,.24);
-    }
-    .fold-shadow.left, .fold-panel.left { clip-path: polygon(0 0,52% 51%,0 100%); }
-    .fold-shadow.right, .fold-panel.right { clip-path: polygon(100% 0,48% 51%,100% 100%); }
-    .fold-shadow.bottom, .fold-panel.bottom { clip-path: polygon(0 100%,50% 48%,100% 100%); }
-    .fold-panel.bottom { z-index: 5; }
+.opening.seal-pressed .wax { transform:translate(-50%,-50%) scale(.84); }
+.opening.seal-lifted .wax { opacity:0; transform:translate(100%,-220%) rotate(24deg) scale(.66); }
+.opening.flap-open .flap { transform:rotateX(180deg); }
+.opening.flap-behind .flap { z-index:1; }
+.opening.card-out .inner-card { z-index:12; transform:translateY(-76%) rotate(-2deg) translateZ(42px) scale(1.05); }
+.opening.envelope-away .envelope { opacity:0; transform:translate3d(0,65px,0) scale(.92); transition:transform 1s ease,opacity 1s ease; }
+.opening.envelope-away .ground-shadow { opacity:0; transform:scale(.72); }
+.opening.fade-away { opacity:0; visibility:hidden; pointer-events:none; }
 
-    /* Scalloped flap. Its HTML name logo is a separate, unclipped layer. */
-    .flap {
-      position: absolute;
-      z-index: 6;
-      top: 2%;
-      left: 2%;
-      width: 96%;
-      height: 63%;
-      transform-origin: 50% 0;
-      transform-style: preserve-3d;
-      transition: transform 1.6s cubic-bezier(.35,.04,.2,1);
-    }
-    .flap-shadow {
-      position: absolute;
-      z-index: -1;
-      inset: 6px -1px -8px;
-      background: rgba(0,0,0,.43);
-      clip-path: polygon(0 0,100% 0,100% 70%,96% 70%,92% 82%,88% 70%,84% 70%,80% 82%,
-        76% 70%,72% 70%,68% 82%,64% 70%,60% 70%,56% 82%,52% 70%,48% 70%,44% 82%,
-        40% 70%,36% 70%,32% 82%,28% 70%,24% 70%,20% 82%,16% 70%,12% 70%,8% 82%,4% 70%,0 70%);
-      transform: translateY(8px);
-    }
-    .flap-front, .flap-lining {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      clip-path: polygon(0 0,100% 0,100% 70%,96% 70%,92% 82%,88% 70%,84% 70%,80% 82%,
-        76% 70%,72% 70%,68% 82%,64% 70%,60% 70%,56% 82%,52% 70%,48% 70%,44% 82%,
-        40% 70%,36% 70%,32% 82%,28% 70%,24% 70%,20% 82%,16% 70%,12% 70%,8% 82%,4% 70%,0 70%);
-    }
-    .flap-front {
-      display: grid;
-      justify-items: center;
-      align-content: start;
-      padding-top: 3%;
-      background: url("./paper-terracotta.png") center / 340px repeat, var(--accent);
-      box-shadow: inset 0 0 19px rgba(52,29,21,.25);
-    }
-    .flap-lining {
-      background: url("./paper-lining.png") center / 340px repeat, #eee2cf;
-      transform: rotateX(180deg);
-    }
-
-    /* Reusable logo: small original crest, calligraphic Khmer names, flourish, heart, butterfly. */
-    .name-mark {
-      width: min(96%, 510px);
-      margin: auto;
-      padding: .36em .18em .5em;
-      overflow: visible;
-      pointer-events: none;
-      text-align: center;
-    }
-    .flap-mark {
-      position: absolute;
-      z-index: 3;
-      top: 4%;
-      left: 50%;
-      width: 96%;
-      transform: translateX(-50%);
-    }
-    .cover-mark { margin: 4px auto 12px; }
-    .logo-crest {
-      display: block;
-      width: clamp(33px,6vw,48px);
-      height: auto;
-      margin: 0 auto 0;
-      overflow: visible;
-    }
-    .logo-row {
-      position: relative;
-      display: grid;
-      grid-template-columns: 1fr minmax(55px,.72fr) 1fr;
-      align-items: center;
-      min-height: clamp(76px,18vw,116px);
-      overflow: visible;
-    }
-    .logo-name {
-      display: inline-block;
-      padding: .4em .18em .52em;
-      overflow: visible;
-      color: #f4e2b0;
-      background: linear-gradient(105deg,#987243 0%,#f5e5b9 24%,#b58d51 47%,#fff2c8 62%,#a77b42 82%,#ead29a 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      font: clamp(2.05rem,7.7vw,3.65rem)/2.1 var(--moulpali);
-      text-shadow: 0 2px 3px rgba(38,21,14,.44);
-      white-space: nowrap;
-    }
-    .logo-groom { justify-self: start; transform: rotate(-1.5deg) translateY(-4px); }
-    .logo-bride { justify-self: end; transform: rotate(1.5deg) translateY(4px); }
-    .logo-bridge { position: relative; display: block; height: 60px; overflow: visible; }
-    .logo-flourish { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-    .logo-flourish path {
-      fill: none; stroke: url(#foil); stroke-width: 2.2; stroke-linecap: round;
-      stroke-dasharray: 380; stroke-dashoffset: 380;
-    }
-    .logo-heart {
-      position: absolute;
-      left: 50%;
-      top: 47%;
-      color: #f1d895;
-      font: 1rem var(--serif);
-      transform: translate(-50%,-50%) scale(.35);
-      opacity: 0;
-    }
-    .logo-butterfly {
-      position: absolute;
-      right: 0;
-      top: 1px;
-      width: 24px;
-      height: 20px;
-      opacity: 0;
-    }
-    .name-mark .logo-name { animation: name-arrive .8s ease both; }
-    .name-mark .logo-groom { animation-delay: .15s; }
-    .name-mark .logo-bride { animation-delay: .55s; }
-    .name-mark .logo-flourish path { animation: draw-flourish 1.2s .45s ease forwards; }
-    .name-mark .logo-heart { animation: heart-pop .55s 1s cubic-bezier(.2,1.6,.4,1) forwards; }
-    .name-mark .logo-butterfly { animation: butterfly-in 1s .9s ease forwards; }
-
-    @keyframes name-arrive {
-      from { opacity: 0; transform: translateX(-12px) translateY(3px); }
-      to { opacity: 1; transform: translateX(0) translateY(0); }
-    }
-    .logo-bride { animation-name: name-arrive-right !important; }
-    @keyframes name-arrive-right {
-      from { opacity: 0; transform: translateX(12px) translateY(5px); }
-      to { opacity: 1; transform: rotate(1.5deg) translateY(4px); }
-    }
-    @keyframes draw-flourish { to { stroke-dashoffset: 0; } }
-    @keyframes heart-pop {
-      65% { transform: translate(-50%,-50%) scale(1.3); opacity: 1; }
-      100% { transform: translate(-50%,-50%) scale(1); opacity: 1; }
-    }
-    @keyframes butterfly-in {
-      from { opacity: 0; transform: translate(12px,7px) rotate(-12deg); }
-      to { opacity: 1; transform: translate(0,0) rotate(0); }
-    }
-
-    .wax {
-      position: absolute;
-      z-index: 9;
-      top: 58%;
-      left: 50%;
-      width: clamp(72px,15vw,106px);
-      height: auto;
-      overflow: visible;
-      transform: translate(-50%,-50%);
-      transition: transform .6s ease, opacity .6s ease;
-    }
-    .wax .body { fill: url(#waxGold); stroke: #89643b; stroke-width: 2.2; }
-    .wax .shine { fill: url(#specular); }
-    .wax .emboss { fill:none; stroke:rgba(255,244,205,.9); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
-
-    .stage-light {
-      position: absolute;
-      z-index: 10;
-      inset: 2%;
-      pointer-events: none;
-      background: radial-gradient(circle at var(--lx,50%) var(--ly,25%),rgba(255,245,210,.2),transparent 40%);
-      mix-blend-mode: screen;
-    }
-
-    .opening.seal-pressed .wax { transform: translate(-50%,-50%) scale(.84); }
-    .opening.seal-lifted .wax { opacity:0; transform:translate(100%,-220%) rotate(24deg) scale(.66); }
-    .opening.flap-open .flap { transform:rotateX(180deg); }
-    .opening.flap-behind .flap { z-index:1; }
-    .opening.card-out .inner-card { z-index:12; transform:translateY(-76%) rotate(-2deg) translateZ(42px) scale(1.05); }
-    .opening.envelope-away .envelope { opacity:0; transform:translate3d(0,65px,0) scale(.92); transition:transform 1s ease,opacity 1s ease; }
-    .opening.envelope-away .ground-shadow { opacity:0; transform:scale(.72); }
-    .opening.fade-away { opacity:0; visibility:hidden; pointer-events:none; }
-
-    .cover {
-      min-height:100svh;
-      display:grid;
-      place-items:center;
-      position:relative;
-      overflow:hidden;
-      padding:78px 22px 32px;
-      text-align:center;
-      background:
-        linear-gradient(rgba(23,17,14,.83),rgba(23,17,14,.88)),
-        url("./paper-cream.png") center/420px repeat,
-        #1b1512;
-      opacity:0;
-      transition:opacity 1s ease;
-    }
-    .cover.visible { opacity:1; }
-    .cover::before,.cover::after {
-      content:""; position:absolute; inset:14px; border:1px solid rgba(232,208,155,.28); pointer-events:none;
-    }
-    .cover::after { inset:21px; border-color:rgba(232,208,155,.12); }
-    .cover-content { position:relative; z-index:1; width:min(100%,780px); }
-    .cover-topmark {
-      position:absolute; top:20px; left:25px; color:var(--gold-light);
-      font: .95rem/1.8 var(--moulpali);
-    }
-    .cover-crest { display:block; width:clamp(48px,9vw,72px); margin:0 auto 6px; }
-    .cover-title-km {
-      margin:0 auto 5px; padding:.3em .1em .4em; color:var(--gold-light);
-      font:clamp(.95rem,3vw,1.2rem)/2 var(--moul);
-    }
-    .cover-title-en {
-      margin:0 auto 4px; color:var(--gold-light);
-      font:clamp(1.7rem,5vw,2.6rem) "Pinyon Script",var(--serif);
-    }
-    .cover-full-km {
-      margin:2px auto 0; padding:.35em .15em .45em; color:var(--cream);
-      font:clamp(1.15rem,3.5vw,1.65rem)/2 var(--moulpali);
-    }
-    .cover-full-en {
-      margin:4px auto 0; color:rgba(247,240,229,.85);
-      font:clamp(1.45rem,4vw,2.2rem) "Pinyon Script",var(--serif);
-    }
-    .cover-invite { margin:12px auto; color:var(--cream); font-size:.95rem; line-height:2; }
-    .date-segments {
-      display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
-      max-width:620px; margin:15px auto 12px;
-      border-block:1px solid rgba(216,189,123,.5);
-    }
-    .date-cell { padding:8px 5px; }
-    .date-cell + .date-cell { border-left:1px solid rgba(216,189,123,.3); }
-    .date-cell small { display:block; color:rgba(247,240,229,.67); font-size:.74rem; line-height:1.8; }
-    .date-cell strong { display:block; color:#fff1cf; font:1.05rem/1.8 var(--serif); }
-    .cover-lunar { margin:6px auto 9px; color:rgba(247,240,229,.75); font-size:.82rem; line-height:1.9; }
-    .cover-venue { margin:0 auto; color:#fff1cf; font-size:.95rem; line-height:2; }
-    .cover-map {
-      display:inline-flex; align-items:center; justify-content:center;
-      min-height:40px; margin-top:12px; padding:8px 16px;
-      border:1px solid rgba(232,208,155,.65); border-radius:999px;
-      color:var(--cream); background:rgba(35,25,20,.48); text-decoration:none; font-size:.85rem;
-    }
-    .cover-scroll { margin:17px auto 0; color:rgba(247,240,229,.62); font:.75rem var(--serif); letter-spacing:.14em; }
-    .cover-scroll span { display:block; color:var(--gold); font-size:1.35rem; animation: bob 2s ease-in-out infinite; }
-    @keyframes bob { 50% { transform:translateY(5px); } }
-
-    @media (max-width: 520px) {
-      .opening { padding-inline:8px; }
-      .stage { width:96vw; margin-block:20px 22px; }
-      .open-button { width:91vw; }
-      .flap-logo { top:4%; }
-      .logo-row { grid-template-columns:1fr 52px 1fr; }
-      .logo-name { font-size:clamp(1.75rem,7.8vw,2.55rem); }
-      .logo-bridge { height:48px; }
-      .cover { padding:74px 18px 26px; }
-      .cover-topmark { top:15px; left:20px; font-size:.82rem; }
-      .date-cell { padding-inline:2px; }
-      .date-cell strong { font-size:.91rem; }
-      .date-cell small { font-size:.66rem; }
-    }
-    @media (max-height:620px) and (min-width:521px) {
-      .opening { padding-block:12px 18px; }
-      .stage { margin-block:13px 16px; }
-      .cover { padding-block:58px 20px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *,*::before,*::after {
-        scroll-behavior:auto!important;
-        animation-duration:.01ms!important;
-        animation-iteration-count:1!important;
-        transition-duration:.01ms!important;
-      }
-      .logo-flourish path { stroke-dashoffset:0; }
-      .logo-heart,.logo-butterfly { opacity:1; transform:none; }
-    }
-  </style>
+.cover {
+  min-height:100svh;
+  display:grid;
+  place-items:center;
+  position:relative;
+  overflow:hidden;
+  padding:80px 22px 34px;
+  text-align:center;
+  background:linear-gradient(rgba(23,17,14,.83),rgba(23,17,14,.88)),url("./paper-cream.png") center/420px repeat,#1b1512;
+  opacity:0;
+  transition:opacity 1s ease;
+}
+.cover.visible { opacity:1; }
+.cover::before,.cover::after { content:""; position:absolute; inset:14px; border:1px solid rgba(232,208,155,.28); pointer-events:none; }
+.cover::after { inset:21px; border-color:rgba(232,208,155,.12); }
+.cover-content { position:relative; z-index:1; width:min(100%,780px); }
+.cover-topbar { position:absolute; top:18px; left:25px; color:var(--gold-light); font:.92rem/1.8 var(--moulpali); }
+.cover-crest { display:block; width:clamp(48px,9vw,72px); margin:0 auto 4px; }
+.cover-title { margin:0 auto 5px; padding:.3em .1em .4em; color:var(--gold-light); font:clamp(.95rem,3vw,1.2rem)/2 var(--moul); }
+.cover-script { margin:0 auto 5px; color:var(--gold-light); font:clamp(1.7rem,5vw,2.6rem) "Pinyon Script",var(--serif); }
+.cover-full-km { margin:4px auto 0; padding:.3em .14em .4em; color:var(--cream); font:clamp(1.15rem,3.5vw,1.65rem)/2 var(--moulpali); }
+.cover-full-en { margin:3px auto 0; color:rgba(247,240,229,.85); font:clamp(1.45rem,4vw,2.2rem) "Pinyon Script",var(--serif); }
+.cover-invite { margin:10px auto; color:var(--cream); font-size:.93rem; line-height:2; }
+.date-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); max-width:620px; margin:13px auto 10px; border-block:1px solid rgba(216,189,123,.5); }
+.date-cell { padding:7px 4px; }
+.date-cell + .date-cell { border-left:1px solid rgba(216,189,123,.3); }
+.date-cell small { display:block; color:rgba(247,240,229,.67); font-size:.7rem; line-height:1.8; }
+.date-cell strong { display:block; color:#fff1cf; font:1rem/1.8 var(--serif); }
+.lunar { margin:5px auto 8px; color:rgba(247,240,229,.75); font-size:.82rem; line-height:1.9; }
+.venue { margin:0 auto; color:#fff1cf; font-size:.95rem; line-height:2; }
+.map-link { display:inline-flex; align-items:center; min-height:40px; margin-top:11px; padding:8px 16px; border:1px solid rgba(232,208,155,.65); border-radius:999px; color:var(--cream); background:rgba(35,25,20,.48); text-decoration:none; font-size:.84rem; }
+@media(max-width:380px) {
+  .mark-row { grid-template-columns:1fr 48px 1fr; }
+  .mark-name { font-size:clamp(1.72rem,7.4vw,2.25rem); }
+  .mark-bridge { height:48px; }
+}
+@media(max-width:520px) {
+  .opening { padding-inline:8px; }
+  .stage { width:96vw; margin-block:20px 22px; }
+  .open-button { width:91vw; }
+  .flap-mark { top:4%; }
+  .cover { padding:72px 18px 26px; }
+  .cover-topbar { top:14px; left:20px; }
+  .date-cell strong { font-size:.9rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
+  .mark-flourish path { stroke-dashoffset:0; }
+  .mark-heart,.mark-butterfly { opacity:1; transform:none; }
+}
+</style>
 </head>
-
 <body data-lang="km">
 <svg aria-hidden="true" style="position:absolute;width:0;height:0">
   <defs>
     <linearGradient id="foil" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#927045"/>
-      <stop offset=".22" stop-color="#f3dfaa"/>
-      <stop offset=".47" stop-color="#b38b50"/>
-      <stop offset=".7" stop-color="#fff1c0"/>
+      <stop offset="0" stop-color="#927045"/><stop offset=".22" stop-color="#f3dfaa"/>
+      <stop offset=".47" stop-color="#b38b50"/><stop offset=".7" stop-color="#fff1c0"/>
       <stop offset="1" stop-color="#9f7746"/>
     </linearGradient>
     <radialGradient id="waxGold" cx=".32" cy=".25" r=".8">
-      <stop offset="0" stop-color="#f5e2a2"/>
-      <stop offset=".32" stop-color="#d6b564"/>
-      <stop offset=".72" stop-color="#a87f41"/>
-      <stop offset="1" stop-color="#71512f"/>
+      <stop offset="0" stop-color="#f5e2a2"/><stop offset=".32" stop-color="#d6b564"/>
+      <stop offset=".72" stop-color="#a87f41"/><stop offset="1" stop-color="#71512f"/>
     </radialGradient>
     <radialGradient id="specular" cx=".3" cy=".18" r=".58">
       <stop offset="0" stop-color="#fff8db" stop-opacity=".92"/>
@@ -514,7 +401,6 @@
   <div class="opening-content">
     <p class="opening-title-km km-copy">សិរីសួស្តីអាពាហ៍ពិពាហ៍</p>
     <p class="opening-title-en en-copy">The Wedding Invitation</p>
-
     <div class="stage" id="stage">
       <span class="ground-shadow" aria-hidden="true"></span>
       <button class="open-button" id="openButton" type="button" aria-label="បើកសំបុត្រអញ្ជើញ">
@@ -523,201 +409,292 @@
           <span class="inner-card" aria-hidden="true">
             <small>The wedding of</small>
             <div class="name-mark mini-mark" aria-hidden="true">
-              <svg class="logo-crest" viewBox="0 0 100 60">
-                <path d="M50 56C40 39 27 38 21 22c12 4 22 12 28 25C46 28 48 14 50 5c5 14 7 27 2 42 8-13 16-21 28-25-7 16-20 17-30 34Z"
-                  fill="none" stroke="url(#foil)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <div class="logo-row">
-                <span class="logo-name logo-groom">បុត្រ</span>
-                <span class="logo-bridge">
-                  <svg class="logo-flourish" viewBox="0 0 240 70">
-                    <path d="M4 48C44 12 72 15 112 37c26 14 55 13 78-8 17-15 31-14 45-10"
-                      fill="none" stroke="url(#foil)" stroke-width="2.2" stroke-linecap="round"/>
-                  </svg>
-                  <span class="logo-heart">♥</span>
-                  <svg class="logo-butterfly" viewBox="0 0 48 38">
-                    <path d="M23 19C14 3 3 6 5 15c1 5 8 6 18 5Zm2 0C34 3 45 6 43 15c-1 5-8 6-18 5ZM24 18v14"
-                      fill="none" stroke="url(#foil)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </span>
-                <span class="logo-name logo-bride">លីន</span>
-              </div>
+              <svg class="mark-crest" viewBox="0 0 100 60"><path d="M50 56C40 39 27 38 21 22c12 4 22 12 28 25C46 28 48 14 50 5c5 14 7 27 2 42 8-13 16-21 28-25-7 16-20 17-30 34Z" fill="none" stroke="url(#foil)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div class="mark-row"><span class="logo-name logo-groom">បុត្រ</span><span class="logo-bridge"><svg class="logo-flourish" viewBox="0 0 240 70"><path d="M4 48C44 12 72 15 112 37c26 14 55 13 78-8 17-15 31-14 45-10" fill="none" stroke="url(#foil)" stroke-width="2.2" stroke-linecap="round"/></svg><span class="logo-heart">♥</span></span><span class="logo-name logo-bride">លីន</span></div>
             </div>
             <span class="card-date">19 · 12 · 2026</span>
           </span>
 
-          <span class="fold-shadow left" aria-hidden="true"></span><span class="fold-panel left" aria-hidden="true"></span>
-          <span class="fold-shadow right" aria-hidden="true"></span><span class="fold-panel right" aria-hidden="true"></span>
-          <span class="fold-shadow bottom" aria-hidden="true"></span><span class="fold-panel bottom" aria-hidden="true"></span>
+          <span class="fold-shadow left"></span><span class="fold-panel left"></span>
+          <span class="fold-shadow right"></span><span class="fold-panel right"></span>
+          <span class="fold-shadow bottom"></span><span class="fold-panel bottom"></span>
 
-          <span class="flap" aria-hidden="true">
+          <span class="flap">
             <span class="flap-shadow"></span>
             <span class="flap-front"></span>
             <span class="flap-lining"></span>
-            <div class="name-mark flap-logo">
-              <svg class="logo-crest" viewBox="0 0 100 60">
-                <path d="M50 56C40 39 27 38 21 22c12 4 22 12 28 25C46 28 48 14 50 5c5 14 7 27 2 42 8-13 16-21 28-25-7 16-20 17-30 34Z"
-                  fill="none" stroke="url(#foil)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <div class="logo-row">
+            <div class="name-mark flap-mark" aria-hidden="true">
+              <svg class="mark-crest" viewBox="0 0 100 60"><path d="M50 56C40 39 27 38 21 22c12 4 22 12 28 25C46 28 48 14 50 5c5 14 7 27 2 42 8-13 16-21 28-25-7 16-20 17-30 34Z" fill="none" stroke="url(#foil)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div class="mark-row">
                 <span class="logo-name logo-groom">បុត្រ</span>
                 <span class="logo-bridge">
-                  <svg class="logo-flourish" viewBox="0 0 240 70">
-                    <path d="M4 48C44 12 72 15 112 37c26 14 55 13 78-8 17-15 31-14 45-10"
-                      fill="none" stroke="url(#foil)" stroke-width="2.2" stroke-linecap="round"/>
-                  </svg>
+                  <svg class="logo-flourish" viewBox="0 0 240 70"><path d="M4 48C44 12 72 15 112 37c26 14 55 13 78-8 17-15 31-14 45-10" fill="none" stroke="url(#foil)" stroke-width="2.2" stroke-linecap="round"/></svg>
                   <span class="logo-heart">♥</span>
-                  <svg class="logo-butterfly" viewBox="0 0 48 38">
-                    <path d="M23 19C14 3 3 6 5 15c1 5 8 6 18 5Zm2 0C34 3 45 6 43 15c-1 5-8 6-18 5ZM24 18v14"
-                      fill="none" stroke="url(#foil)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
+                  <svg class="logo-butterfly" viewBox="0 0 48 38"><path d="M23 19C14 3 3 6 5 15c1 5 8 6 18 5Zm2 0C34 3 45 6 43 15c-1 5-8 6-18 5ZM24 18v14" fill="none" stroke="url(#foil)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </span>
                 <span class="logo-name logo-bride">លីន</span>
               </div>
             </div>
           </span>
 
-          <svg class="wax" viewBox="0 0 120 120" role="presentation">
+          <svg class="wax" viewBox="0 0 120 120" aria-hidden="true">
             <path class="body" d="M60 6 C68 4 74 11 81 12 C90 13 98 11 103 18 C109 25 105 33 109 41 C113 49 120 54 117 63 C114 72 106 74 103 82 C100 91 101 99 94 104 C86 110 78 105 69 109 C61 113 55 120 47 116 C39 112 38 104 30 100 C22 96 13 97 9 89 C5 81 11 73 8 65 C5 56 0 50 4 42 C8 34 17 33 21 25 C25 17 25 9 34 6 C42 3 49 10 57 8 C58 8 59 7 60 6Z"/>
             <path class="shine" d="M24 25 C34 12 53 10 66 15 C52 17 43 24 35 36 C29 44 25 43 22 39 C19 35 20 30 24 25Z"/>
             <path class="emboss" d="M60 31 L65 49 L84 49 L69 60 L75 79 L60 68 L45 79 L51 60 L36 49 L55 49 Z"/>
           </svg>
-          <span class="mouse-light" aria-hidden="true"></span>
+          <span class="stage-light"></span>
         </span>
       </button>
     </div>
-
     <p class="hint km-copy">ប៉ះ ឬ ចុចលើស្រោមសំបុត្រ ដើម្បីបើក</p>
     <p class="hint en-copy">Tap or click the envelope to open</p>
   </div>
 </section>
 
-<section class="cover" id="cover" hidden>
-  <header class="cover-topbar">
-    <div class="top-short-logo km-copy">បុត្រ <span>♥</span> លីន</div>
-    <div class="top-short-logo en-copy">Buth <span>♥</span> Lin</div>
+<main class="site" id="site" hidden>
+  <header class="site-header" id="siteHeader">
+    <span class="header-mark km-copy">បុត្រ ♥ លីន</span>
+    <span class="header-mark en-copy">Buth ♥ Lin</span>
   </header>
 
-  <svg class="cover-corner" viewBox="0 0 150 150" aria-hidden="true">
-    <path d="M7 142 C8 95 17 60 48 35 C68 19 91 13 136 8 M12 112 C35 107 53 92 58 68 C62 48 53 34 42 27 M27 140 C46 125 68 120 91 126 M50 72 C76 72 95 59 105 39 M80 31 C93 31 103 24 111 14"
-      fill="none" stroke="url(#foil)" stroke-width="2.2" stroke-linecap="round"/>
-    <path d="M32 48 C19 42 18 32 20 23 C31 28 37 36 32 48 M58 68 C75 55 86 54 97 57 C88 69 74 74 58 68 M50 104 C47 89 54 80 62 74 C67 88 64 99 50 104"
-      fill="none" stroke="url(#foil)" stroke-width="1.7" stroke-linecap="round"/>
-  </svg>
-
-  <div class="cover-content">
-    <div class="name-mark cover-mark">
-      <svg class="logo-crest" viewBox="0 0 100 60" aria-hidden="true">
-        <path d="M50 56C40 39 27 38 21 22c12 4 22 12 28 25C46 28 48 14 50 5c5 14 7 27 2 42 8-13 16-21 28-25-7 16-20 17-30 34Z"
-          fill="none" stroke="url(#foil)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <svg class="hero-crest" viewBox="0 0 140 100" aria-hidden="true">
+        <path d="M70 86 C56 60 36 58 26 35 C43 39 56 48 67 68 C60 38 65 18 70 8 C76 29 80 48 73 68 C85 47 99 39 116 35 C106 58 85 61 70 86Z" fill="none" stroke="url(#foil)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M70 78 C51 68 44 58 39 48 M70 77 C88 65 99 56 104 46 M70 69 L70 24" fill="none" stroke="url(#foil)" stroke-width="1.5" stroke-linecap="round"/>
       </svg>
-      <div class="logo-row">
-        <span class="logo-name logo-groom">បុត្រ</span>
-        <span class="logo-bridge">
-          <svg class="logo-flourish" viewBox="0 0 240 70">
-            <path d="M4 48C44 12 72 15 112 37c26 14 55 13 78-8 17-15 31-14 45-10"
-              fill="none" stroke="url(#foil)" stroke-width="2.2" stroke-linecap="round"/>
-          </svg>
-          <span class="logo-heart">♥</span>
-          <svg class="logo-butterfly" viewBox="0 0 48 38">
-            <path d="M23 19C14 3 3 6 5 15c1 5 8 6 18 5Zm2 0C34 3 45 6 43 15c-1 5-8 6-18 5ZM24 18v14"
-              fill="none" stroke="url(#foil)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </span>
-        <span class="logo-name logo-bride">លីន</span>
+      <p class="hero-title km-copy">សិរីសួស្តីអាពាហ៍ពិពាហ៍</p>
+      <p class="hero-script en-copy">The Wedding Invitation</p>
+
+      <div class="name-mark hero-mark km-copy">
+        <svg class="mark-crest" viewBox="0 0 100 60"><path d="M50 56C40 39 27 38 21 22c12 4 22 12 28 25C46 28 48 14 50 5c5 14 7 27 2 42 8-13 16-21 28-25-7 16-20 17-30 34Z" fill="none" stroke="url(#foil)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="mark-row"><span class="logo-name logo-groom">បុត្រ</span><span class="logo-bridge"><svg class="logo-flourish" viewBox="0 0 240 70"><path d="M4 48C44 12 72 15 112 37c26 14 55 13 78-8 17-15 31-14 45-10" fill="none" stroke="url(#foil)" stroke-width="2.2" stroke-linecap="round"/></svg><span class="logo-heart">♥</span><svg class="logo-butterfly" viewBox="0 0 48 38"><path d="M23 19C14 3 3 6 5 15c1 5 8 6 18 5Zm2 0C34 3 45 6 43 15c-1 5-8 6-18 5ZM24 18v14" fill="none" stroke="url(#foil)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="logo-name logo-bride">លីន</span></div>
       </div>
+      <p class="hero-full-km km-copy">ណារ៉ា សិរីបុត្រ <span>♥</span> យឹម សុម៉ាលីន</p>
+      <p class="hero-full-en en-copy">Nara Sereyboth &amp; Yim Somalin</p>
+
+      <div class="hero-rule"></div>
+      <p class="hero-invite km-copy">សូមគោរពអញ្ជើញចូលរួមក្នុងពិធីអាពាហ៍ពិពាហ៍របស់យើងខ្ញុំ</p>
+      <p class="hero-invite en-copy">You are warmly invited to celebrate our wedding.</p>
+
+      <div class="date-grid km-copy">
+        <div><small>ថ្ងៃ</small><strong>សៅរ៍</strong></div><div><small>ទី</small><strong>១៩</strong></div>
+        <div><small>ខែ</small><strong>ធ្នូ</strong></div><div><small>ឆ្នាំ</small><strong>២០២៦</strong></div>
+      </div>
+      <div class="date-grid en-copy">
+        <div><small>DAY</small><strong>Saturday</strong></div><div><small>DATE</small><strong>19</strong></div>
+        <div><small>MONTH</small><strong>December</strong></div><div><small>YEAR</small><strong>2026</strong></div>
+      </div>
+      <p class="lunar km-copy">ថ្ងៃសៅរ៍ ១០កើត ខែមិគសិរ ឆ្នាំមមី អដ្ឋស័ក ព.ស.២៥៧០</p>
+      <p class="lunar en-copy">Khmer lunar date: 10 Kheut of Mikasir, Year of the Horse, B.E. 2570</p>
+      <p class="venue">មជ្ឈមណ្ឌលមង្គលសេដ្ឋាច័ន្ទ (អាគារ B + C)</p>
+      <p class="hero-scroll km-copy">រំកិលចុះក្រោម <span>⌄</span></p>
+      <p class="hero-scroll en-copy">Scroll to explore <span>⌄</span></p>
     </div>
+  </section>
 
-    <p class="cover-title km-copy">សិរីសួស្តីអាពាហ៍ពិពាហ៍</p>
-    <p class="cover-script en-copy">The Wedding Invitation</p>
-    <p class="cover-full-km km-copy">ណារ៉ា សិរីបុត្រ <span>♥</span> យឹម សុម៉ាលីន</p>
-    <p class="cover-full-en en-copy">Nara Sereyboth &amp; Yim Somalin</p>
-
-    <div class="gold-rule"></div>
-    <p class="invite km-copy">សូមគោរពអញ្ជើញចូលរួមក្នុងពិធីអាពាហ៍ពិពាហ៍របស់យើងខ្ញុំ</p>
-    <p class="invite en-copy">You are warmly invited to celebrate our wedding.</p>
-
-    <div class="date-grid km-copy">
-      <div><small>ថ្ងៃ</small><strong>សៅរ៍</strong></div>
-      <div><small>ទី</small><strong>១៩</strong></div>
-      <div><small>ខែ</small><strong>ធ្នូ</strong></div>
-      <div><small>ឆ្នាំ</small><strong>២០២៦</strong></div>
+  <section class="story">
+    <div class="story-inner">
+      <p class="section-title km-copy">សូមគោរពអញ្ជើញ</p>
+      <p class="section-title en-copy">With joyful hearts</p>
+      <p class="story-text km-copy">យើងខ្ញុំសូមគោរពអញ្ជើញលោកអ្នកចូលរួមអបអរសាទរថ្ងៃដ៏ពិសេសនេះ។</p>
+      <p class="story-text en-copy">We would be delighted to celebrate this special day with you.</p>
     </div>
-    <div class="date-grid en-copy">
-      <div><small>DAY</small><strong>Saturday</strong></div>
-      <div><small>DATE</small><strong>19</strong></div>
-      <div><small>MONTH</small><strong>December</strong></div>
-      <div><small>YEAR</small><strong>2026</strong></div>
-    </div>
+  </section>
 
-    <p class="lunar km-copy">ថ្ងៃសៅរ៍ ១០កើត ខែមិគសិរ ឆ្នាំមមី អដ្ឋស័ក ព.ស.២៥៧០</p>
-    <p class="lunar en-copy">Khmer lunar date: 10 Kheut of Mikasir, Year of the Horse, B.E. 2570</p>
+  <section class="countdown">
+    <p class="section-title km-copy">រាប់ថយក្រោយដល់ថ្ងៃមង្គល</p>
+    <p class="section-title en-copy">Counting down to our wedding</p>
+    <div class="count-units">
+      <div><strong id="days">—</strong><small class="km-copy">ថ្ងៃ</small><small class="en-copy">days</small></div>
+      <div><strong id="hours">—</strong><small class="km-copy">ម៉ោង</small><small class="en-copy">hours</small></div>
+      <div><strong id="minutes">—</strong><small class="km-copy">នាទី</small><small class="en-copy">minutes</small></div>
+    </div>
+  </section>
+
+  <section class="programme">
+    <p class="section-title km-copy">កម្មវិធី</p>
+    <p class="section-title en-copy">Programme</p>
+    <div class="timeline">
+      <div class="event"><time>06:30</time><span class="km-copy">ហែជំនូន</span><span class="en-copy">Gift procession · ហែជំនូន</span></div>
+    </div>
+  </section>
+
+  <section class="water-section" id="water">
+    <p class="section-title km-copy">ពន្លឺនៃពរជ័យ</p>
+    <p class="section-title en-copy">A moment of blessing</p>
+    <p class="lunar km-copy">ប៉ះលើផ្ទៃទឹក ដើម្បីបញ្ចេញរលកពន្លឺ</p>
+    <p class="lunar en-copy">Touch the water to send a ripple of light.</p>
+    <div class="water" id="waterSurface" tabindex="0" role="button" aria-label="Touch the water to create a ripple">
+      <svg class="lotus" viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M60 99C33 82 23 63 35 42c7 14 16 23 25 27-5-21 1-37 10-53 9 16 15 32 10 53 9-4 18-13 25-27 12 21 2 40-25 57Z" fill="none" stroke="url(#foil)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M25 100c20-8 50-8 70 0M39 110c13-4 29-4 42 0" fill="none" stroke="url(#foil)" stroke-width="1.5"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="venue-section" id="venue">
+    <p class="section-title km-copy">ទីតាំងពិធី</p>
+    <p class="section-title en-copy">Wedding venue</p>
     <p class="venue">មជ្ឈមណ្ឌលមង្គលសេដ្ឋាច័ន្ទ (អាគារ B + C)</p>
-    <a class="map-link" href="https://maps.google.com/?q=10.5982314,103.5520886" target="_blank" rel="noopener noreferrer">
-      <span class="km-copy">បើកផែនទី ↗</span><span class="en-copy">Open Google Maps ↗</span>
-    </a>
-  </div>
-</section>
+    <div class="map-frame"><iframe title="Wedding venue map" loading="lazy" src="https://maps.google.com/maps?q=10.5982314,103.5520886&z=16&output=embed"></iframe></div>
+    <div class="actions">
+      <a class="outline-button" href="https://maps.google.com/?q=10.5982314,103.5520886" target="_blank" rel="noopener noreferrer">Open Google Maps ↗</a>
+      <button class="outline-button" id="calendarButton" type="button">Save to calendar</button>
+    </div>
+  </section>
+
+  <section class="optional-section" id="photoSections" hidden>
+    <!-- Photo story, candlelight photo, and gallery appear once your own photos are added. -->
+  </section>
+  <section class="optional-section" id="giftSection" hidden>
+    <!-- Gift QR appears once you add your own QR images. -->
+  </section>
+
+  <section class="thanks">
+    <p class="thanks-title km-copy">សូមអរគុណ</p>
+    <p class="thanks-title en-copy">Thank you</p>
+    <p class="story-text km-copy">សូមអរគុណដែលបានចូលរួមជាមួយយើងខ្ញុំក្នុងថ្ងៃដ៏ពិសេសនេះ។</p>
+    <p class="story-text en-copy">Thank you for sharing this special day with us.</p>
+    <div class="share-actions">
+      <a class="outline-button" id="telegramShare" target="_blank" rel="noopener noreferrer">Telegram</a>
+      <button class="outline-button" id="shareButton" type="button">Share</button>
+      <button class="outline-button" id="copyButton" type="button">Copy link</button>
+    </div>
+  </section>
+</main>
 
 <script>
-  const opening = document.getElementById("opening");
-  const cover = document.getElementById("cover");
-  const stage = document.getElementById("stage");
-  const envelope = document.getElementById("envelope");
   const openButton = document.getElementById("openButton");
-  const languageButton = document.getElementById("languageButton");
+  const opening = document.getElementById("opening");
+  const site = document.getElementById("site");
+  const envelope = document.getElementById("envelope");
+  const stage = document.getElementById("stage");
   let opened = false;
+
+  const weddingDate = new Date("2026-12-19T00:00:00+07:00");
+  const venue = "មជ្ឈមណ្ឌលមង្គលសេដ្ឋាច័ន្ទ (អាគារ B + C)";
+  const mapUrl = "https://maps.google.com/?q=10.5982314,103.5520886";
 
   stage.addEventListener("pointermove", event => {
     if (event.pointerType !== "mouse" || opened) return;
     const rect = stage.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width - .5;
     const y = (event.clientY - rect.top) / rect.height - .5;
-    envelope.style.setProperty("--move-x", `${x * 6}px`);
-    envelope.style.setProperty("--move-y", `${y * 5}px`);
-    envelope.style.setProperty("--tilt-x", `${-y * 7}deg`);
-    envelope.style.setProperty("--tilt-y", `${x * 10}deg`);
-    envelope.style.setProperty("--light-x", `${(x + .5) * 100}%`);
-    envelope.style.setProperty("--light-y", `${(y + .5) * 100}%`);
+    envelope.style.setProperty("--mx", `${x * 6}px`);
+    envelope.style.setProperty("--my", `${y * 5}px`);
+    envelope.style.setProperty("--rx", `${-y * 7}deg`);
+    envelope.style.setProperty("--ry", `${x * 10}deg`);
+    envelope.style.setProperty("--lx", `${(x + .5) * 100}%`);
+    envelope.style.setProperty("--ly", `${(y + .5) * 100}%`);
   });
+
   stage.addEventListener("pointerleave", () => {
-    ["--move-x","--move-y","--tilt-x","--tilt-y"].forEach(name =>
-      envelope.style.setProperty(name, "0")
-    );
-    envelope.style.setProperty("--light-x", "50%");
-    envelope.style.setProperty("--light-y", "25%");
+    ["--mx","--my","--rx","--ry"].forEach(key => envelope.style.setProperty(key,"0"));
+    envelope.style.setProperty("--lx","50%");
+    envelope.style.setProperty("--ly","25%");
   });
 
   openButton.addEventListener("click", () => {
     if (opened) return;
     opened = true;
     openButton.disabled = true;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const t = reduced
-      ? {lift:50,flap:80,card:110,behind:130,away:160,cover:220}
-      : {lift:520,flap:950,card:2050,behind:2550,away:4300,cover:5500};
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const times = reduce
+      ? {lift:50,flap:80,card:110,behind:130,away:160,show:220}
+      : {lift:520,flap:950,card:2050,behind:2550,away:4300,show:5500};
 
     opening.classList.add("seal-pressed");
-    setTimeout(() => opening.classList.add("seal-lifted"), t.lift);
-    setTimeout(() => opening.classList.add("flap-open"), t.flap);
-    setTimeout(() => opening.classList.add("card-out"), t.card);
-    setTimeout(() => opening.classList.add("flap-behind"), t.behind);
-    setTimeout(() => opening.classList.add("envelope-away"), t.away);
+    setTimeout(() => opening.classList.add("seal-lifted"), times.lift);
+    setTimeout(() => opening.classList.add("flap-open"), times.flap);
+    setTimeout(() => opening.classList.add("card-out"), times.card);
+    setTimeout(() => opening.classList.add("flap-behind"), times.behind);
+    setTimeout(() => opening.classList.add("envelope-away"), times.away);
     setTimeout(() => {
-      opening.classList.add("fade-away");
-      setTimeout(() => {
-        opening.hidden = true;
-        cover.hidden = false;
-        requestAnimationFrame(() => cover.classList.add("visible"));
-      }, reduced ? 25 : 850);
-    }, t.cover);
+      opening.hidden = true;
+      site.hidden = false;
+      requestAnimationFrame(() => site.classList.add("ready"));
+      document.body.classList.add("opened");
+    }, times.show);
   });
 
+  const languageButton = document.getElementById("languageButton");
   languageButton.addEventListener("click", () => {
     const lang = document.body.dataset.lang === "km" ? "en" : "km";
     document.body.dataset.lang = lang;
     document.documentElement.lang = lang;
     languageButton.textContent = lang === "km" ? "EN" : "ខ្មែរ";
+    updateCountdown();
+  });
+
+  const toKhmerDigits = value => String(value).replace(/[0-9]/g, digit => "០១២៣៤៥៦៧៨៩"[Number(digit)]);
+  function updateCountdown() {
+    const left = Math.max(0, weddingDate.getTime() - Date.now());
+    const days = Math.floor(left / 86400000);
+    const hours = Math.floor(left % 86400000 / 3600000);
+    const minutes = Math.floor(left % 3600000 / 60000);
+    const km = document.body.dataset.lang === "km";
+    document.getElementById("days").textContent = km ? toKhmerDigits(days) : days;
+    document.getElementById("hours").textContent = km ? toKhmerDigits(hours) : hours;
+    document.getElementById("minutes").textContent = km ? toKhmerDigits(minutes) : minutes;
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 60000);
+
+  const header = document.getElementById("siteHeader");
+  addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 32), {passive:true});
+
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, {threshold:.12});
+  document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+  const water = document.getElementById("waterSurface");
+  water.addEventListener("pointerdown", event => {
+    const rect = water.getBoundingClientRect();
+    const ripple = document.createElement("span");
+    ripple.className = "ripple";
+    ripple.style.left = `${event.clientX - rect.left}px`;
+    ripple.style.top = `${event.clientY - rect.top}px`;
+    water.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 1600);
+  });
+
+  document.getElementById("calendarButton").addEventListener("click", () => {
+    const ics = [
+      "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Nara and Somalin//Wedding//EN",
+      "BEGIN:VEVENT","UID:nara-somalin-20261219@sereyboth21.github.io",
+      "DTSTAMP:20261201T000000Z","DTSTART;VALUE=DATE:20261219","DTEND;VALUE=DATE:20261220",
+      "SUMMARY:Nara Sereyboth and Yim Somalin Wedding",
+      "LOCATION:" + venue,"END:VEVENT","END:VCALENDAR"
+    ].join("\r\n");
+    const blob = new Blob([ics], {type:"text/calendar;charset=utf-8"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "nara-somalin-wedding.ics"; a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  const pageUrl = location.href;
+  const shareText = "Nara Sereyboth & Yim Somalin — 19 December 2026";
+  document.getElementById("telegramShare").href =
+    "https://t.me/share/url?url=" + encodeURIComponent(pageUrl) + "&text=" + encodeURIComponent(shareText);
+  document.getElementById("copyButton").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(pageUrl); }
+    catch {
+      const field = document.createElement("textarea");
+      field.value = pageUrl; document.body.appendChild(field); field.select();
+      document.execCommand("copy"); field.remove();
+    }
+  });
+  document.getElementById("shareButton").addEventListener("click", async () => {
+    if (navigator.share) await navigator.share({title:shareText,text:shareText,url:pageUrl});
+    else await navigator.clipboard.writeText(pageUrl);
   });
 </script>
 </body>
