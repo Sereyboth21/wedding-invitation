@@ -5,492 +5,242 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#8c5c4a">
 <title>បុត្រ &amp; លីន — Wedding Invitation</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600&family=Moul&family=Moulpali&family=Cormorant+Garamond:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600&family=Moul&family=Moulpali&family&Cormorant+Garamond:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
 
 <style>
-  :root {
-    --accent: #8c5c4a;
-    --accent-dark: #51352b;
-    --gold: #d5b777;
-    --gold-light: #f1dfad;
-    --cream: #f7f0e5;
-    --dark: #191412;
-    --khmer: "Kantumruy Pro", "Noto Sans Khmer", sans-serif;
-    --moul: "Moul", "Kantumruy Pro", serif;
-    --moulpali: "Moulpali", "Kantumruy Pro", serif;
-    --serif: "Cormorant Garamond", Georgia, serif;
-  }
+:root {
+  --accent:#8c5c4a; --deep:#50342b; --gold:#d5b777; --gold-light:#f1dfad;
+  --cream:#f7f0e5; --dark:#191412;
+  --khmer:"Kantumruy Pro","Noto Sans Khmer",sans-serif;
+  --moul:"Moul","Kantumruy Pro",serif;
+  --moulpali:"Moulpali","Kantumruy Pro",serif;
+  --serif:"Cormorant Garamond",Georgia,serif;
+}
+* { box-sizing:border-box; }
+html,body { margin:0; min-height:100%; background:var(--dark); }
+body { color:var(--cream); font-family:var(--khmer); overflow-x:hidden; }
+button,a { font:inherit; }
+button:focus-visible,a:focus-visible { outline:3px solid var(--gold); outline-offset:4px; }
+[hidden] { display:none!important; }
+.km-copy { line-height:2; }
+.en-copy { font-family:var(--serif); }
+body[data-lang="km"] .en-copy { display:none!important; }
+body[data-lang="en"] .km-copy { display:none!important; }
 
-  * { box-sizing: border-box; }
-  html, body { margin: 0; min-height: 100%; background: var(--dark); }
-  body { color: var(--cream); font-family: var(--khmer); overflow-x: hidden; }
-  button, a { font: inherit; }
-  button:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
-  [hidden] { display: none !important; }
+.language-toggle {
+  position:fixed; z-index:30; top:max(14px,env(safe-area-inset-top)); right:18px;
+  padding:7px 13px; border:1px solid rgba(235,216,173,.62); border-radius:999px;
+  color:var(--cream); background:rgba(25,19,16,.62); cursor:pointer;
+}
+.opening {
+  min-height:100svh; display:grid; place-items:center; position:relative; isolation:isolate;
+  overflow:hidden; padding:max(22px,env(safe-area-inset-top)) 12px 42px; text-align:center;
+  background:
+    linear-gradient(rgba(18,14,12,.82),rgba(18,14,12,.87)),
+    url("./paper-cream.png") center/420px repeat,
+    radial-gradient(ellipse at 50% 72%,rgba(213,183,119,.17),transparent 46%),
+    #1c1714;
+  transition:opacity 1s ease,visibility 1s ease;
+}
+.opening:before,.opening:after {
+  content:""; position:absolute; z-index:-1; width:min(82vw,680px); aspect-ratio:1;
+  border:1px solid rgba(235,216,169,.13); border-radius:50%;
+  transform:scaleY(.39) rotate(-28deg); pointer-events:none;
+}
+.opening:after { width:min(60vw,490px); transform:scaleY(.39) rotate(28deg); }
+.opening-content { width:min(100%,720px); }
+.opening-title-km {
+  margin:0 auto 3px; padding:.3em .1em .38em; color:var(--gold-light);
+  font:clamp(1rem,4vw,1.45rem)/2 var(--moul);
+}
+.opening-title-en {
+  margin:0; color:var(--gold-light);
+  font:clamp(1.45rem,5vw,2.1rem) "Pinyon Script",var(--serif);
+}
+.stage { position:relative; width:min(92vw,620px); margin:25px auto; perspective:1450px; touch-action:manipulation; }
+.ground-shadow {
+  position:absolute; left:9%; right:9%; bottom:-2%; height:10%; border-radius:50%;
+  background:rgba(0,0,0,.72); box-shadow:0 18px 26px rgba(0,0,0,.48);
+  transition:transform 1s ease,opacity 1s ease;
+}
+.open-button {
+  display:block; position:relative; width:min(88vw,570px); aspect-ratio:1.06;
+  margin:auto; padding:0; border:0; background:transparent; cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
 
-  .km-copy { line-height: 2; }
-  .en-copy { font-family: var(--serif); }
-  body[data-lang="km"] .en-copy { display: none !important; }
-  body[data-lang="en"] .km-copy { display: none !important; }
+/* 3D envelope: no CSS filter on this parent. */
+.envelope {
+  position:absolute; inset:0; display:block;
+  transform:translate3d(var(--mx,0px),var(--my,0px),0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transform-style:preserve-3d; transition:transform .24s ease,opacity 1s ease; will-change:transform;
+}
+.back-panel {
+  position:absolute; z-index:1; inset:2%; border:1px solid rgba(248,225,175,.56);
+  border-radius:7px; background:url("./paper-terracotta.png") center/340px repeat,var(--accent);
+  box-shadow:0 20px 30px rgba(0,0,0,.42),inset 0 0 24px rgba(48,28,22,.22);
+}
+.back-panel:before {
+  content:""; position:absolute; inset:3%; border:1px solid rgba(239,216,164,.48);
+  border-radius:4px; pointer-events:none;
+}
+.back-panel:after {
+  content:""; position:absolute; inset:5%; border:1px solid rgba(255,245,220,.15);
+  border-radius:3px; box-shadow:inset 0 0 18px rgba(50,29,22,.1); pointer-events:none;
+}
+.inner-card {
+  position:absolute; z-index:2; top:6%; left:9%; right:9%; height:85%;
+  display:grid; align-content:center; justify-items:center; gap:8px; padding:18px;
+  color:var(--deep); background:url("./paper-cream.png") center/330px repeat,var(--cream);
+  box-shadow:0 9px 17px rgba(0,0,0,.34),inset 0 0 19px rgba(105,75,48,.09);
+  transition:transform 1.7s cubic-bezier(.2,.8,.2,1);
+}
+.inner-card small { color:#806d60; font:500 .72rem var(--serif); letter-spacing:.13em; text-transform:uppercase; }
+.inner-card strong { padding:.32em .15em .43em; color:var(--accent); font:clamp(1.3rem,4.8vw,1.9rem)/1.95 var(--moulpali); }
+.inner-card .card-date { color:#6b5145; font:1rem var(--serif); letter-spacing:.12em; }
 
-  .language-toggle {
-    position: fixed;
-    z-index: 30;
-    top: max(14px, env(safe-area-inset-top));
-    right: 18px;
-    padding: 7px 13px;
-    border: 1px solid rgba(235,216,173,.62);
-    border-radius: 999px;
-    color: var(--cream);
-    background: rgba(25,19,16,.62);
-    cursor: pointer;
-  }
+.fold-shadow,.fold-panel {
+  position:absolute; inset:2%; display:block; pointer-events:none;
+}
+.fold-shadow { z-index:3; background:rgba(0,0,0,.39); transform:translateY(8px); }
+.fold-panel {
+  z-index:4; background:url("./paper-terracotta.png") center/340px repeat,var(--accent);
+  box-shadow:inset 0 1px 0 rgba(255,241,205,.24);
+}
+.fold-shadow.left,.fold-panel.left { clip-path:polygon(0 0,52% 51%,0 100%); }
+.fold-shadow.right,.fold-panel.right { clip-path:polygon(100% 0,48% 51%,100% 100%); }
+.fold-shadow.bottom,.fold-panel.bottom { clip-path:polygon(0 100%,50% 48%,100% 100%); }
+.fold-panel.bottom { z-index:5; }
 
-  .opening {
-    min-height: 100svh;
-    display: grid;
-    place-items: center;
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    padding: max(22px, env(safe-area-inset-top)) 12px 42px;
-    text-align: center;
-    background:
-      linear-gradient(rgba(18,14,12,.82), rgba(18,14,12,.87)),
-      url("./paper-cream.png") center / 420px repeat,
-      radial-gradient(ellipse at 50% 72%, rgba(213,183,119,.17), transparent 46%),
-      #1c1714;
-    transition: opacity 1s ease, visibility 1s ease;
-  }
-  .opening::before, .opening::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    width: min(82vw, 680px);
-    aspect-ratio: 1;
-    border: 1px solid rgba(235,216,169,.13);
-    border-radius: 50%;
-    transform: scaleY(.39) rotate(-28deg);
-    pointer-events: none;
-  }
-  .opening::after {
-    width: min(60vw, 490px);
-    transform: scaleY(.39) rotate(28deg);
-  }
-  .opening-content { width: min(100%, 720px); }
-  .opening-title-km {
-    margin: 0 auto 3px;
-    padding: .3em .1em .38em;
-    color: var(--gold-light);
-    font: clamp(1rem, 4vw, 1.45rem)/2 var(--moul);
-  }
-  .opening-title-en {
-    margin: 0;
-    color: var(--gold-light);
-    font: clamp(1.45rem, 5vw, 2.1rem) "Pinyon Script", var(--serif);
-  }
+.flap {
+  position:absolute; z-index:6; top:2%; left:2%; width:96%; height:63%;
+  transform-origin:50% 0; transform-style:preserve-3d;
+  transition:transform 1.6s cubic-bezier(.35,.04,.2,1);
+}
+.flap-shadow {
+  position:absolute; z-index:-1; inset:6px -1px -8px; background:rgba(0,0,0,.43);
+  clip-path:polygon(0 0,100% 0,100% 70%,96% 70%,92% 82%,88% 70%,84% 70%,80% 82%,
+    76% 70%,72% 70%,68% 82%,64% 70%,60% 70%,56% 82%,52% 70%,48% 70%,44% 82%,
+    40% 70%,36% 70%,32% 82%,28% 70%,24% 70%,20% 82%,16% 70%,12% 70%,8% 82%,4% 70%,0 70%);
+  transform:translateY(8px);
+}
+.flap-front,.flap-lining {
+  position:absolute; inset:0; backface-visibility:hidden;
+  clip-path:polygon(0 0,100% 0,100% 70%,96% 70%,92% 82%,88% 70%,84% 70%,80% 82%,
+    76% 70%,72% 70%,68% 82%,64% 70%,60% 70%,56% 82%,52% 70%,48% 70%,44% 82%,
+    40% 70%,36% 70%,32% 82%,28% 70%,24% 70%,20% 82%,16% 70%,12% 70%,8% 82%,4% 70%,0 70%);
+}
+.flap-front {
+  display:grid; justify-items:center; align-content:start; padding-top:4%;
+  background:url("./paper-terracotta.png") center/340px repeat,var(--accent);
+  box-shadow:inset 0 0 19px rgba(52,29,21,.25);
+}
+.flap-lining {
+  background:url("./paper-lining.png") center/340px repeat,#eee2cf;
+  transform:rotateX(180deg);
+}
+.flap-crest { width:clamp(43px,10vw,68px); height:auto; margin-top:1%; }
+.flap-name {
+  position:absolute; z-index:2; top:24%; left:50%; width:94%;
+  display:flex; justify-content:center; align-items:center; gap:clamp(7px,2.4vw,18px);
+  padding:.4em .12em .5em; color:#f5e3b4;
+  font:clamp(2rem,8vw,3.75rem)/1.95 var(--moulpali);
+  text-shadow:0 1px 0 rgba(255,247,216,.45),0 3px 4px rgba(35,20,14,.82);
+  white-space:nowrap; pointer-events:none; transform:translateX(-50%);
+}
+.flap-name .heart { color:var(--gold-light); font:.62em var(--serif); }
+.foil-line { position:absolute; z-index:1; left:0; top:46%; width:100%; height:28%; pointer-events:none; }
+.foil-line path { fill:none; stroke:url(#foil); stroke-width:4; vector-effect:non-scaling-stroke; }
 
-  .stage {
-    position: relative;
-    width: min(92vw, 620px);
-    margin: 25px auto;
-    perspective: 1450px;
-    touch-action: manipulation;
-  }
-  .ground-shadow {
-    position: absolute;
-    left: 9%;
-    right: 9%;
-    bottom: -2%;
-    height: 10%;
-    border-radius: 50%;
-    background: rgba(0,0,0,.72);
-    box-shadow: 0 18px 26px rgba(0,0,0,.48);
-    transition: transform 1s ease, opacity 1s ease;
-  }
-  .open-button {
-    display: block;
-    position: relative;
-    width: min(88vw, 570px);
-    aspect-ratio: 1.06;
-    margin: auto;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-  }
+.wax {
+  position:absolute; z-index:9; top:58%; left:50%; width:clamp(72px,15vw,106px); height:auto;
+  overflow:visible; transform:translate(-50%,-50%); transition:transform .6s ease,opacity .6s ease;
+}
+.wax .body { fill:url(#waxGold); stroke:#89643b; stroke-width:2.2; }
+.wax .shine { fill:url(#specular); }
+.wax .emboss { fill:none; stroke:rgba(255,244,205,.9); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+.mouse-light {
+  position:absolute; z-index:10; inset:2%; pointer-events:none;
+  background:radial-gradient(circle at var(--lx,50%) var(--ly,25%),rgba(255,245,210,.2),transparent 40%);
+  mix-blend-mode:screen;
+}
+.hint { margin:0; color:rgba(247,240,229,.8); font-size:.9rem; line-height:1.9; }
 
-  /* The 3D parent has no filter; paper shadows are separate physical layers. */
-  .envelope {
-    position: absolute;
-    inset: 0;
-    display: block;
-    transform:
-      translate3d(var(--move-x,0px),var(--move-y,0px),0)
-      rotateX(var(--tilt-x,0deg))
-      rotateY(var(--tilt-y,0deg));
-    transform-style: preserve-3d;
-    transition: transform .24s ease, opacity 1s ease;
-    will-change: transform;
-  }
+/* Slow by-hand sequence. */
+.opening.seal-pressed .wax { transform:translate(-50%,-50%) scale(.84); }
+.opening.seal-lifted .wax { opacity:0; transform:translate(100%,-220%) rotate(24deg) scale(.66); }
+.opening.flap-open .flap { transform:rotateX(180deg); }
+.opening.flap-behind .flap { z-index:1; }
+.opening.card-out .inner-card {
+  z-index:12; transform:translateY(-76%) rotate(-2deg) translateZ(42px) scale(1.05);
+}
+.opening.envelope-away .envelope { opacity:0; transform:translate3d(0,65px,0) scale(.92); transition:transform 1s ease,opacity 1s ease; }
+.opening.envelope-away .ground-shadow { opacity:0; transform:scale(.72); }
+.opening.fade-away { opacity:0; visibility:hidden; pointer-events:none; }
 
-  .back-panel {
-    position: absolute;
-    z-index: 1;
-    inset: 2%;
-    border: 1px solid rgba(248,225,175,.56);
-    border-radius: 7px;
-    background: url("./paper-terracotta.png") center / 340px repeat, var(--accent);
-    box-shadow:
-      0 20px 30px rgba(0,0,0,.42),
-      inset 0 0 24px rgba(48,28,22,.22);
+.cover {
+  min-height:100svh; display:grid; place-items:center; position:relative; overflow:hidden;
+  padding:78px 22px 32px; text-align:center;
+  background:linear-gradient(rgba(23,17,14,.83),rgba(23,17,14,.88)),url("./paper-cream.png") center/420px repeat,#1b1512;
+  opacity:0; transition:opacity 1s ease;
+}
+.cover.visible { opacity:1; }
+.cover::before,.cover::after {
+  content:""; position:absolute; inset:14px; border:1px solid rgba(232,208,155,.28); pointer-events:none;
+}
+.cover::after { inset:21px; border-color:rgba(232,208,155,.12); }
+.cover-content { position:relative; z-index:1; width:min(100%,780px); }
+.corner-art { position:absolute; top:17px; left:17px; width:clamp(65px,12vw,115px); opacity:.82; }
+.crest-art { display:block; width:clamp(60px,12vw,100px); margin:0 auto 6px; }
+.cover-title { margin:0 auto 8px; padding:.3em .1em .4em; color:var(--gold-light); font:clamp(.95rem,3vw,1.2rem)/2 var(--moul); }
+.cover-script { margin:0 auto 15px; color:var(--gold-light); font:clamp(1.7rem,5vw,2.6rem) "Pinyon Script",var(--serif); }
+.full-km { margin:0 auto; padding:.32em .12em .42em; color:#fff1cf; font:clamp(1.75rem,7vw,3.4rem)/1.95 var(--moulpali); text-shadow:0 2px 4px rgba(0,0,0,.55); }
+.full-en { margin:5px auto 0; color:#fff1cf; font:clamp(2rem,7.5vw,4rem)/1.25 "Pinyon Script",var(--serif); }
+.romanized { margin:5px auto 0; color:rgba(247,240,229,.78); font:500 1rem var(--serif); }
+.divider-art { width:min(58vw,290px); height:27px; object-fit:contain; margin:12px auto; }
+.invite { margin:0 auto 13px; color:var(--cream); font-size:.98rem; line-height:2; }
+.date-line {
+  display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:9px 15px;
+  margin:13px auto; padding:9px; border-block:1px solid rgba(216,189,123,.5);
+  color:#fff1cf; font-family:var(--serif);
+}
+.date-big { font-size:1.9rem; }
+.lunar { margin:5px auto 9px; color:rgba(247,240,229,.75); font-size:.86rem; line-height:1.9; }
+.venue { margin:0 auto; color:#fff1cf; font-size:.98rem; line-height:2; }
+.map-link {
+  display:inline-flex; justify-content:center; align-items:center; min-height:42px; margin-top:14px;
+  padding:9px 17px; border:1px solid rgba(232,208,155,.65); border-radius:999px;
+  color:var(--cream); background:rgba(35,25,20,.5); text-decoration:none; font-size:.87rem;
+}
+.scroll { margin:20px auto 0; color:rgba(247,240,229,.66); font:.75rem var(--serif); letter-spacing:.15em; }
+.scroll span { display:block; color:var(--gold); font-size:1.4rem; animation:bob 2s ease-in-out infinite; }
+@keyframes bob { 50% { transform:translateY(5px); } }
+.language-toggle {
+  position:fixed; z-index:20; top:max(14px,env(safe-area-inset-top)); right:18px; padding:7px 13px;
+  border:1px solid rgba(232,208,155,.65); border-radius:999px; color:var(--cream);
+  background:rgba(25,19,16,.6); cursor:pointer;
+}
+@media (max-width:520px) {
+  .opening { padding-inline:8px; }
+  .stage { width:96vw; margin-block:20px 22px; }
+  .open-button { width:91vw; }
+  .flap-name { top:27%; font-size:clamp(1.9rem,8vw,3rem); }
+  .cover { padding:72px 20px 28px; }
+  .corner-art { top:12px; left:12px; }
+}
+@media (max-height:620px) and (min-width:521px) {
+  .opening { padding-block:12px 18px; }
+  .stage { margin-block:13px 16px; }
+  .cover { padding-block:58px 20px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior:auto!important; animation-duration:.01ms!important;
+    animation-iteration-count:1!important; transition-duration:.01ms!important;
   }
-  .back-panel::before {
-    content: "";
-    position: absolute;
-    inset: 3%;
-    border: 1px solid rgba(239,216,164,.48);
-    border-radius: 4px;
-    pointer-events: none;
-  }
-  .back-panel::after {
-    content: "";
-    position: absolute;
-    inset: 5%;
-    border: 1px solid rgba(255,245,220,.15);
-    border-radius: 3px;
-    box-shadow: inset 0 0 18px rgba(50,29,22,.1);
-    pointer-events: none;
-  }
-
-  .inner-card {
-    position: absolute;
-    z-index: 2;
-    top: 6%;
-    left: 9%;
-    right: 9%;
-    height: 85%;
-    display: grid;
-    align-content: center;
-    justify-items: center;
-    gap: 8px;
-    padding: 18px;
-    color: var(--accent-dark);
-    background: url("./paper-cream.png") center / 330px repeat, var(--cream);
-    box-shadow:
-      0 9px 17px rgba(0,0,0,.34),
-      inset 0 0 19px rgba(105,75,48,.09);
-    transition: transform 1.7s cubic-bezier(.2,.8,.2,1);
-  }
-  .inner-card small {
-    color: #806d60;
-    font: 500 .72rem var(--serif);
-    letter-spacing: .13em;
-    text-transform: uppercase;
-  }
-  .inner-card strong {
-    padding: .32em .15em .43em;
-    color: var(--accent);
-    font: clamp(1.3rem,4.8vw,1.9rem)/1.95 var(--moulpali);
-  }
-  .inner-card .card-date {
-    color: #6b5145;
-    font: 1rem var(--serif);
-    letter-spacing: .12em;
-  }
-
-  /* Individual folded pocket panels and their offset shadow layers. */
-  .fold-shadow, .fold-panel {
-    position: absolute;
-    inset: 2%;
-    display: block;
-    pointer-events: none;
-  }
-  .fold-shadow {
-    z-index: 3;
-    background: rgba(0,0,0,.39);
-    transform: translateY(8px);
-  }
-  .fold-panel {
-    z-index: 4;
-    background: url("./paper-terracotta.png") center / 340px repeat, var(--accent);
-    box-shadow: inset 0 1px 0 rgba(255,241,205,.24);
-  }
-  .fold-shadow.left, .fold-panel.left { clip-path: polygon(0 0,52% 51%,0 100%); }
-  .fold-shadow.right, .fold-panel.right { clip-path: polygon(100% 0,48% 51%,100% 100%); }
-  .fold-shadow.bottom, .fold-panel.bottom { clip-path: polygon(0 100%,50% 48%,100% 100%); }
-  .fold-panel.bottom { z-index: 5; }
-
-  /* Scalloped flap; the HTML name remains outside the clipped faces. */
-  .flap {
-    position: absolute;
-    z-index: 6;
-    top: 2%;
-    left: 2%;
-    width: 96%;
-    height: 63%;
-    transform-origin: 50% 0;
-    transform-style: preserve-3d;
-    transition: transform 1.6s cubic-bezier(.35,.04,.2,1);
-  }
-  .flap-shadow {
-    position: absolute;
-    z-index: -1;
-    inset: 6px -1px -8px;
-    background: rgba(0,0,0,.43);
-    clip-path: polygon(
-      0 0,100% 0,100% 70%,96% 70%,92% 82%,88% 70%,84% 70%,80% 82%,
-      76% 70%,72% 70%,68% 82%,64% 70%,60% 70%,56% 82%,52% 70%,48% 70%,
-      44% 82%,40% 70%,36% 70%,32% 82%,28% 70%,24% 70%,20% 82%,16% 70%,
-      12% 70%,8% 82%,4% 70%,0 70%
-    );
-    transform: translateY(8px);
-  }
-  .flap-front, .flap-lining {
-    position: absolute;
-    inset: 0;
-    backface-visibility: hidden;
-    clip-path: polygon(
-      0 0,100% 0,100% 70%,96% 70%,92% 82%,88% 70%,84% 70%,80% 82%,
-      76% 70%,72% 70%,68% 82%,64% 70%,60% 70%,56% 82%,52% 70%,48% 70%,
-      44% 82%,40% 70%,36% 70%,32% 82%,28% 70%,24% 70%,20% 82%,16% 70%,
-      12% 70%,8% 82%,4% 70%,0 70%
-    );
-  }
-  .flap-front {
-    display: grid;
-    justify-items: center;
-    align-content: start;
-    padding-top: 4%;
-    background: url("./paper-terracotta.png") center / 340px repeat, var(--accent);
-    box-shadow: inset 0 0 19px rgba(52,29,21,.25);
-  }
-  .flap-lining {
-    background: url("./paper-lining.png") center / 340px repeat, #eee2cf;
-    transform: rotateX(180deg);
-  }
-  .flap-crest { width: clamp(43px,10vw,68px); height: auto; margin-top: 1%; }
-
-  .flap-name {
-    position: absolute;
-    z-index: 2;
-    top: 24%;
-    left: 50%;
-    width: 94%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: clamp(7px,2.4vw,18px);
-    padding: .4em .12em .5em;
-    color: #f5e3b4;
-    font: clamp(2rem,8vw,3.75rem)/1.95 var(--moulpali);
-    text-shadow: 0 1px 0 rgba(255,247,216,.45), 0 3px 4px rgba(35,20,14,.82);
-    white-space: nowrap;
-    pointer-events: none;
-    transform: translateX(-50%);
-  }
-  .flap-name .heart { color: var(--gold-light); font: .62em var(--serif); }
-
-  .foil-line {
-    position: absolute;
-    z-index: 1;
-    left: 0;
-    top: 46%;
-    width: 100%;
-    height: 28%;
-    pointer-events: none;
-  }
-  .foil-line path {
-    fill: none;
-    stroke: url(#foil);
-    stroke-width: 4;
-    vector-effect: non-scaling-stroke;
-  }
-
-  /* Original SVG seal with uneven edge, metallic specular highlights, and an embossed crest. */
-  .wax-seal {
-    position: absolute;
-    z-index: 9;
-    top: 58%;
-    left: 50%;
-    width: clamp(72px,15vw,106px);
-    height: auto;
-    overflow: visible;
-    transform: translate(-50%,-50%);
-    transition: transform .6s ease, opacity .6s ease;
-  }
-  .wax-seal .body {
-    fill: url(#waxGold);
-    stroke: #89643b;
-    stroke-width: 2.2;
-  }
-  .wax-seal .shine { fill: url(#specular); }
-  .wax-seal .emboss {
-    fill: none;
-    stroke: rgba(255,244,205,.87);
-    stroke-width: 2.4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  .mouse-light {
-    position: absolute;
-    z-index: 10;
-    inset: 2%;
-    pointer-events: none;
-    background: radial-gradient(circle at var(--light-x,50%) var(--light-y,25%), rgba(255,245,210,.18), transparent 40%);
-    mix-blend-mode: screen;
-  }
-
-  .hint { margin: 0; color: rgba(247,240,229,.8); font-size: .9rem; line-height: 1.9; }
-
-  .opening.seal-pressed .wax-seal { transform: translate(-50%,-50%) scale(.84); }
-  .opening.seal-lifted .wax-seal {
-    opacity: 0;
-    transform: translate(100%,-220%) rotate(24deg) scale(.66);
-  }
-  .opening.flap-open .flap { transform: rotateX(180deg); }
-  .opening.flap-behind .flap { z-index: 1; }
-  .opening.card-out .inner-card {
-    z-index: 12;
-    transform: translateY(-76%) rotate(-2deg) translateZ(42px) scale(1.05);
-  }
-  .opening.envelope-away .envelope {
-    opacity: 0;
-    transform: translate3d(0,65px,0) scale(.92);
-    transition: transform 1s ease, opacity 1s ease;
-  }
-  .opening.envelope-away .ground-shadow { opacity: 0; transform: scale(.72); }
-  .opening.fade-away { opacity: 0; visibility: hidden; pointer-events: none; }
-
-  .cover {
-    min-height: 100svh;
-    display: grid;
-    place-items: center;
-    position: relative;
-    overflow: hidden;
-    padding: 78px 22px 32px;
-    text-align: center;
-    background:
-      linear-gradient(rgba(23,17,14,.83), rgba(23,17,14,.88)),
-      url("./paper-cream.png") center / 420px repeat,
-      #1b1512;
-    opacity: 0;
-    transition: opacity 1s ease;
-  }
-  .cover.visible { opacity: 1; }
-  .cover::before, .cover::after {
-    content: "";
-    position: absolute;
-    inset: 14px;
-    border: 1px solid rgba(232,208,155,.28);
-    pointer-events: none;
-  }
-  .cover::after { inset: 21px; border-color: rgba(232,208,155,.12); }
-  .cover-content { position: relative; z-index: 1; width: min(100%,780px); }
-  .corner-art {
-    position: absolute;
-    top: 17px;
-    left: 17px;
-    width: clamp(65px,12vw,115px);
-    opacity: .82;
-  }
-  .crest-art { display: block; width: clamp(60px,12vw,100px); margin: 0 auto 6px; }
-  .cover-title {
-    margin: 0 auto 8px;
-    padding: .3em .1em .4em;
-    color: var(--gold-light);
-    font: clamp(.95rem,3vw,1.2rem)/2 var(--moul);
-  }
-  .cover-script {
-    margin: 0 auto 15px;
-    color: var(--gold-light);
-    font: clamp(1.7rem,5vw,2.6rem) "Pinyon Script",var(--serif);
-  }
-  .full-km {
-    margin: 0 auto;
-    padding: .32em .12em .42em;
-    color: #fff1cf;
-    font: clamp(1.75rem,7vw,3.4rem)/1.95 var(--moulpali);
-    text-shadow: 0 2px 4px rgba(0,0,0,.55);
-  }
-  .full-en {
-    margin: 5px auto 0;
-    color: #fff1cf;
-    font: clamp(2rem,7.5vw,4rem)/1.25 "Pinyon Script",var(--serif);
-  }
-  .romanized { margin: 5px auto 0; color: rgba(247,240,229,.78); font: 500 1rem var(--serif); }
-  .divider-art { width: min(58vw,290px); height: 27px; object-fit: contain; margin: 12px auto; }
-  .invite { margin: 0 auto 13px; color: var(--cream); font-size: .98rem; line-height: 2; }
-  .date-line {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 9px 15px;
-    margin: 13px auto;
-    padding: 9px;
-    border-block: 1px solid rgba(216,189,123,.5);
-    color: #fff1cf;
-    font-family: var(--serif);
-  }
-  .date-big { font-size: 1.9rem; }
-  .lunar { margin: 5px auto 9px; color: rgba(247,240,229,.75); font-size: .86rem; line-height: 1.9; }
-  .venue { margin: 0 auto; color: #fff1cf; font-size: .98rem; line-height: 2; }
-  .map-link {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 42px;
-    margin-top: 14px;
-    padding: 9px 17px;
-    border: 1px solid rgba(232,208,155,.65);
-    border-radius: 999px;
-    color: var(--cream);
-    background: rgba(35,25,20,.5);
-    text-decoration: none;
-    font-size: .87rem;
-  }
-  .scroll { margin: 20px auto 0; color: rgba(247,240,229,.66); font: .75rem var(--serif); letter-spacing: .15em; }
-  .scroll span { display: block; color: var(--gold); font-size: 1.4rem; animation: bob 2s ease-in-out infinite; }
-  @keyframes bob { 50% { transform: translateY(5px); } }
-  .language-toggle {
-    position: fixed;
-    z-index: 20;
-    top: max(14px,env(safe-area-inset-top));
-    right: 18px;
-    padding: 7px 13px;
-    border: 1px solid rgba(232,208,155,.65);
-    border-radius: 999px;
-    color: var(--cream);
-    background: rgba(25,19,16,.6);
-    cursor: pointer;
-  }
-
-  @media (max-width: 520px) {
-    .opening { padding-inline: 8px; }
-    .stage { width: 96vw; margin-block: 20px 22px; }
-    .open-button { width: 91vw; }
-    .flap-name { top: 27%; font-size: clamp(1.9rem,8vw,3rem); }
-    .cover { padding: 72px 20px 28px; }
-    .corner-art { top: 12px; left: 12px; }
-  }
-  @media (max-height: 620px) and (min-width: 521px) {
-    .opening { padding-block: 12px 18px; }
-    .stage { margin-block: 13px 16px; }
-    .cover { padding-block: 58px 20px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      scroll-behavior: auto !important;
-      animation-duration: .01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: .01ms !important;
-    }
-  }
+}
 </style>
 </head>
 
@@ -530,28 +280,24 @@
       <button class="open-button" id="openButton" type="button" aria-label="បើកសំបុត្រអញ្ជើញ">
         <span class="envelope" id="envelope">
           <span class="back-panel" aria-hidden="true"></span>
-
           <span class="inner-card" aria-hidden="true">
             <small>The wedding of</small>
             <strong>បុត្រ ♥ លីន</strong>
             <span class="card-date">19 · 12 · 2026</span>
           </span>
 
-          <span class="fold-shadow left" aria-hidden="true"></span>
-          <span class="fold-panel left" aria-hidden="true"></span>
-          <span class="fold-shadow right" aria-hidden="true"></span>
-          <span class="fold-panel right" aria-hidden="true"></span>
-          <span class="fold-shadow bottom" aria-hidden="true"></span>
-          <span class="fold-panel bottom" aria-hidden="true"></span>
+          <span class="fold-shadow left" aria-hidden="true"></span><span class="fold-panel left" aria-hidden="true"></span>
+          <span class="fold-shadow right" aria-hidden="true"></span><span class="fold-panel right" aria-hidden="true"></span>
+          <span class="fold-shadow bottom" aria-hidden="true"></span><span class="fold-panel bottom" aria-hidden="true"></span>
 
           <span class="flap" aria-hidden="true">
             <span class="flap-shadow"></span>
             <span class="flap-front">
               <svg class="flap-crest" viewBox="0 0 120 80" role="presentation">
                 <path d="M60 64 C48 43 31 39 24 19 C40 25 51 35 58 49 C53 27 56 14 60 6 C65 21 68 35 63 49 C72 34 83 25 99 19 C91 39 73 44 60 64Z"
-                      fill="none" stroke="url(#foil)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  fill="none" stroke="url(#foil)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
                 <path d="M60 59 C47 51 41 43 37 34 M60 59 C73 50 79 42 84 33 M60 52 L60 22"
-                      fill="none" stroke="url(#foil)" stroke-width="1.5" stroke-linecap="round"/>
+                  fill="none" stroke="url(#foil)" stroke-width="1.5" stroke-linecap="round"/>
               </svg>
               <svg class="foil-line" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
                 <path d="M0 28 C25 28 25 82 50 82 C75 82 75 28 100 28 C125 28 125 82 150 82 C175 82 175 28 200 28 C225 28 225 82 250 82 C275 82 275 28 300 28 C325 28 325 82 350 82 C375 82 375 28 400 28 C425 28 425 82 450 82 C475 82 475 28 500 28 C525 28 525 82 550 82 C575 82 575 28 600 28 C625 28 625 82 650 82 C675 82 675 28 700 28 C725 28 725 82 750 82 C775 82 775 28 800 28 C825 28 825 82 850 82 C875 82 875 28 900 28 C925 28 925 82 950 82 C975 82 975 28 1000 28"/>
@@ -562,14 +308,12 @@
           </span>
 
           <span class="name-logo" aria-hidden="true"><span>បុត្រ</span><span class="heart">♥</span><span>លីន</span></span>
-
-          <svg class="wax-seal" viewBox="0 0 120 120" role="presentation">
+          <svg class="wax" viewBox="0 0 120 120" role="presentation">
             <path class="body" d="M60 6 C68 4 74 11 81 12 C90 13 98 11 103 18 C109 25 105 33 109 41 C113 49 120 54 117 63 C114 72 106 74 103 82 C100 91 101 99 94 104 C86 110 78 105 69 109 C61 113 55 120 47 116 C39 112 38 104 30 100 C22 96 13 97 9 89 C5 81 11 73 8 65 C5 56 0 50 4 42 C8 34 17 33 21 25 C25 17 25 9 34 6 C42 3 49 10 57 8 C58 8 59 7 60 6Z"/>
             <path class="shine" d="M24 25 C34 12 53 10 66 15 C52 17 43 24 35 36 C29 44 25 43 22 39 C19 35 20 30 24 25Z"/>
             <path class="emboss" d="M60 31 L65 49 L84 49 L69 60 L75 79 L60 68 L45 79 L51 60 L36 49 L55 49 Z"/>
             <path class="emboss" d="M60 38 L60 72 M47 50 L73 50 M50 67 L70 47"/>
           </svg>
-
           <span class="mouse-light" aria-hidden="true"></span>
         </span>
       </button>
@@ -581,20 +325,21 @@
 </section>
 
 <section class="cover" id="cover" hidden>
-  <svg class="ornament" viewBox="0 0 150 150" aria-hidden="true">
+  <svg class="corner-art" viewBox="0 0 150 150" aria-hidden="true">
     <path d="M7 142 C8 95 17 60 48 35 C68 19 91 13 136 8 M12 112 C35 107 53 92 58 68 C62 48 53 34 42 27 M27 140 C46 125 68 120 91 126 M50 72 C76 72 95 59 105 39 M80 31 C93 31 103 24 111 14"
-          fill="none" stroke="url(#foil)" stroke-width="2.2" stroke-linecap="round"/>
-    <path d="M32 48 C19 42 18 32 20 23 C31 28 37 36 32 48 M58 68 C75 55 86 54 97 57 C88 69 74 74 58 68 M50 104 C47 89 54 80 62 74 C67 88 64 99 50 104 M92 52 C94 39 103 33 114 31 C112 44 105 52 92 52"
-          fill="none" stroke="url(#foil)" stroke-width="1.7" stroke-linecap="round"/>
+      fill="none" stroke="url(#foil)" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M32 48 C19 42 18 32 20 23 C31 28 37 36 32 48 M58 68 C75 55 86 54 97 57 C88 69 74 74 58 68 M50 104 C47 89 54 80 62 74 C67 88 64 99 50 104"
+      fill="none" stroke="url(#foil)" stroke-width="1.7" stroke-linecap="round"/>
   </svg>
 
   <div class="cover-content">
     <svg class="crest" viewBox="0 0 140 100" role="presentation">
       <path d="M70 86 C56 60 36 58 26 35 C43 39 56 48 67 68 C60 38 65 18 70 8 C76 29 80 48 73 68 C85 47 99 39 116 35 C106 58 85 61 70 86Z"
-            fill="none" stroke="url(#foil)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        fill="none" stroke="url(#foil)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M70 78 C51 68 44 58 39 48 M70 77 C88 65 99 56 104 46 M70 69 L70 24"
-            fill="none" stroke="url(#foil)" stroke-width="1.5" stroke-linecap="round"/>
+        fill="none" stroke="url(#foil)" stroke-width="1.5" stroke-linecap="round"/>
     </svg>
+
     <p class="cover-title km-copy">សិរីសួស្តីអាពាហ៍ពិពាហ៍</p>
     <p class="cover-script en-copy">The Wedding Invitation</p>
     <h1 class="full-km km-copy">ណារ៉ា សិរីបុត្រ <span>♥</span> យឹម សុម៉ាលីន</h1>
@@ -605,8 +350,7 @@
     <p class="invite en-copy">You are warmly invited to celebrate our wedding.</p>
 
     <div class="date-line">
-      <span class="km-copy">ថ្ងៃសៅរ៍</span>
-      <span class="date-big km-copy">១៩</span><span class="km-copy">ធ្នូ</span><span class="km-copy">២០២៦</span>
+      <span class="km-copy">ថ្ងៃសៅរ៍</span><span class="date-big km-copy">១៩</span><span class="km-copy">ធ្នូ</span><span class="km-copy">២០២៦</span>
       <span class="en-copy">Saturday · 19 December 2026</span>
     </div>
     <p class="lunar km-copy">ថ្ងៃសៅរ៍ ១០កើត ខែមិគសិរ ឆ្នាំមមី អដ្ឋស័ក ព.ស.២៥៧០</p>
@@ -633,36 +377,35 @@
     const rect = stage.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width - .5;
     const y = (event.clientY - rect.top) / rect.height - .5;
-    envelope.style.setProperty("--tilt-x", `${-y * 7}deg`);
-    envelope.style.setProperty("--tilt-y", `${x * 10}deg`);
-    envelope.style.setProperty("--move-x", `${x * 6}px`);
-    envelope.style.setProperty("--move-y", `${y * 5}px`);
-    envelope.style.setProperty("--light-x", `${(x + .5) * 100}%`);
-    envelope.style.setProperty("--light-y", `${(y + .5) * 100}%`);
+    envelope.style.setProperty("--rx", `${-y * 7}deg`);
+    envelope.style.setProperty("--ry", `${x * 10}deg`);
+    envelope.style.setProperty("--mx", `${x * 6}px`);
+    envelope.style.setProperty("--my", `${y * 5}px`);
+    envelope.style.setProperty("--lx", `${(x + .5) * 100}%`);
+    envelope.style.setProperty("--ly", `${(y + .5) * 100}%`);
   });
 
   stage.addEventListener("pointerleave", () => {
-    ["--tilt-x","--tilt-y","--move-x","--move-y"].forEach(key => envelope.style.setProperty(key, "0"));
-    envelope.style.setProperty("--light-x", "50%");
-    envelope.style.setProperty("--light-y", "25%");
+    ["--rx","--ry","--mx","--my"].forEach(key => envelope.style.setProperty(key,"0"));
+    envelope.style.setProperty("--lx","50%");
+    envelope.style.setProperty("--ly","25%");
   });
 
   openButton.addEventListener("click", () => {
     if (opened) return;
     opened = true;
     openButton.disabled = true;
-
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const t = reduced
-      ? {press:15,lift:50,flap:80,card:110,behind:130,away:160,cover:220}
-      : {press:0,lift:520,flap:950,card:2050,behind:2550,away:4300,cover:5500};
+    const times = reduced
+      ? {lift:50,flap:80,card:110,behind:130,away:160,cover:220}
+      : {lift:520,flap:950,card:2050,behind:2550,away:4300,cover:5500};
 
     opening.classList.add("seal-pressed");
-    setTimeout(() => opening.classList.add("seal-lifted"), t.lift);
-    setTimeout(() => opening.classList.add("flap-open"), t.flap);
-    setTimeout(() => opening.classList.add("card-out"), t.card);
-    setTimeout(() => opening.classList.add("flap-behind"), t.behind);
-    setTimeout(() => opening.classList.add("envelope-away"), t.away);
+    setTimeout(() => opening.classList.add("seal-lifted"), times.lift);
+    setTimeout(() => opening.classList.add("flap-open"), times.flap);
+    setTimeout(() => opening.classList.add("card-out"), times.card);
+    setTimeout(() => opening.classList.add("flap-behind"), times.behind);
+    setTimeout(() => opening.classList.add("envelope-away"), times.away);
     setTimeout(() => {
       opening.classList.add("fade-away");
       setTimeout(() => {
@@ -670,20 +413,20 @@
         cover.hidden = false;
         requestAnimationFrame(() => cover.classList.add("visible"));
       }, reduced ? 25 : 850);
-    }, t.cover);
+    }, times.cover);
   });
 
   const languageButton = document.createElement("button");
   languageButton.className = "language-toggle";
   languageButton.type = "button";
   languageButton.textContent = "EN";
-  languageButton.setAttribute("aria-label", "Change language");
+  languageButton.setAttribute("aria-label","Change language");
   document.body.appendChild(languageButton);
   languageButton.addEventListener("click", () => {
-    const next = document.body.dataset.lang === "km" ? "en" : "km";
-    document.body.dataset.lang = next;
-    document.documentElement.lang = next;
-    languageButton.textContent = next === "km" ? "EN" : "ខ្មែរ";
+    const lang = document.body.dataset.lang === "km" ? "en" : "km";
+    document.body.dataset.lang = lang;
+    document.documentElement.lang = lang;
+    languageButton.textContent = lang === "km" ? "EN" : "ខ្មែរ";
   });
 </script>
 </body>
