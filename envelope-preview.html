@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8c5c4a">
+<title>បុត្រ &amp; លីន — Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600&family=Moul&family=Moulpali&family=Cormorant+Garamond:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --accent: #8c5c4a;
+  --accent-dark: #52352b;
+  --gold: #d8bd7b;
+  --gold-light: #f1dfae;
+  --cream: #f7f0e5;
+  --dark: #1c1714;
+  --khmer: "Kantumruy Pro", "Noto Sans Khmer", sans-serif;
+  --moul: "Moul", "Kantumruy Pro", serif;
+  --moulpali: "Moulpali", "Kantumruy Pro", serif;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --couple-photo: none; /* Add url("./couple.webp") later */
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: var(--dark); }
+body { color: var(--cream); font-family: var(--khmer); overflow-x: hidden; }
+button, a { font: inherit; }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+[hidden] { display: none !important; }
+.km-copy { line-height: 2; }
+.en-copy { font-family: var(--serif); }
+body[data-lang="km"] .en-copy { display: none !important; }
+body[data-lang="en"] .km-copy { display: none !important; }
+
+/* Dark, textured backdrop. The couple photo can be added later. */
+.opening {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: max(22px, env(safe-area-inset-top)) 14px 42px;
+  text-align: center;
+  background:
+    linear-gradient(rgba(22,17,14,.82), rgba(22,17,14,.87)),
+    var(--couple-photo),
+    url("./paper-olive.webp") center / 420px repeat,
+    linear-gradient(145deg, #211916, #403028 55%, #1b1512);
+  transition: opacity 1s ease, visibility 1s ease;
+}
+.opening::before, .opening::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(80vw, 680px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(235,215,169,.13);
+  border-radius: 50%;
+  transform: scaleY(.4) rotate(-28deg);
+  pointer-events: none;
+}
+.opening::after {
+  width: min(58vw, 470px);
+  transform: scaleY(.4) rotate(28deg);
+}
+.opening-content { width: min(100%, 760px); }
+.heading-km {
+  margin: 0 auto 4px;
+  padding: .3em .1em .35em;
+  color: var(--gold-light);
+  font: clamp(1rem, 4vw, 1.45rem)/2 var(--moul);
+}
+.heading-en {
+  margin: 0;
+  color: var(--gold-light);
+  font: clamp(1.5rem, 5vw, 2.2rem) "Pinyon Script", var(--serif);
+}
+
+/* The stage moves in 3D; shadows are separate layers, not a filter on this parent. */
+.stage {
+  position: relative;
+  width: min(92vw, 620px);
+  margin: 26px auto 25px;
+  perspective: 1450px;
+  touch-action: manipulation;
+}
+.ground-shadow {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  bottom: -2%;
+  height: 10%;
+  border-radius: 50%;
+  background: rgba(0,0,0,.68);
+  box-shadow: 0 18px 24px rgba(0,0,0,.45);
+  transition: transform 1s ease, opacity 1s ease;
+}
+.open-button {
+  display: block;
+  position: relative;
+  width: min(88vw, 570px);
+  aspect-ratio: 1.06;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.envelope {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform:
+    translate3d(var(--move-x,0px),var(--move-y,0px),0)
+    rotateX(var(--tilt-x,0deg))
+    rotateY(var(--tilt-y,0deg));
+  transform-style: preserve-3d;
+  transition: transform .24s ease, opacity .9s ease;
+  will-change: transform;
+}
+
+/* Back panel: actual paper texture, lightly tinted with the requested brown. */
+.back-panel {
+  position: absolute;
+  z-index: 1;
+  inset: 2%;
+  border: 1px solid rgba(248,225,175,.55);
+  border-radius: 7px;
+  background-color: var(--accent);
+  background-image:
+    linear-gradient(145deg, rgba(255,255,255,.10), rgba(61,35,27,.16)),
+    url("./paper-olive.webp");
+  background-blend-mode: soft-light, multiply;
+  background-size: cover, 360px 360px;
+  background-repeat: no-repeat, repeat;
+  box-shadow:
+    0 19px 28px rgba(0,0,0,.38),
+    inset 0 0 24px rgba(48,28,22,.22);
+}
+.back-panel::before {
+  content: "";
+  position: absolute;
+  inset: 3%;
+  border: 1px solid rgba(240,216,164,.48);
+  border-radius: 4px;
+  pointer-events: none;
+}
+.back-panel::after {
+  content: "";
+  position: absolute;
+  inset: 5%;
+  border: 1px solid rgba(255,245,220,.16);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+/* Cream invitation card peeks out from the pocket. */
+.inner-card {
+  position: absolute;
+  z-index: 2;
+  top: 6%;
+  left: 9%;
+  right: 9%;
+  height: 85%;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+  padding: 18px;
+  color: var(--accent-dark);
+  background: url("./paper-cream.webp") center / 330px repeat, var(--cream);
+  box-shadow: 0 7px 15px rgba(0,0,0,.26), inset 0 0 16px rgba(105,75,48,.08);
+  transition: transform 1.6s cubic-bezier(.2,.8,.2,1);
+}
+.inner-card small {
+  color: #806d60;
+  font: 500 .72rem var(--serif);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.inner-card strong {
+  padding: .3em .15em .4em;
+  color: var(--accent);
+  font: clamp(1.3rem, 4.6vw, 1.9rem)/1.95 var(--moulpali);
+}
+.inner-card .small-date {
+  color: #6b5145;
+  font: 1rem var(--serif);
+  letter-spacing: .12em;
+}
+
+/* Real separate left, right, and bottom pocket panels with matching shadow copies. */
+.pocket-shadow, .pocket-panel {
+  position: absolute;
+  inset: 2%;
+  display: block;
+  pointer-events: none;
+}
+.pocket-shadow {
+  z-index: 3;
+  background: rgba(0,0,0,.34);
+  transform: translateY(7px);
+}
+.pocket-panel {
+  z-index: 4;
+  background-color: var(--accent);
+  background-image:
+    linear-gradient(145deg, rgba(255,255,255,.10), rgba(58,31,24,.18)),
+    url("./paper-olive.webp");
+  background-blend-mode: soft-light, multiply;
+  background-size: cover, 360px 360px;
+  background-repeat: no-repeat, repeat;
+  box-shadow: inset 0 1px 0 rgba(255,241,205,.2);
+}
+.pocket-shadow.left, .pocket-panel.left {
+  clip-path: polygon(0 0, 52% 51%, 0 100%);
+}
+.pocket-shadow.right, .pocket-panel.right {
+  clip-path: polygon(100% 0, 48% 51%, 100% 100%);
+}
+.pocket-shadow.bottom, .pocket-panel.bottom {
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+}
+.pocket-panel.left, .pocket-panel.right { z-index: 4; }
+.pocket-panel.bottom { z-index: 5; }
+
+/* Scalloped flap silhouette. HTML name text sits above the clip, so Khmer marks cannot be cut. */
+.flap {
+  position: absolute;
+  z-index: 6;
+  top: 2%;
+  left: 2%;
+  width: 96%;
+  height: 62%;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  transition: transform 1.55s cubic-bezier(.35,.04,.2,1);
+}
+.flap-shadow {
+  position: absolute;
+  z-index: -1;
+  inset: 4px -1px -8px;
+  background: rgba(0,0,0,.35);
+  clip-path: polygon(
+    0 0,100% 0,100% 70%,96% 70%,92% 82%,88% 70%,84% 70%,80% 82%,
+    76% 70%,72% 70%,68% 82%,64% 70%,60% 70%,56% 82%,52% 70%,48% 70%,
+    44% 82%,40% 70%,36% 70%,32% 82%,28% 70%,24% 70%,20% 82%,16% 70%,
+    12% 70%,8% 82%,4% 70%,0 70%
+  );
+  transform: translateY(7px);
+}
+.flap-face, .flap-lining {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  clip-path: polygon(
+    0 0,100% 0,100% 70%,96% 70%,92% 82%,88% 70%,84% 70%,80% 82%,
+    76% 70%,72% 70%,68% 82%,64% 70%,60% 70%,56% 82%,52% 70%,48% 70%,
+    44% 82%,40% 70%,36% 70%,32% 82%,28% 70%,24% 70%,20% 82%,16% 70%,
+    12% 70%,8% 82%,4% 70%,0 70%
+  );
+}
+.flap-face {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding-top: 5%;
+  background-color: var(--accent);
+  background-image:
+    linear-gradient(145deg, rgba(255,255,255,.12), rgba(58,31,24,.15)),
+    url("./paper-olive.webp");
+  background-blend-mode: soft-light, multiply;
+  background-size: cover, 360px 360px;
+  background-repeat: no-repeat, repeat;
+  box-shadow: inset 0 0 18px rgba(52,29,21,.2);
+}
+.flap-lining {
+  background:
+    linear-gradient(rgba(255,248,233,.12),rgba(255,248,233,.12)),
+    url("./paper-lining.webp") center / 340px repeat,
+    #eee0ca;
+  transform: rotateX(180deg);
+}
+.flap-crest { width: clamp(42px,10vw,67px); height: auto; }
+.flap-name {
+  position: absolute;
+  z-index: 2;
+  top: 27%;
+  left: 50%;
+  width: 94%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(7px,2.4vw,18px);
+  padding: .35em .12em .48em;
+  color: #f5e3b4;
+  font: clamp(2rem,8vw,3.75rem)/1.95 var(--moulpali);
+  text-shadow: 0 1px 0 rgba(255,247,216,.45), 0 3px 4px rgba(35,20,14,.82);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+.flap-name .heart { color: var(--gold-light); font: .62em var(--serif); }
+
+/* Fine foil line follows the scalloped edge; SVG contains shapes only, no Khmer text. */
+.flap-foil-line {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 45%;
+  width: 100%;
+  height: 30%;
+  pointer-events: none;
+}
+.flap-foil-line path {
+  fill: none;
+  stroke: url(#previewFoil);
+  stroke-width: 5;
+  vector-effect: non-scaling-stroke;
+}
+.foil-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.wax-seal {
+  position: absolute;
+  z-index: 9;
+  top: 58%;
+  left: 50%;
+  width: clamp(68px,15vw,102px);
+  height: auto;
+  border-radius: 50%;
+  box-shadow: 0 8px 17px rgba(0,0,0,.42), 0 0 19px rgba(230,198,118,.23);
+  transform: translate(-50%,-50%);
+  transition: transform .55s ease, opacity .55s ease;
+}
+.mouse-light {
+  position: absolute;
+  z-index: 10;
+  inset: 2%;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--light-x,50%) var(--light-y,25%), rgba(255,244,209,.2), transparent 40%);
+  mix-blend-mode: screen;
+}
+.open-hint { margin: 0; color: rgba(247,240,229,.78); font-size: .88rem; line-height: 1.9; }
+
+/* A deliberate, slow opening sequence. */
+.opening.seal-pressed .wax-seal { transform: translate(-50%,-50%) scale(.84); }
+.opening.seal-lifted .wax-seal {
+  opacity: 0;
+  transform: translate(95%,-210%) rotate(24deg) scale(.66);
+}
+.opening.flap-open .flap { transform: rotateX(180deg); }
+.opening.flap-behind .flap { z-index: 1; }
+.opening.card-out .inner-card {
+  z-index: 11;
+  transform: translateY(-78%) rotate(-2deg) translateZ(38px) scale(1.04);
+}
+.opening.env-away .envelope { opacity: 0; transform: translate3d(0,65px,0) scale(.92); }
+.opening.env-away .ground-shadow { opacity: 0; transform: scale(.72); }
+.opening.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
+
+/* Cover / approval screen */
+.cover {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 82px 22px 36px;
+  text-align: center;
+  background:
+    linear-gradient(rgba(24,17,14,.82), rgba(24,17,14,.87)),
+    var(--couple-photo),
+    url("./paper-olive.webp") center / 420px repeat,
+    #211916;
+}
+.cover::before, .cover::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(232,208,155,.28);
+  pointer-events: none;
+}
+.cover::after { inset: 21px; border-color: rgba(232,208,155,.12); }
+.cover-content { position: relative; z-index: 1; width: min(100%,780px); }
+.cover-corner { position: absolute; top: 18px; left: 18px; width: clamp(50px,11vw,100px); opacity: .86; }
+.cover-crest { width: clamp(56px,12vw,96px); margin: 0 auto 6px; }
+.cover-km {
+  margin: 0 auto 8px;
+  padding: .3em .1em .4em;
+  color: var(--gold-light);
+  font: clamp(.95rem,3vw,1.2rem)/2 var(--moul);
+}
+.cover-en {
+  margin: 0 auto 15px;
+  color: var(--gold-light);
+  font: clamp(1.7rem,5vw,2.6rem) "Pinyon Script",var(--serif);
+}
+.full-name-km {
+  margin: 0 auto;
+  padding: .32em .12em .42em;
+  color: #fff1cf;
+  font: clamp(1.75rem,7vw,3.4rem)/1.95 var(--moulpali);
+  text-shadow: 0 2px 4px rgba(0,0,0,.55);
+}
+.full-name-en {
+  margin: 5px auto 0;
+  color: #fff1cf;
+  font: clamp(2rem,7.5vw,4rem)/1.25 "Pinyon Script",var(--serif);
+}
+.romanized { margin: 5px auto 0; color: rgba(247,240,229,.78); font: 500 1rem var(--serif); }
+.divider { width: min(58vw,290px); height: 26px; object-fit: contain; margin: 12px auto; }
+.invite-line { margin: 0 auto 13px; color: var(--cream); font-size: .98rem; line-height: 2; }
+.date-line { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 9px 15px; margin: 13px auto; padding: 9px; border-block: 1px solid rgba(216,189,123,.5); color: #fff1cf; font-family: var(--serif); }
+.date-big { font-size: 1.9rem; }
+.lunar { margin: 5px auto 9px; color: rgba(247,240,229,.75); font-size: .86rem; line-height: 1.9; }
+.venue-name { margin: 0 auto; color: #fff1cf; font-size: .98rem; line-height: 2; }
+.cover-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; margin-top: 15px; }
+.cover-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 9px 17px;
+  border: 1px solid rgba(232,208,155,.65);
+  border-radius: 999px;
+  color: var(--cream);
+  background: rgba(35,25,20,.5);
+  text-decoration: none;
+  font-size: .87rem;
+}
+.scroll-cue { margin: 20px auto 0; color: rgba(247,240,229,.66); font: .75rem var(--serif); letter-spacing: .15em; }
+.scroll-cue span { display: block; color: var(--gold); font-size: 1.4rem; animation: bob 2s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(5px); } }
+
+@media (max-width: 520px) {
+  .opening { padding-inline: 9px; }
+  .stage { width: 96vw; margin-block: 20px 22px; }
+  .open-button { width: 91vw; }
+  .flap-name { top: 28%; font-size: clamp(1.95rem,8.2vw,3rem); }
+  .cover { padding: 74px 22px 28px; }
+  .cover-corner { top: 12px; left: 12px; }
+}
+@media (max-height: 620px) and (min-width: 521px) {
+  .opening { padding-block: 12px 18px; }
+  .stage { margin-block: 13px 16px; }
+  .cover { padding-block: 60px 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body data-lang="km">
+<svg class="foil-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="previewFoil" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9c7541"/>
+      <stop offset=".25" stop-color="#f1dda3"/>
+      <stop offset=".48" stop-color="#b38d53"/>
+      <stop offset=".72" stop-color="#fff0bd"/>
+      <stop offset="1" stop-color="#a78049"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<section class="opening" id="opening">
+  <div class="opening-content">
+    <p class="heading-km km-copy">សិរីសួស្តីអាពាហ៍ពិពាហ៍</p>
+    <p class="heading-en en-copy">The Wedding Invitation</p>
+
+    <div class="stage" id="stage">
+      <span class="ground-shadow" aria-hidden="true"></span>
+      <button class="open-button" id="openButton" type="button" aria-label="បើកសំបុត្រអញ្ជើញ">
+        <span class="envelope" id="envelope">
+          <span class="back-panel" aria-hidden="true"></span>
+
+          <span class="inner-card" aria-hidden="true">
+            <small>The wedding of</small>
+            <strong>បុត្រ ♥ លីន</strong>
+            <span class="small-date">19 · 12 · 2026</span>
+          </span>
+
+          <span class="pocket-shadow left" aria-hidden="true"></span>
+          <span class="pocket-panel left" aria-hidden="true"></span>
+          <span class="pocket-shadow right" aria-hidden="true"></span>
+          <span class="pocket-panel right" aria-hidden="true"></span>
+          <span class="pocket-shadow bottom" aria-hidden="true"></span>
+          <span class="pocket-panel bottom" aria-hidden="true"></span>
+
+          <span class="flap" aria-hidden="true">
+            <span class="flap-shadow"></span>
+            <span class="flap-face">
+              <img class="flap-crest" src="./crest.svg" alt="">
+              <svg class="flap-foil-line" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 570 C25 570 25 690 50 690 C75 690 75 570 100 570
+                  C125 570 125 690 150 690 C175 690 175 570 200 570
+                  C225 570 225 690 250 690 C275 690 275 570 300 570
+                  C325 570 325 690 350 690 C375 690 375 570 400 570
+                  C425 570 425 690 450 690 C475 690 475 570 500 570
+                  C525 570 525 690 550 690 C575 690 575 570 600 570
+                  C625 570 625 690 650 690 C675 690 675 570 700 570
+                  C725 570 725 690 750 690 C775 690 775 570 800 570
+                  C825 570 825 690 850 690 C875 690 875 570 900 570
+                  C925 570 925 690 950 690 C975 690 975 570 1000 570"/>
+              </svg>
+            </span>
+            <span class="flap-lining"></span>
+            <span class="flap-name">
+              <span>បុត្រ</span><span class="heart">♥</span><span>លីន</span>
+            </span>
+          </span>
+
+          <img class="wax-seal" src="./wax-seal.svg" alt="" aria-hidden="true">
+          <span class="mouse-light" aria-hidden="true"></span>
+        </span>
+      </button>
+    </div>
+
+    <p class="open-hint km-copy">ប៉ះ ឬ ចុចលើស្រោមសំបុត្រ ដើម្បីបើក</p>
+    <p class="open-hint en-copy">Tap or click the envelope to open</p>
+  </div>
+</section>
+
+<section class="cover" id="cover" hidden>
+  <img class="cover-corner" src="./corner.svg" alt="">
+  <div class="cover-content">
+    <img class="cover-crest" src="./crest.svg" alt="">
+    <p class="cover-km km-copy">សិរីសួស្តីអាពាហ៍ពិពាហ៍</p>
+    <p class="cover-en en-copy">The Wedding Invitation</p>
+
+    <h1 class="full-name-km km-copy">ណារ៉ា សិរីបុត្រ <span>♥</span> យឹម សុម៉ាលីន</h1>
+    <h1 class="full-name-en en-copy">Nara &amp; Somalin</h1>
+    <p class="romanized en-copy">Nara Sereyboth &amp; Yim Somalin</p>
+
+    <img class="divider" src="./divider.svg" alt="">
+    <p class="invite-line km-copy">សូមគោរពអញ្ជើញចូលរួមក្នុងពិធីអាពាហ៍ពិពាហ៍របស់យើងខ្ញុំ</p>
+    <p class="invite-line en-copy">You are warmly invited to celebrate our wedding.</p>
+
+    <div class="date-line">
+      <span class="km-copy">ថ្ងៃសៅរ៍</span>
+      <span class="date-big km-copy">១៩</span>
+      <span class="km-copy">ធ្នូ</span>
+      <span class="km-copy">២០២៦</span>
+      <span class="en-copy">Saturday, 19 December 2026</span>
+    </div>
+    <p class="lunar km-copy">ថ្ងៃសៅរ៍ ១០កើត ខែមិគសិរ ឆ្នាំមមី អដ្ឋស័ក ព.ស.២៥៧០</p>
+    <p class="lunar en-copy">Khmer lunar date: 10 Kheut of Mikasir, Year of the Horse, B.E. 2570</p>
+    <p class="venue-name">មជ្ឈមណ្ឌលមង្គលសេដ្ឋាច័ន្ទ (អាគារ B + C)</p>
+    <div class="cover-actions">
+      <a class="cover-link km-copy" href="https://www.google.com/maps/place/%E1%9E%98%E1%9E%87%E1%9F%92%E1%9E%88%E1%9E%98%E1%9E%8E%E1%9F%92%E1%9E%8C%E1%9E%9B%E1%9E%98%E1%9E%84%E1%9F%92%E1%9E%82%E1%9E%9B%E1%9E%9F%E1%9F%81%E1%9E%8A%E1%9F%92%E1%9E%8B%E1%9E%B6%E1%9E%85%E1%9F%90%E1%9E%93%E1%9F%92%E1%9E%91/@10.5982367,103.5495137,1068m/data=!3m2!1e3!4b1!4m6!3m5!1s0x31080b5418ed38dd:0x94813b17a463614c!8m2!3d10.5982314!4d103.5520886!16s%2Fg%2F11m0qnpq06?entry=ttu&amp;g_ep=EgoyMDI2MTExNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">បើកផែនទី ↗</a>
+      <a class="cover-link en-copy" href="https://www.google.com/maps/place/%E1%9E%98%E1%9E%87%E1%9F%92%E1%9E%88%E1%9E%98%E1%9E%8E%E1%9F%92%E1%9E%8C%E1%9E%9B%E1%9E%98%E1%9E%84%E1%9F%92%E1%9E%82%E1%9E%9B%E1%9E%9F%E1%9F%81%E1%9E%8A%E1%9F%92%E1%9E%8B%E1%9E%B6%E1%9E%85%E1%9F%90%E1%9E%93%E1%9F%92%E1%9E%91/@10.5982367,103.5495137,1068m/data=!3m2!1e3!4b1!4m6!3m5!1s0x31080b5418ed38dd:0x94813b17a463614c!8m2!3d10.5982314!4d103.5520886!16s%2Fg%2F11m0qnpq06?entry=ttu&amp;g_ep=EgoyMDI2MTExNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">Open Google Maps ↗</a>
+    </div>
+    <p class="scroll-cue km-copy">រំកិលចុះក្រោម<span>⌄</span></p>
+    <p class="scroll-cue en-copy">Scroll to explore<span>⌄</span></p>
+    <p class="credit">Design inspired by <a href="https://somethphay.me" target="_blank" rel="noopener noreferrer">Someth Phay</a></p>
+  </div>
+</section>
+
+<script>
+  const opening = document.getElementById("opening");
+  const cover = document.getElementById("cover");
+  const stage = document.getElementById("stage");
+  const envelope = document.getElementById("envelope");
+  const openButton = document.getElementById("openButton");
+  let opened = false;
+
+  stage.addEventListener("pointermove", event => {
+    if (event.pointerType !== "mouse" || opened) return;
+    const box = stage.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width - .5;
+    const y = (event.clientY - box.top) / box.height - .5;
+    envelope.style.setProperty("--tilt-x", `${-y * 7}deg`);
+    envelope.style.setProperty("--tilt-y", `${x * 10}deg`);
+    envelope.style.setProperty("--move-x", `${x * 6}px`);
+    envelope.style.setProperty("--move-y", `${y * 5}px`);
+    envelope.style.setProperty("--light-x", `${(x + .5) * 100}%`);
+    envelope.style.setProperty("--light-y", `${(y + .5) * 100}%`);
+  });
+
+  stage.addEventListener("pointerleave", () => {
+    envelope.style.setProperty("--tilt-x", "0deg");
+    envelope.style.setProperty("--tilt-y", "0deg");
+    envelope.style.setProperty("--move-x", "0px");
+    envelope.style.setProperty("--move-y", "0px");
+    envelope.style.setProperty("--light-x", "50%");
+    envelope.style.setProperty("--light-y", "25%");
+  });
+
+  openButton.addEventListener("click", () => {
+    if (opened) return;
+    opened = true;
+    openButton.disabled = true;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const times = reduced
+      ? {press:20,lift:45,flap:70,card:95,behind:110,away:135,cover:170}
+      : {press:0,lift:520,flap:950,card:2050,behind:2550,away:4300,cover:5500};
+
+    opening.classList.add("seal-pressed");
+    setTimeout(() => opening.classList.add("seal-lifted"), times.lift);
+    setTimeout(() => opening.classList.add("flap-open"), times.flap);
+    setTimeout(() => opening.classList.add("card-out"), times.card);
+    setTimeout(() => opening.classList.add("flap-behind"), times.behind);
+    setTimeout(() => opening.classList.add("env-away"), times.away);
+    setTimeout(() => {
+      opening.classList.add("fade-out");
+      window.setTimeout(() => {
+        opening.hidden = true;
+        cover.hidden = false;
+        requestAnimationFrame(() => cover.classList.add("is-visible"));
+        document.body.classList.add("opened");
+      }, reduced ? 30 : 850);
+    }, times.cover);
+  });
+
+  const languageButton = document.createElement("button");
+  languageButton.className = "language-button";
+  languageButton.type = "button";
+  languageButton.textContent = "EN";
+  languageButton.setAttribute("aria-label", "Change language");
+  languageButton.style.cssText =
+    "position:fixed;top:max(14px,env(safe-area-inset-top));right:18px;z-index:30;padding:7px 13px;border:1px solid rgba(232,208,155,.6);border-radius:999px;color:#f7f0e5;background:rgba(30,22,18,.55);cursor:pointer";
+  document.body.appendChild(languageButton);
+  languageButton.addEventListener("click", () => {
+    const next = document.body.dataset.lang === "km" ? "en" : "km";
+    document.body.dataset.lang = next;
+    document.documentElement.lang = next;
+    languageButton.textContent = next === "km" ? "EN" : "ខ្មែរ";
+  });
+</script>
+</body>
+</html>
