@@ -1,247 +1,462 @@
 <!doctype html>
 <html lang="km">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#8c5c4a">
-<title>បុត្រ &amp; លីន — Wedding Invitation</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600&family=Moul&family=Moulpali&family&Cormorant+Garamond:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#8c5c4a">
+  <title>បុត្រ &amp; លីន — Wedding Invitation</title>
 
-<style>
-:root {
-  --accent:#8c5c4a; --deep:#50342b; --gold:#d5b777; --gold-light:#f1dfad;
-  --cream:#f7f0e5; --dark:#191412;
-  --khmer:"Kantumruy Pro","Noto Sans Khmer",sans-serif;
-  --moul:"Moul","Kantumruy Pro",serif;
-  --moulpali:"Moulpali","Kantumruy Pro",serif;
-  --serif:"Cormorant Garamond",Georgia,serif;
-}
-* { box-sizing:border-box; }
-html,body { margin:0; min-height:100%; background:var(--dark); }
-body { color:var(--cream); font-family:var(--khmer); overflow-x:hidden; }
-button,a { font:inherit; }
-button:focus-visible,a:focus-visible { outline:3px solid var(--gold); outline-offset:4px; }
-[hidden] { display:none!important; }
-.km-copy { line-height:2; }
-.en-copy { font-family:var(--serif); }
-body[data-lang="km"] .en-copy { display:none!important; }
-body[data-lang="en"] .km-copy { display:none!important; }
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Kantumruy+Pro:wght@300;400;500;600&family=Moul&family=Moulpali&family=Pinyon+Script&display=swap" rel="stylesheet">
 
-.language-toggle {
-  position:fixed; z-index:30; top:max(14px,env(safe-area-inset-top)); right:18px;
-  padding:7px 13px; border:1px solid rgba(235,216,173,.62); border-radius:999px;
-  color:var(--cream); background:rgba(25,19,16,.62); cursor:pointer;
-}
-.opening {
-  min-height:100svh; display:grid; place-items:center; position:relative; isolation:isolate;
-  overflow:hidden; padding:max(22px,env(safe-area-inset-top)) 12px 42px; text-align:center;
-  background:
-    linear-gradient(rgba(18,14,12,.82),rgba(18,14,12,.87)),
-    url("./paper-cream.png") center/420px repeat,
-    radial-gradient(ellipse at 50% 72%,rgba(213,183,119,.17),transparent 46%),
-    #1c1714;
-  transition:opacity 1s ease,visibility 1s ease;
-}
-.opening:before,.opening:after {
-  content:""; position:absolute; z-index:-1; width:min(82vw,680px); aspect-ratio:1;
-  border:1px solid rgba(235,216,169,.13); border-radius:50%;
-  transform:scaleY(.39) rotate(-28deg); pointer-events:none;
-}
-.opening:after { width:min(60vw,490px); transform:scaleY(.39) rotate(28deg); }
-.opening-content { width:min(100%,720px); }
-.opening-title-km {
-  margin:0 auto 3px; padding:.3em .1em .38em; color:var(--gold-light);
-  font:clamp(1rem,4vw,1.45rem)/2 var(--moul);
-}
-.opening-title-en {
-  margin:0; color:var(--gold-light);
-  font:clamp(1.45rem,5vw,2.1rem) "Pinyon Script",var(--serif);
-}
-.stage { position:relative; width:min(92vw,620px); margin:25px auto; perspective:1450px; touch-action:manipulation; }
-.ground-shadow {
-  position:absolute; left:9%; right:9%; bottom:-2%; height:10%; border-radius:50%;
-  background:rgba(0,0,0,.72); box-shadow:0 18px 26px rgba(0,0,0,.48);
-  transition:transform 1s ease,opacity 1s ease;
-}
-.open-button {
-  display:block; position:relative; width:min(88vw,570px); aspect-ratio:1.06;
-  margin:auto; padding:0; border:0; background:transparent; cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
-}
+  <style>
+    :root {
+      --accent: #8c5c4a;
+      --accent-dark: #51352b;
+      --gold: #d5b777;
+      --gold-light: #f1dfad;
+      --cream: #f7f0e5;
+      --dark: #191412;
+      --khmer: "Kantumruy Pro", "Noto Sans Khmer", sans-serif;
+      --moul: "Moul", "Kantumruy Pro", serif;
+      --moulpali: "Moulpali", "Kantumruy Pro", serif;
+      --serif: "Cormorant Garamond", Georgia, serif;
+    }
 
-/* 3D envelope: no CSS filter on this parent. */
-.envelope {
-  position:absolute; inset:0; display:block;
-  transform:translate3d(var(--mx,0px),var(--my,0px),0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
-  transform-style:preserve-3d; transition:transform .24s ease,opacity 1s ease; will-change:transform;
-}
-.back-panel {
-  position:absolute; z-index:1; inset:2%; border:1px solid rgba(248,225,175,.56);
-  border-radius:7px; background:url("./paper-terracotta.png") center/340px repeat,var(--accent);
-  box-shadow:0 20px 30px rgba(0,0,0,.42),inset 0 0 24px rgba(48,28,22,.22);
-}
-.back-panel:before {
-  content:""; position:absolute; inset:3%; border:1px solid rgba(239,216,164,.48);
-  border-radius:4px; pointer-events:none;
-}
-.back-panel:after {
-  content:""; position:absolute; inset:5%; border:1px solid rgba(255,245,220,.15);
-  border-radius:3px; box-shadow:inset 0 0 18px rgba(50,29,22,.1); pointer-events:none;
-}
-.inner-card {
-  position:absolute; z-index:2; top:6%; left:9%; right:9%; height:85%;
-  display:grid; align-content:center; justify-items:center; gap:8px; padding:18px;
-  color:var(--deep); background:url("./paper-cream.png") center/330px repeat,var(--cream);
-  box-shadow:0 9px 17px rgba(0,0,0,.34),inset 0 0 19px rgba(105,75,48,.09);
-  transition:transform 1.7s cubic-bezier(.2,.8,.2,1);
-}
-.inner-card small { color:#806d60; font:500 .72rem var(--serif); letter-spacing:.13em; text-transform:uppercase; }
-.inner-card strong { padding:.32em .15em .43em; color:var(--accent); font:clamp(1.3rem,4.8vw,1.9rem)/1.95 var(--moulpali); }
-.inner-card .card-date { color:#6b5145; font:1rem var(--serif); letter-spacing:.12em; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--dark); }
+    body { color: var(--cream); font-family: var(--khmer); overflow-x: hidden; }
+    button, a { font: inherit; }
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 4px;
+    }
+    [hidden] { display: none !important; }
 
-.fold-shadow,.fold-panel {
-  position:absolute; inset:2%; display:block; pointer-events:none;
-}
-.fold-shadow { z-index:3; background:rgba(0,0,0,.39); transform:translateY(8px); }
-.fold-panel {
-  z-index:4; background:url("./paper-terracotta.png") center/340px repeat,var(--accent);
-  box-shadow:inset 0 1px 0 rgba(255,241,205,.24);
-}
-.fold-shadow.left,.fold-panel.left { clip-path:polygon(0 0,52% 51%,0 100%); }
-.fold-shadow.right,.fold-panel.right { clip-path:polygon(100% 0,48% 51%,100% 100%); }
-.fold-shadow.bottom,.fold-panel.bottom { clip-path:polygon(0 100%,50% 48%,100% 100%); }
-.fold-panel.bottom { z-index:5; }
+    .km-copy { line-height: 2; }
+    .en-copy { font-family: var(--serif); }
+    body[data-lang="km"] .en-copy { display: none !important; }
+    body[data-lang="en"] .km-copy { display: none !important; }
 
-.flap {
-  position:absolute; z-index:6; top:2%; left:2%; width:96%; height:63%;
-  transform-origin:50% 0; transform-style:preserve-3d;
-  transition:transform 1.6s cubic-bezier(.35,.04,.2,1);
-}
-.flap-shadow {
-  position:absolute; z-index:-1; inset:6px -1px -8px; background:rgba(0,0,0,.43);
-  clip-path:polygon(0 0,100% 0,100% 70%,96% 70%,92% 82%,88% 70%,84% 70%,80% 82%,
-    76% 70%,72% 70%,68% 82%,64% 70%,60% 70%,56% 82%,52% 70%,48% 70%,44% 82%,
-    40% 70%,36% 70%,32% 82%,28% 70%,24% 70%,20% 82%,16% 70%,12% 70%,8% 82%,4% 70%,0 70%);
-  transform:translateY(8px);
-}
-.flap-front,.flap-lining {
-  position:absolute; inset:0; backface-visibility:hidden;
-  clip-path:polygon(0 0,100% 0,100% 70%,96% 70%,92% 82%,88% 70%,84% 70%,80% 82%,
-    76% 70%,72% 70%,68% 82%,64% 70%,60% 70%,56% 82%,52% 70%,48% 70%,44% 82%,
-    40% 70%,36% 70%,32% 82%,28% 70%,24% 70%,20% 82%,16% 70%,12% 70%,8% 82%,4% 70%,0 70%);
-}
-.flap-front {
-  display:grid; justify-items:center; align-content:start; padding-top:4%;
-  background:url("./paper-terracotta.png") center/340px repeat,var(--accent);
-  box-shadow:inset 0 0 19px rgba(52,29,21,.25);
-}
-.flap-lining {
-  background:url("./paper-lining.png") center/340px repeat,#eee2cf;
-  transform:rotateX(180deg);
-}
-.flap-crest { width:clamp(43px,10vw,68px); height:auto; margin-top:1%; }
-.flap-name {
-  position:absolute; z-index:2; top:24%; left:50%; width:94%;
-  display:flex; justify-content:center; align-items:center; gap:clamp(7px,2.4vw,18px);
-  padding:.4em .12em .5em; color:#f5e3b4;
-  font:clamp(2rem,8vw,3.75rem)/1.95 var(--moulpali);
-  text-shadow:0 1px 0 rgba(255,247,216,.45),0 3px 4px rgba(35,20,14,.82);
-  white-space:nowrap; pointer-events:none; transform:translateX(-50%);
-}
-.flap-name .heart { color:var(--gold-light); font:.62em var(--serif); }
-.foil-line { position:absolute; z-index:1; left:0; top:46%; width:100%; height:28%; pointer-events:none; }
-.foil-line path { fill:none; stroke:url(#foil); stroke-width:4; vector-effect:non-scaling-stroke; }
+    .language-toggle {
+      position: fixed;
+      z-index: 30;
+      top: max(14px, env(safe-area-inset-top));
+      right: 18px;
+      padding: 7px 13px;
+      border: 1px solid rgba(235,216,173,.62);
+      border-radius: 999px;
+      color: var(--cream);
+      background: rgba(25,19,16,.62);
+      cursor: pointer;
+    }
 
-.wax {
-  position:absolute; z-index:9; top:58%; left:50%; width:clamp(72px,15vw,106px); height:auto;
-  overflow:visible; transform:translate(-50%,-50%); transition:transform .6s ease,opacity .6s ease;
-}
-.wax .body { fill:url(#waxGold); stroke:#89643b; stroke-width:2.2; }
-.wax .shine { fill:url(#specular); }
-.wax .emboss { fill:none; stroke:rgba(255,244,205,.9); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
-.mouse-light {
-  position:absolute; z-index:10; inset:2%; pointer-events:none;
-  background:radial-gradient(circle at var(--lx,50%) var(--ly,25%),rgba(255,245,210,.2),transparent 40%);
-  mix-blend-mode:screen;
-}
-.hint { margin:0; color:rgba(247,240,229,.8); font-size:.9rem; line-height:1.9; }
+    /* Opening screen */
+    .opening {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: max(22px, env(safe-area-inset-top)) 12px 42px;
+      text-align: center;
+      background:
+        linear-gradient(rgba(18,14,12,.82), rgba(18,14,12,.87)),
+        url("./paper-cream.png") center / 420px repeat,
+        radial-gradient(ellipse at 50% 72%, rgba(213,183,119,.17), transparent 46%),
+        #1c1714;
+      transition: opacity 1s ease, visibility 1s ease;
+    }
+    .opening::before, .opening::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: min(82vw, 680px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(235,216,169,.13);
+      border-radius: 50%;
+      transform: scaleY(.39) rotate(-28deg);
+      pointer-events: none;
+    }
+    .opening::after {
+      width: min(60vw, 490px);
+      transform: scaleY(.39) rotate(28deg);
+    }
+    .opening-content { width: min(100%, 720px); }
+    .opening-title-km {
+      margin: 0 auto 3px;
+      padding: .3em .1em .38em;
+      color: var(--gold-light);
+      font: clamp(1rem,4vw,1.45rem)/2 var(--moul);
+    }
+    .opening-title-en {
+      margin: 0;
+      color: var(--gold-light);
+      font: clamp(1.45rem,5vw,2.1rem) "Pinyon Script", var(--serif);
+    }
 
-/* Slow by-hand sequence. */
-.opening.seal-pressed .wax { transform:translate(-50%,-50%) scale(.84); }
-.opening.seal-lifted .wax { opacity:0; transform:translate(100%,-220%) rotate(24deg) scale(.66); }
-.opening.flap-open .flap { transform:rotateX(180deg); }
-.opening.flap-behind .flap { z-index:1; }
-.opening.card-out .inner-card {
-  z-index:12; transform:translateY(-76%) rotate(-2deg) translateZ(42px) scale(1.05);
-}
-.opening.envelope-away .envelope { opacity:0; transform:translate3d(0,65px,0) scale(.92); transition:transform 1s ease,opacity 1s ease; }
-.opening.envelope-away .ground-shadow { opacity:0; transform:scale(.72); }
-.opening.fade-away { opacity:0; visibility:hidden; pointer-events:none; }
+    .stage {
+      position: relative;
+      width: min(92vw, 620px);
+      margin: 25px auto;
+      perspective: 1450px;
+      touch-action: manipulation;
+    }
+    .ground-shadow {
+      position: absolute;
+      left: 9%;
+      right: 9%;
+      bottom: -2%;
+      height: 10%;
+      border-radius: 50%;
+      background: rgba(0,0,0,.72);
+      box-shadow: 0 18px 26px rgba(0,0,0,.48);
+      transition: transform 1s ease, opacity 1s ease;
+    }
+    .open-button {
+      display: block;
+      position: relative;
+      width: min(88vw, 570px);
+      aspect-ratio: 1.06;
+      margin: auto;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-.cover {
-  min-height:100svh; display:grid; place-items:center; position:relative; overflow:hidden;
-  padding:78px 22px 32px; text-align:center;
-  background:linear-gradient(rgba(23,17,14,.83),rgba(23,17,14,.88)),url("./paper-cream.png") center/420px repeat,#1b1512;
-  opacity:0; transition:opacity 1s ease;
-}
-.cover.visible { opacity:1; }
-.cover::before,.cover::after {
-  content:""; position:absolute; inset:14px; border:1px solid rgba(232,208,155,.28); pointer-events:none;
-}
-.cover::after { inset:21px; border-color:rgba(232,208,155,.12); }
-.cover-content { position:relative; z-index:1; width:min(100%,780px); }
-.corner-art { position:absolute; top:17px; left:17px; width:clamp(65px,12vw,115px); opacity:.82; }
-.crest-art { display:block; width:clamp(60px,12vw,100px); margin:0 auto 6px; }
-.cover-title { margin:0 auto 8px; padding:.3em .1em .4em; color:var(--gold-light); font:clamp(.95rem,3vw,1.2rem)/2 var(--moul); }
-.cover-script { margin:0 auto 15px; color:var(--gold-light); font:clamp(1.7rem,5vw,2.6rem) "Pinyon Script",var(--serif); }
-.full-km { margin:0 auto; padding:.32em .12em .42em; color:#fff1cf; font:clamp(1.75rem,7vw,3.4rem)/1.95 var(--moulpali); text-shadow:0 2px 4px rgba(0,0,0,.55); }
-.full-en { margin:5px auto 0; color:#fff1cf; font:clamp(2rem,7.5vw,4rem)/1.25 "Pinyon Script",var(--serif); }
-.romanized { margin:5px auto 0; color:rgba(247,240,229,.78); font:500 1rem var(--serif); }
-.divider-art { width:min(58vw,290px); height:27px; object-fit:contain; margin:12px auto; }
-.invite { margin:0 auto 13px; color:var(--cream); font-size:.98rem; line-height:2; }
-.date-line {
-  display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:9px 15px;
-  margin:13px auto; padding:9px; border-block:1px solid rgba(216,189,123,.5);
-  color:#fff1cf; font-family:var(--serif);
-}
-.date-big { font-size:1.9rem; }
-.lunar { margin:5px auto 9px; color:rgba(247,240,229,.75); font-size:.86rem; line-height:1.9; }
-.venue { margin:0 auto; color:#fff1cf; font-size:.98rem; line-height:2; }
-.map-link {
-  display:inline-flex; justify-content:center; align-items:center; min-height:42px; margin-top:14px;
-  padding:9px 17px; border:1px solid rgba(232,208,155,.65); border-radius:999px;
-  color:var(--cream); background:rgba(35,25,20,.5); text-decoration:none; font-size:.87rem;
-}
-.scroll { margin:20px auto 0; color:rgba(247,240,229,.66); font:.75rem var(--serif); letter-spacing:.15em; }
-.scroll span { display:block; color:var(--gold); font-size:1.4rem; animation:bob 2s ease-in-out infinite; }
-@keyframes bob { 50% { transform:translateY(5px); } }
-.language-toggle {
-  position:fixed; z-index:20; top:max(14px,env(safe-area-inset-top)); right:18px; padding:7px 13px;
-  border:1px solid rgba(232,208,155,.65); border-radius:999px; color:var(--cream);
-  background:rgba(25,19,16,.6); cursor:pointer;
-}
-@media (max-width:520px) {
-  .opening { padding-inline:8px; }
-  .stage { width:96vw; margin-block:20px 22px; }
-  .open-button { width:91vw; }
-  .flap-name { top:27%; font-size:clamp(1.9rem,8vw,3rem); }
-  .cover { padding:72px 20px 28px; }
-  .corner-art { top:12px; left:12px; }
-}
-@media (max-height:620px) and (min-width:521px) {
-  .opening { padding-block:12px 18px; }
-  .stage { margin-block:13px 16px; }
-  .cover { padding-block:58px 20px; }
-}
-@media (prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    scroll-behavior:auto!important; animation-duration:.01ms!important;
-    animation-iteration-count:1!important; transition-duration:.01ms!important;
-  }
-}
-</style>
+    /* Three-dimensional envelope. Shadows belong to its paper layers, not the 3D parent. */
+    .envelope {
+      position: absolute;
+      inset: 0;
+      display: block;
+      transform:
+        translate3d(var(--move-x,0px),var(--move-y,0px),0)
+        rotateX(var(--tilt-x,0deg))
+        rotateY(var(--tilt-y,0deg));
+      transform-style: preserve-3d;
+      transition: transform .24s ease, opacity 1s ease;
+      will-change: transform;
+    }
+    .back-panel {
+      position: absolute;
+      z-index: 1;
+      inset: 2%;
+      border: 1px solid rgba(248,225,175,.56);
+      border-radius: 7px;
+      background: url("./paper-terracotta.png") center / 340px repeat, var(--accent);
+      box-shadow: 0 20px 30px rgba(0,0,0,.42), inset 0 0 24px rgba(48,28,22,.22);
+    }
+    .back-panel::before {
+      content: "";
+      position: absolute;
+      inset: 3%;
+      border: 1px solid rgba(239,216,164,.48);
+      border-radius: 4px;
+      pointer-events: none;
+    }
+    .back-panel::after {
+      content: "";
+      position: absolute;
+      inset: 5%;
+      border: 1px solid rgba(255,245,220,.15);
+      border-radius: 3px;
+      box-shadow: inset 0 0 18px rgba(50,29,22,.1);
+      pointer-events: none;
+    }
+
+    .inner-card {
+      position: absolute;
+      z-index: 2;
+      top: 6%;
+      left: 9%;
+      right: 9%;
+      height: 85%;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: 8px;
+      padding: 18px;
+      color: var(--accent-dark);
+      background: url("./paper-cream.png") center / 330px repeat, var(--cream);
+      box-shadow: 0 9px 17px rgba(0,0,0,.34), inset 0 0 19px rgba(105,75,48,.09);
+      transition: transform 1.7s cubic-bezier(.2,.8,.2,1);
+    }
+    .inner-card small {
+      color: #806d60;
+      font: 500 .72rem var(--serif);
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .inner-card strong {
+      padding: .32em .15em .43em;
+      color: var(--accent);
+      font: clamp(1.3rem,4.8vw,1.9rem)/1.95 var(--moulpali);
+    }
+    .inner-card .card-date {
+      color: #6b5145;
+      font: 1rem var(--serif);
+      letter-spacing: .12em;
+    }
+
+    /* Separate folded panels and their offset edge shadows. */
+    .fold-shadow, .fold-panel {
+      position: absolute;
+      inset: 2%;
+      display: block;
+      pointer-events: none;
+    }
+    .fold-shadow {
+      z-index: 3;
+      background: rgba(0,0,0,.39);
+      transform: translateY(8px);
+    }
+    .fold-panel {
+      z-index: 4;
+      background: url("./paper-terracotta.png") center / 340px repeat, var(--accent);
+      box-shadow: inset 0 1px 0 rgba(255,241,205,.24);
+    }
+    .fold-shadow.left, .fold-panel.left { clip-path: polygon(0 0,52% 51%,0 100%); }
+    .fold-shadow.right, .fold-panel.right { clip-path: polygon(100% 0,48% 51%,100% 100%); }
+    .fold-shadow.bottom, .fold-panel.bottom { clip-path: polygon(0 100%,50% 48%,100% 100%); }
+    .fold-panel.bottom { z-index: 5; }
+
+    /* Scalloped flap and cream lining. Name text stays outside the clip path. */
+    .flap {
+      position: absolute;
+      z-index: 6;
+      top: 2%;
+      left: 2%;
+      width: 96%;
+      height: 63%;
+      transform-origin: 50% 0;
+      transform-style: preserve-3d;
+      transition: transform 1.6s cubic-bezier(.35,.04,.2,1);
+    }
+    .flap-shadow {
+      position: absolute;
+      z-index: -1;
+      inset: 6px -1px -8px;
+      background: rgba(0,0,0,.43);
+      clip-path: polygon(0 0,100% 0,100% 70%,96% 70%,92% 82%,88% 70%,84% 70%,80% 82%,
+        76% 70%,72% 70%,68% 82%,64% 70%,60% 70%,56% 82%,52% 70%,48% 70%,44% 82%,
+        40% 70%,36% 70%,32% 82%,28% 70%,24% 70%,20% 82%,16% 70%,12% 70%,8% 82%,4% 70%,0 70%);
+      transform: translateY(8px);
+    }
+    .flap-front, .flap-lining {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      clip-path: polygon(0 0,100% 0,100% 70%,96% 70%,92% 82%,88% 70%,84% 70%,80% 82%,
+        76% 70%,72% 70%,68% 82%,64% 70%,60% 70%,56% 82%,52% 70%,48% 70%,44% 82%,
+        40% 70%,36% 70%,32% 82%,28% 70%,24% 70%,20% 82%,16% 70%,12% 70%,8% 82%,4% 70%,0 70%);
+    }
+    .flap-front {
+      display: grid;
+      justify-items: center;
+      align-content: start;
+      padding-top: 4%;
+      background: url("./paper-terracotta.png") center / 340px repeat, var(--accent);
+      box-shadow: inset 0 0 19px rgba(52,29,21,.25);
+    }
+    .flap-lining {
+      background: url("./paper-lining.png") center / 340px repeat, #eee2cf;
+      transform: rotateX(180deg);
+    }
+    .flap-crest { width: clamp(43px,10vw,68px); height: auto; margin-top: 1%; }
+    .flap-name {
+      position: absolute;
+      z-index: 2;
+      top: 24%;
+      left: 50%;
+      width: 94%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(7px,2.4vw,18px);
+      padding: .4em .12em .5em;
+      color: #f5e3b4;
+      font: clamp(2rem,8vw,3.75rem)/1.95 var(--moulpali);
+      text-shadow: 0 1px 0 rgba(255,247,216,.45), 0 3px 4px rgba(35,20,14,.82);
+      white-space: nowrap;
+      pointer-events: none;
+      transform: translateX(-50%);
+    }
+    .flap-name .heart { color: var(--gold-light); font: .62em var(--serif); }
+    .foil-line { position: absolute; z-index: 1; left: 0; top: 46%; width: 100%; height: 28%; pointer-events: none; }
+    .foil-line path { fill: none; stroke: url(#foil); stroke-width: 4; vector-effect: non-scaling-stroke; }
+
+    .wax {
+      position: absolute;
+      z-index: 9;
+      top: 58%;
+      left: 50%;
+      width: clamp(72px,15vw,106px);
+      height: auto;
+      overflow: visible;
+      transform: translate(-50%,-50%);
+      transition: transform .6s ease, opacity .6s ease;
+    }
+    .wax .body { fill: url(#waxGold); stroke: #89643b; stroke-width: 2.2; }
+    .wax .shine { fill: url(#specular); }
+    .wax .emboss {
+      fill: none;
+      stroke: rgba(255,244,205,.9);
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .mouse-light {
+      position: absolute;
+      z-index: 10;
+      inset: 2%;
+      pointer-events: none;
+      background: radial-gradient(circle at var(--lx,50%) var(--ly,25%),rgba(255,245,210,.2),transparent 40%);
+      mix-blend-mode: screen;
+    }
+    .hint { margin: 0; color: rgba(247,240,229,.8); font-size: .9rem; line-height: 1.9; }
+
+    /* Slow opening. */
+    .opening.seal-pressed .wax { transform: translate(-50%,-50%) scale(.84); }
+    .opening.seal-lifted .wax { opacity: 0; transform: translate(100%,-220%) rotate(24deg) scale(.66); }
+    .opening.flap-open .flap { transform: rotateX(180deg); }
+    .opening.flap-behind .flap { z-index: 1; }
+    .opening.card-out .inner-card {
+      z-index: 12;
+      transform: translateY(-76%) rotate(-2deg) translateZ(42px) scale(1.05);
+    }
+    .opening.envelope-away .envelope {
+      opacity: 0;
+      transform: translate3d(0,65px,0) scale(.92);
+      transition: transform 1s ease, opacity 1s ease;
+    }
+    .opening.envelope-away .ground-shadow { opacity: 0; transform: scale(.72); }
+    .opening.fade-away { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    /* Centered cover typography/layout from your reference. */
+    .cover {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 78px 22px 32px;
+      text-align: center;
+      background:
+        linear-gradient(rgba(23,17,14,.83),rgba(23,17,14,.88)),
+        url("./paper-cream.png") center / 420px repeat,
+        #1b1512;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    .cover.visible { opacity: 1; }
+    .cover::before, .cover::after {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(232,208,155,.28);
+      pointer-events: none;
+    }
+    .cover::after { inset: 21px; border-color: rgba(232,208,155,.12); }
+    .cover-content { position: relative; z-index: 1; width: min(100%,780px); }
+    .corner-art { position: absolute; top: 17px; left: 17px; width: clamp(65px,12vw,115px); opacity: .82; }
+    .crest-art { display: block; width: clamp(60px,12vw,100px); margin: 0 auto 6px; }
+    .cover-title {
+      margin: 0 auto 8px;
+      padding: .3em .1em .4em;
+      color: var(--gold-light);
+      font: clamp(.95rem,3vw,1.2rem)/2 var(--moul);
+    }
+    .cover-script {
+      margin: 0 auto 15px;
+      color: var(--gold-light);
+      font: clamp(1.7rem,5vw,2.6rem) "Pinyon Script",var(--serif);
+    }
+    .full-km {
+      margin: 0 auto;
+      padding: .32em .12em .42em;
+      color: #fff1cf;
+      font: clamp(1.75rem,7vw,3.4rem)/1.95 var(--moulpali);
+      text-shadow: 0 2px 4px rgba(0,0,0,.55);
+    }
+    .full-en {
+      margin: 5px auto 0;
+      color: #fff1cf;
+      font: clamp(2rem,7.5vw,4rem)/1.25 "Pinyon Script",var(--serif);
+    }
+    .romanized { margin: 5px auto 0; color: rgba(247,240,229,.78); font: 500 1rem var(--serif); }
+    .divider-art { width: min(58vw,290px); height: 27px; object-fit: contain; margin: 12px auto; }
+    .invite { margin: 0 auto 13px; color: var(--cream); font-size: .98rem; line-height: 2; }
+    .date-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 9px 15px;
+      margin: 13px auto;
+      padding: 9px;
+      border-block: 1px solid rgba(216,189,123,.5);
+      color: #fff1cf;
+      font-family: var(--serif);
+    }
+    .date-big { font-size: 1.9rem; }
+    .lunar { margin: 5px auto 9px; color: rgba(247,240,229,.75); font-size: .86rem; line-height: 1.9; }
+    .venue { margin: 0 auto; color: #fff1cf; font-size: .98rem; line-height: 2; }
+    .map-link {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 42px;
+      margin-top: 14px;
+      padding: 9px 17px;
+      border: 1px solid rgba(232,208,155,.65);
+      border-radius: 999px;
+      color: var(--cream);
+      background: rgba(35,25,20,.5);
+      text-decoration: none;
+      font-size: .87rem;
+    }
+    .scroll { margin: 20px auto 0; color: rgba(247,240,229,.66); font: .75rem var(--serif); letter-spacing: .15em; }
+    .scroll span { display: block; color: var(--gold); font-size: 1.4rem; animation: bob 2s ease-in-out infinite; }
+    @keyframes bob { 50% { transform: translateY(5px); } }
+
+    .language-toggle {
+      position: fixed;
+      z-index: 20;
+      top: max(14px,env(safe-area-inset-top));
+      right: 18px;
+      padding: 7px 13px;
+      border: 1px solid rgba(232,208,155,.65);
+      border-radius: 999px;
+      color: var(--cream);
+      background: rgba(25,19,16,.6);
+      cursor: pointer;
+    }
+    @media (max-width:520px) {
+      .opening { padding-inline: 8px; }
+      .stage { width: 96vw; margin-block: 20px 22px; }
+      .open-button { width: 91vw; }
+      .flap-name { top: 27%; font-size: clamp(1.9rem,8vw,3rem); }
+      .cover { padding: 72px 20px 28px; }
+      .corner-art { top: 12px; left: 12px; }
+    }
+    @media (max-height:620px) and (min-width:521px) {
+      .opening { padding-block: 12px 18px; }
+      .stage { margin-block: 13px 16px; }
+      .cover { padding-block: 58px 20px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
 
 <body data-lang="km">
@@ -274,7 +489,6 @@ body[data-lang="en"] .km-copy { display:none!important; }
   <div class="opening-content">
     <p class="opening-title-km km-copy">សិរីសួស្តីអាពាហ៍ពិពាហ៍</p>
     <p class="opening-title-en en-copy">The Wedding Invitation</p>
-
     <div class="stage" id="stage">
       <span class="ground-shadow" aria-hidden="true"></span>
       <button class="open-button" id="openButton" type="button" aria-label="បើកសំបុត្រអញ្ជើញ">
@@ -285,7 +499,6 @@ body[data-lang="en"] .km-copy { display:none!important; }
             <strong>បុត្រ ♥ លីន</strong>
             <span class="card-date">19 · 12 · 2026</span>
           </span>
-
           <span class="fold-shadow left" aria-hidden="true"></span><span class="fold-panel left" aria-hidden="true"></span>
           <span class="fold-shadow right" aria-hidden="true"></span><span class="fold-panel right" aria-hidden="true"></span>
           <span class="fold-shadow bottom" aria-hidden="true"></span><span class="fold-panel bottom" aria-hidden="true"></span>
@@ -318,7 +531,6 @@ body[data-lang="en"] .km-copy { display:none!important; }
         </span>
       </button>
     </div>
-
     <p class="hint km-copy">ប៉ះ ឬ ចុចលើស្រោមសំបុត្រ ដើម្បីបើក</p>
     <p class="hint en-copy">Tap or click the envelope to open</p>
   </div>
@@ -342,21 +554,35 @@ body[data-lang="en"] .km-copy { display:none!important; }
 
     <p class="cover-title km-copy">សិរីសួស្តីអាពាហ៍ពិពាហ៍</p>
     <p class="cover-script en-copy">The Wedding Invitation</p>
-    <h1 class="full-km km-copy">ណារ៉ា សិរីបុត្រ <span>♥</span> យឹម សុម៉ាលីន</h1>
-    <h1 class="full-en en-copy">Nara &amp; Somalin</h1>
-    <p class="romanized en-copy">Nara Sereyboth &amp; Yim Somalin</p>
+
+    <div class="cover-names km-copy">
+      <p>ណារ៉ា សិរីបុត្រ</p>
+      <div class="couple-flourish" aria-hidden="true">♥</div>
+      <p>យឹម សុម៉ាលីន</p>
+    </div>
+    <p class="couple-en en-copy">Nara Sereyboth &amp; Yim Somalin</p>
+
     <div class="gold-rule"></div>
     <p class="invite km-copy">សូមគោរពអញ្ជើញចូលរួមក្នុងពិធីអាពាហ៍ពិពាហ៍របស់យើងខ្ញុំ</p>
     <p class="invite en-copy">You are warmly invited to celebrate our wedding.</p>
 
-    <div class="date-line">
-      <span class="km-copy">ថ្ងៃសៅរ៍</span><span class="date-big km-copy">១៩</span><span class="km-copy">ធ្នូ</span><span class="km-copy">២០២៦</span>
-      <span class="en-copy">Saturday · 19 December 2026</span>
+    <div class="date-grid km-copy">
+      <div><small>ថ្ងៃ</small><strong>សៅរ៍</strong></div>
+      <div><small>ទី</small><strong>១៩</strong></div>
+      <div><small>ខែ</small><strong>ធ្នូ</strong></div>
+      <div><small>ឆ្នាំ</small><strong>២០២៦</strong></div>
     </div>
+    <div class="date-grid en-copy">
+      <div><small>DAY</small><strong>Saturday</strong></div>
+      <div><small>DATE</small><strong>19</strong></div>
+      <div><small>MONTH</small><strong>December</strong></div>
+      <div><small>YEAR</small><strong>2026</strong></div>
+    </div>
+
     <p class="lunar km-copy">ថ្ងៃសៅរ៍ ១០កើត ខែមិគសិរ ឆ្នាំមមី អដ្ឋស័ក ព.ស.២៥៧០</p>
     <p class="lunar en-copy">Khmer lunar date: 10 Kheut of Mikasir, Year of the Horse, B.E. 2570</p>
     <p class="venue">មជ្ឈមណ្ឌលមង្គលសេដ្ឋាច័ន្ទ (អាគារ B + C)</p>
-    <a class="map-link" href="https://www.google.com/maps/place/%E1%9E%98%E1%9E%87%E1%9F%92%E1%9E%88%E1%9E%98%E1%9E%8E%E1%9F%92%E1%9E%8C%E1%9E%9B%E1%9E%98%E1%9E%84%E1%9F%92%E1%9E%82%E1%9E%9B%E1%9E%9F%E1%9F%81%E1%9E%8A%E1%9F%92%E1%9E%8B%E1%9E%B6%E1%9E%85%E1%9F%90%E1%9E%93%E1%9F%92%E1%9E%91/@10.5982367,103.5495137,1068m/data=!3m2!1e3!4b1!4m6!3m5!1s0x31080b5418ed38dd:0x94813b17a463614c!8m2!3d10.5982314!4d103.5520886!16s%2Fg%2F11m0qnpq06?entry=ttu&amp;g_ep=EgoyMDI2MTExNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">
+    <a class="map-link" href="https://maps.google.com/?q=10.5982314,103.5520886" target="_blank" rel="noopener noreferrer">
       <span class="km-copy">បើកផែនទី ↗</span><span class="en-copy">Open Google Maps ↗</span>
     </a>
     <p class="scroll km-copy">រំកិលចុះក្រោម<span>⌄</span></p>
@@ -370,6 +596,7 @@ body[data-lang="en"] .km-copy { display:none!important; }
   const stage = document.getElementById("stage");
   const envelope = document.getElementById("envelope");
   const openButton = document.getElementById("openButton");
+  const languageButton = document.getElementById("languageButton");
   let opened = false;
 
   stage.addEventListener("pointermove", event => {
@@ -377,51 +604,47 @@ body[data-lang="en"] .km-copy { display:none!important; }
     const rect = stage.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width - .5;
     const y = (event.clientY - rect.top) / rect.height - .5;
-    envelope.style.setProperty("--rx", `${-y * 7}deg`);
-    envelope.style.setProperty("--ry", `${x * 10}deg`);
-    envelope.style.setProperty("--mx", `${x * 6}px`);
-    envelope.style.setProperty("--my", `${y * 5}px`);
-    envelope.style.setProperty("--lx", `${(x + .5) * 100}%`);
-    envelope.style.setProperty("--ly", `${(y + .5) * 100}%`);
+    envelope.style.setProperty("--move-x", `${x * 6}px`);
+    envelope.style.setProperty("--move-y", `${y * 5}px`);
+    envelope.style.setProperty("--tilt-x", `${-y * 7}deg`);
+    envelope.style.setProperty("--tilt-y", `${x * 10}deg`);
+    envelope.style.setProperty("--light-x", `${(x + .5) * 100}%`);
+    envelope.style.setProperty("--light-y", `${(y + .5) * 100}%`);
   });
 
   stage.addEventListener("pointerleave", () => {
-    ["--rx","--ry","--mx","--my"].forEach(key => envelope.style.setProperty(key,"0"));
-    envelope.style.setProperty("--lx","50%");
-    envelope.style.setProperty("--ly","25%");
+    ["--move-x","--move-y","--tilt-x","--tilt-y"].forEach(name =>
+      envelope.style.setProperty(name, "0")
+    );
+    envelope.style.setProperty("--light-x", "50%");
+    envelope.style.setProperty("--light-y", "25%");
   });
 
   openButton.addEventListener("click", () => {
     if (opened) return;
     opened = true;
     openButton.disabled = true;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const times = reduced
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const t = reduce
       ? {lift:50,flap:80,card:110,behind:130,away:160,cover:220}
       : {lift:520,flap:950,card:2050,behind:2550,away:4300,cover:5500};
 
     opening.classList.add("seal-pressed");
-    setTimeout(() => opening.classList.add("seal-lifted"), times.lift);
-    setTimeout(() => opening.classList.add("flap-open"), times.flap);
-    setTimeout(() => opening.classList.add("card-out"), times.card);
-    setTimeout(() => opening.classList.add("flap-behind"), times.behind);
-    setTimeout(() => opening.classList.add("envelope-away"), times.away);
+    setTimeout(() => opening.classList.add("seal-lifted"), t.lift);
+    setTimeout(() => opening.classList.add("flap-open"), t.flap);
+    setTimeout(() => opening.classList.add("card-out"), t.card);
+    setTimeout(() => opening.classList.add("flap-behind"), t.behind);
+    setTimeout(() => opening.classList.add("envelope-away"), t.away);
     setTimeout(() => {
       opening.classList.add("fade-away");
       setTimeout(() => {
         opening.hidden = true;
         cover.hidden = false;
         requestAnimationFrame(() => cover.classList.add("visible"));
-      }, reduced ? 25 : 850);
-    }, times.cover);
+      }, reduce ? 25 : 850);
+    }, t.cover);
   });
 
-  const languageButton = document.createElement("button");
-  languageButton.className = "language-toggle";
-  languageButton.type = "button";
-  languageButton.textContent = "EN";
-  languageButton.setAttribute("aria-label","Change language");
-  document.body.appendChild(languageButton);
   languageButton.addEventListener("click", () => {
     const lang = document.body.dataset.lang === "km" ? "en" : "km";
     document.body.dataset.lang = lang;
