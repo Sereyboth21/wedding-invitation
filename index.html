@@ -6,218 +6,387 @@
   <meta name="theme-color" content="#8c5c4a">
   <meta name="description" content="Nara Sereyboth and Yim Somalin's wedding invitation">
   <title>Nara Sereyboth &amp; Yim Somalin — Wedding Invitation</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600&family=Moul&family=Moulpali&family=Cormorant+Garamond:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+
   <style>
     :root {
       --accent: #8c5c4a;
       --deep: #392621;
       --dark: #211917;
       --paper: #f7f0e5;
-      --gold: #d3b777;
+      --gold: #d5b978;
       --muted: #d8cabc;
+      --couple-photo: none; /* Later: url("couple.jpg") */
       --khmer: "Kantumruy Pro", "Noto Sans Khmer", sans-serif;
-      --display: "Moul", "Kantumruy Pro", serif;
-      --names: "Moulpali", "Kantumruy Pro", serif;
-      --english: "Cormorant Garamond", Georgia, serif;
+      --moul: "Moul", "Kantumruy Pro", serif;
+      --moulpali: "Moulpali", "Kantumruy Pro", serif;
+      --serif: "Cormorant Garamond", Georgia, serif;
     }
 
     * { box-sizing: border-box; }
-    html { background: var(--dark); scroll-behavior: smooth; }
-    body { margin: 0; color: var(--paper); font-family: var(--khmer); }
+
+    html {
+      background: var(--dark);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--paper);
+      font-family: var(--khmer);
+    }
+
     button, a { font: inherit; }
+
     button:focus-visible, a:focus-visible {
       outline: 3px solid var(--gold);
       outline-offset: 4px;
     }
+
     .hidden { display: none !important; }
 
-    .envelope-screen {
+    .opening-screen {
+      position: relative;
+      isolation: isolate;
       min-height: 100svh;
       display: grid;
       place-items: center;
-      padding: 28px 18px 54px;
-      overflow: hidden;
-      position: relative;
-      isolation: isolate;
+      overflow-x: hidden;
+      overflow-y: auto;
+      padding: 28px 18px 48px;
       text-align: center;
-      background:
-        radial-gradient(ellipse at 50% 80%, rgba(211,183,119,.2), transparent 45%),
+      background-image:
+        linear-gradient(rgba(18,13,11,.70), rgba(18,13,11,.80)),
+        var(--couple-photo),
+        radial-gradient(ellipse at 50% 80%, rgba(211,183,119,.22), transparent 44%),
         linear-gradient(145deg, #211917, #49322c 52%, #261c19);
+      background-position: center;
+      background-size: cover;
       transition: opacity 1s ease, visibility 1s ease;
     }
-    .envelope-screen::before,
-    .envelope-screen::after {
+
+    .opening-screen::before,
+    .opening-screen::after {
       content: "";
       position: absolute;
       z-index: -1;
-      width: min(78vw, 620px);
+      width: min(80vw, 620px);
       aspect-ratio: 1;
-      border: 1px solid rgba(234,216,169,.15);
+      border: 1px solid rgba(234,216,169,.13);
       border-radius: 50%;
       transform: scaleY(.42) rotate(-28deg);
+      pointer-events: none;
     }
-    .envelope-screen::after {
-      width: min(58vw, 470px);
+
+    .opening-screen::after {
+      width: min(58vw, 460px);
       transform: scaleY(.42) rotate(28deg);
     }
-    .intro { width: min(100%, 620px); }
-    .intro-km {
-      margin: 0 0 5px;
-      color: #ead8a9;
-      font: clamp(1rem, 4vw, 1.35rem)/2 var(--display);
-    }
-    .intro-en {
-      margin: 0;
-      color: rgba(255,250,241,.82);
-      font: 500 1rem var(--english);
-      letter-spacing: .18em;
-      text-transform: uppercase;
-    }
-    .envelope-button {
+
+    .opening-content {
+      width: min(100%, 720px);
       position: relative;
+    }
+
+    .heading-km {
+      margin: 0 auto 7px;
+      padding: .25em .1em;
+      color: #ead8a9;
+      font: clamp(1rem, 4vw, 1.55rem)/2 var(--moul);
+    }
+
+    .heading-en {
+      margin: 0 auto;
+      color: #ead8a9;
+      font: clamp(1.3rem, 4vw, 1.8rem) "Pinyon Script", var(--serif);
+    }
+
+    .scene {
+      width: min(90vw, 500px);
+      margin: 28px auto 38px;
+      perspective: 1200px;
+      touch-action: manipulation;
+    }
+
+    .envelope-button {
       display: block;
-      width: min(88vw, 410px);
-      aspect-ratio: 1.47;
-      margin: 42px auto 48px;
+      position: relative;
+      width: min(88vw, 450px);
+      aspect-ratio: 1.06;
+      margin: 0 auto;
       padding: 0;
       border: 0;
       background: transparent;
       cursor: pointer;
-      perspective: 1100px;
       -webkit-tap-highlight-color: transparent;
     }
-    .shadow {
-      position: absolute;
-      left: 8%;
-      bottom: -8%;
-      width: 84%;
-      height: 16%;
-      border-radius: 50%;
-      background: #100d0c;
-      filter: blur(19px);
-      opacity: .6;
-    }
-    .back {
+
+    .envelope-shell {
       position: absolute;
       inset: 0;
-      border-radius: 7px;
-      background: linear-gradient(145deg, #f5ead8, #d8c1a4);
-      box-shadow: 0 22px 46px rgba(0,0,0,.35);
+      display: block;
+      transform:
+        translate3d(var(--move-x, 0px), var(--move-y, 0px), 0)
+        rotateX(var(--tilt-x, 0deg))
+        rotateY(var(--tilt-y, 0deg));
+      transform-style: preserve-3d;
+      transition: transform .22s ease, opacity .8s ease;
+      will-change: transform;
+      filter: drop-shadow(0 24px 27px rgba(0,0,0,.4));
     }
-    .card {
+
+    .env-back {
       position: absolute;
-      z-index: 1;
-      top: 9%;
+      inset: 2%;
+      display: block;
+      overflow: hidden;
+      border: 1px solid rgba(255,235,188,.32);
+      border-radius: 7px;
+      background:
+        radial-gradient(ellipse at 28% 18%, rgba(255,255,255,.18), transparent 44%),
+        repeating-linear-gradient(12deg, rgba(255,255,255,.018) 0 1px, transparent 1px 4px),
+        linear-gradient(145deg, #a36d58, #8c5c4a 55%, #704638);
+      box-shadow: inset 0 0 22px rgba(57,35,27,.2);
+    }
+
+    .env-back::before {
+      content: "";
+      position: absolute;
+      inset: 3%;
+      border: 1px solid rgba(232,205,152,.34);
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    .invite-card {
+      position: absolute;
+      z-index: 2;
+      top: 7%;
       left: 9%;
       right: 9%;
-      height: 82%;
+      height: 84%;
       display: grid;
       place-content: center;
-      gap: 7px;
-      border-radius: 4px;
+      gap: 8px;
+      padding: 20px;
       color: var(--deep);
-      background: #fffaf1;
-      box-shadow: 0 3px 10px rgba(61,40,31,.18);
-      transition: transform 1.5s cubic-bezier(.2,.8,.2,1);
+      background:
+        repeating-linear-gradient(0deg, rgba(128,95,63,.025) 0 1px, transparent 1px 4px),
+        #fff8ea;
+      box-shadow: 0 4px 14px rgba(0,0,0,.22);
+      transition: transform 1.35s cubic-bezier(.2,.8,.2,1);
     }
-    .card small {
+
+    .invite-card small {
       color: #806d60;
-      font: 500 .68rem var(--english);
+      font: 500 .7rem var(--serif);
       letter-spacing: .18em;
       text-transform: uppercase;
     }
-    .card strong {
-      padding: .15em .1em;
+
+    .invite-card strong {
+      padding: .18em .1em .25em;
       color: var(--accent);
-      font: 1rem/2 var(--names);
+      font: clamp(1.1rem, 4vw, 1.5rem)/1.9 var(--moulpali);
     }
-    .card .card-date {
-      font: .82rem var(--english);
-      letter-spacing: .12em;
+
+    .invite-card .card-date {
+      color: #695346;
+      font: 1rem var(--serif);
+      letter-spacing: .13em;
     }
+
     .pocket {
       position: absolute;
-      z-index: 2;
-      inset: 0;
+      z-index: 3;
+      inset: 2%;
+      display: block;
       overflow: hidden;
       border-radius: 7px;
-      background: linear-gradient(145deg, #dfc6aa, #c7a88c);
+      background: linear-gradient(145deg, #9b6652, #79503f);
     }
+
     .pocket::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(255,255,255,.22), transparent 45%);
-      clip-path: polygon(0 0, 50% 57%, 100% 0, 100% 100%, 0 100%);
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.17), transparent 43%),
+        linear-gradient(225deg, rgba(48,27,20,.16), transparent 45%);
+      clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
     }
+
     .pocket::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(35deg, #ead9c4, #d3b99c);
+      background: linear-gradient(30deg, #8c5c4a, #b17d62);
       clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      filter: drop-shadow(0 -4px 5px rgba(45,28,22,.22));
     }
-    .flap {
+
+    .corner-flourish {
       position: absolute;
       z-index: 4;
-      top: 0;
-      left: 0;
-      width: 100%;
+      bottom: 7%;
+      color: rgba(232,205,152,.68);
+      font: 2.2rem var(--serif);
+      text-shadow: 0 1px 3px rgba(40,22,17,.5);
+      pointer-events: none;
+    }
+
+    .corner-flourish.left { left: 7%; transform: rotate(-35deg); }
+    .corner-flourish.right { right: 7%; transform: scaleX(-1) rotate(-35deg); }
+
+    .flap {
+      position: absolute;
+      z-index: 5;
+      top: 2%;
+      left: 2%;
+      width: 96%;
       height: 61%;
+      display: block;
       transform-origin: 50% 0;
       transform-style: preserve-3d;
-      transition: transform 1.4s cubic-bezier(.34,.04,.2,1);
+      transition: transform 1.3s cubic-bezier(.34,.04,.2,1);
     }
-    .flap-front, .flap-back {
+
+    .flap-face, .flap-back {
       position: absolute;
       inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       backface-visibility: hidden;
     }
-    .flap-front {
-      background: linear-gradient(145deg, #f2e5d3, #d9c3a8);
-      filter: drop-shadow(0 5px 5px rgba(58,37,28,.2));
+
+    .flap-face {
+      padding: 6% 8% 0;
+      color: #f1dfb0;
+      background:
+        radial-gradient(ellipse at 50% 18%, rgba(255,255,255,.2), transparent 50%),
+        repeating-linear-gradient(8deg, rgba(255,255,255,.025) 0 1px, transparent 1px 5px),
+        linear-gradient(145deg, #a36d58, #8c5c4a 62%, #714737);
+      filter: drop-shadow(0 6px 7px rgba(37,22,17,.35));
     }
+
+    .flap-face::before {
+      content: "";
+      position: absolute;
+      inset: 5% 6% 18%;
+      border: 1px solid rgba(236,211,160,.4);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      pointer-events: none;
+    }
+
     .flap-back {
-      background: #ead9c4;
+      background: linear-gradient(145deg, #f0dfc7, #d9bea0);
       transform: rotateX(180deg);
     }
+
+    .crest {
+      margin-top: 7%;
+      color: #f1dfb0;
+      font-size: clamp(1rem, 3vw, 1.5rem);
+      line-height: 1;
+      text-shadow: 0 2px 4px rgba(51,30,21,.5);
+    }
+
+    .name-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(8px, 3vw, 18px);
+      margin-top: 5%;
+      padding: .2em .1em .35em;
+      color: #f2dfad;
+      font: clamp(2rem, 8vw, 3.5rem)/1.7 var(--moulpali);
+      text-shadow: 0 2px 5px rgba(43,25,17,.65), 0 0 9px rgba(238,206,133,.3);
+    }
+
+    .name-logo .join {
+      color: #e7c980;
+      font: .75em var(--serif);
+    }
+
     .seal {
       position: absolute;
-      z-index: 5;
-      top: 47%;
+      z-index: 6;
+      top: 56%;
       left: 50%;
+      width: clamp(58px, 16vw, 82px);
+      aspect-ratio: 1;
       display: grid;
       place-items: center;
-      width: 60px;
-      aspect-ratio: 1;
-      border: 2px solid rgba(255,235,188,.65);
-      border-radius: 48% 52% 46% 54%;
-      color: #f6e7c1;
-      background: radial-gradient(circle at 34% 28%, #d8b974, #9e7543 65%, #705032);
-      box-shadow: 0 3px 12px rgba(56,34,19,.36), inset 0 1px 3px rgba(255,248,214,.55);
-      font: 1rem var(--english);
+      border: 2px solid rgba(255,239,190,.72);
+      border-radius: 46% 54% 50% 48%;
+      color: #f6e8c5;
+      background:
+        radial-gradient(circle at 32% 27%, #e0c67e, #b28b4e 58%, #765532);
+      box-shadow: 0 5px 12px rgba(44,27,18,.45), inset 0 1px 5px rgba(255,248,216,.75);
+      font: 1.4rem var(--serif);
       transform: translate(-50%,-50%);
-      transition: transform .6s ease, opacity .5s ease;
+      transition: transform .5s ease, opacity .5s ease;
     }
-    .open-label {
+
+    .seal::before {
+      content: "";
       position: absolute;
-      top: calc(100% + 15px);
-      left: 0;
-      width: 100%;
+      inset: 7px;
+      border: 1px solid rgba(255,242,206,.62);
+      border-radius: inherit;
+    }
+
+    .mouse-glow {
+      position: absolute;
+      z-index: 7;
+      inset: 2%;
+      border-radius: 7px;
+      pointer-events: none;
+      background: radial-gradient(circle at var(--light-x,50%) var(--light-y,30%), rgba(255,242,206,.18), transparent 43%);
+      mix-blend-mode: screen;
+    }
+
+    .open-hint {
+      margin: 0;
       color: rgba(255,250,241,.78);
-      font-size: .84rem;
-      line-height: 1.8;
+      font-size: .9rem;
+      line-height: 1.9;
     }
-    .envelope-screen.is-opening .flap { transform: rotateX(180deg); }
-    .envelope-screen.is-opening .card { transform: translateY(-125px); }
-    .envelope-screen.is-opening .seal {
+
+    .opening-screen.is-opening .seal {
+      animation: seal-lift .75s .1s ease forwards;
+    }
+
+    .opening-screen.is-opening .flap {
+      transform: rotateX(180deg);
+      transition-delay: .6s;
+    }
+
+    .opening-screen.flap-behind .flap { z-index: 1; }
+
+    .opening-screen.is-opening .invite-card {
+      transform: translateY(-94%) translateZ(28px);
+      transition-delay: 1.55s;
+    }
+
+    .opening-screen.is-opening .envelope-shell {
       opacity: 0;
-      transform: translate(60px,-120px) rotate(25deg) scale(.7);
+      transform: translate3d(0, 38px, 0) scale(.92);
+      transition: transform .8s 3.15s, opacity .8s 3.15s;
     }
-    .envelope-screen.is-away {
+
+    @keyframes seal-lift {
+      0% { transform: translate(-50%,-50%) scale(1); }
+      45% { transform: translate(-50%,-66%) scale(1.1); }
+      100% { transform: translate(90%,-240%) rotate(28deg) scale(.65); opacity: 0; }
+    }
+
+    .opening-screen.is-gone {
       position: absolute;
       inset: 0;
       min-height: 0;
@@ -226,51 +395,65 @@
       pointer-events: none;
     }
 
-    .cover {
+    .cover-screen {
       position: absolute;
       inset: 0;
       min-height: 100svh;
       display: grid;
       place-items: center;
-      padding: 88px 24px 42px;
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;
+      padding: 84px 25px 38px;
       text-align: center;
       opacity: 0;
       visibility: hidden;
-      background:
-        radial-gradient(ellipse at 50% 38%, rgba(211,183,119,.23), transparent 40%),
+      background-image:
+        linear-gradient(rgba(30,21,18,.78), rgba(35,24,20,.84)),
+        var(--couple-photo),
+        radial-gradient(ellipse at 50% 40%, rgba(211,183,119,.25), transparent 42%),
         linear-gradient(145deg, #241a18, #4b3029 55%, #2d201d);
+      background-position: center;
+      background-size: cover;
       transition: opacity 1s ease, visibility 1s ease;
     }
-    .cover.is-visible {
+
+    .cover-screen.is-visible {
       position: relative;
       opacity: 1;
       visibility: visible;
     }
-    .cover::before, .cover::after {
+
+    .cover-screen::before, .cover-screen::after {
       content: "";
       position: absolute;
       inset: 14px;
       border: 1px solid rgba(234,216,169,.28);
       pointer-events: none;
     }
-    .cover::after { inset: 21px; border-color: rgba(234,216,169,.13); }
+
+    .cover-screen::after {
+      inset: 21px;
+      border-color: rgba(234,216,169,.13);
+    }
+
     .topbar {
       position: absolute;
       z-index: 2;
-      top: 25px;
+      top: 23px;
       left: 28px;
       right: 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
-    .mini-mark {
+
+    .mini-logo {
       color: #ead8a9;
-      font: .95rem/1.9 var(--names);
+      font: .95rem/1.8 var(--moulpali);
       text-decoration: none;
     }
-    .language {
+
+    .language-button {
       padding: 7px 14px;
       border: 1px solid rgba(234,216,169,.55);
       border-radius: 999px;
@@ -278,51 +461,63 @@
       background: rgba(255,250,241,.08);
       cursor: pointer;
     }
-    .cover-inner { width: min(100%, 760px); position: relative; z-index: 1; }
-    .crest { color: var(--gold); font-size: 1.65rem; margin-bottom: 9px; }
-    .cover-kicker {
+
+    .cover-content {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 760px);
+      margin: auto;
+    }
+
+    .cover-km {
       margin: 0 auto 8px;
       padding: .25em .1em;
       color: #ead8a9;
-      font: clamp(.9rem, 3vw, 1.15rem)/2 var(--display);
+      font: clamp(.95rem, 3vw, 1.2rem)/2 var(--moul);
     }
-    .small-caps {
+
+    .cover-en {
       margin: 0 auto 15px;
       color: var(--muted);
-      font: 500 .82rem var(--english);
+      font: 500 .9rem var(--serif);
       letter-spacing: .2em;
       text-transform: uppercase;
     }
-    .couple-km {
+
+    .full-names-km {
       margin: 0 auto;
-      padding: .18em .12em .25em;
+      padding: .18em .12em .3em;
       color: #fff5df;
-      font: clamp(1.9rem, 7vw, 3.5rem)/1.9 var(--names);
+      font: clamp(1.8rem, 7vw, 3.4rem)/1.9 var(--moulpali);
     }
-    .couple-en {
+
+    .full-names-en {
       margin: 4px auto 0;
-      padding: .12em 0;
       color: #fff5df;
-      font: clamp(2rem, 8vw, 4rem)/1.25 "Pinyon Script", var(--english);
+      font: clamp(2rem, 8vw, 4rem)/1.25 "Pinyon Script", var(--serif);
     }
-    .full-names {
+
+    .romanized-names {
       margin: 7px auto 0;
       color: var(--muted);
-      font: 500 1rem var(--english);
+      font: 500 1rem var(--serif);
       letter-spacing: .04em;
     }
+
     .rule {
       width: 110px;
       height: 1px;
-      margin: 18px auto;
+      margin: 17px auto;
       background: linear-gradient(90deg, transparent, var(--gold), transparent);
     }
-    .invite {
+
+    .invite-line {
       margin: 0 auto 15px;
       color: #f7f0e5;
       font-size: .98rem;
       line-height: 2;
     }
+
     .date {
       display: inline-flex;
       align-items: center;
@@ -333,22 +528,26 @@
       border-top: 1px solid rgba(234,216,169,.5);
       border-bottom: 1px solid rgba(234,216,169,.5);
       color: #fff5df;
-      font-family: var(--english);
+      font-family: var(--serif);
     }
+
     .date-day { font-size: 2rem; }
     .date-month { font-size: .9rem; letter-spacing: .12em; text-transform: uppercase; }
+
     .venue-label {
       margin: 0 auto 6px;
       color: var(--muted);
-      font-size: .82rem;
+      font-size: .83rem;
     }
+
     .venue {
-      margin: 0 auto;
       max-width: 38em;
+      margin: 0 auto;
       color: #fff5df;
       font-size: .98rem;
       line-height: 2;
     }
+
     .map-link {
       display: inline-block;
       margin-top: 11px;
@@ -359,85 +558,118 @@
       text-decoration: none;
       font-size: .85rem;
     }
+
     .countdown {
-      margin: 22px auto 0;
+      margin: 21px auto 0;
       color: var(--muted);
       font-size: .85rem;
       line-height: 1.8;
     }
+
     .countdown strong {
       display: block;
       color: #ead8a9;
-      font: 500 1.7rem var(--english);
+      font: 500 1.7rem var(--serif);
     }
+
     @media (max-width: 520px) {
-      .envelope-button { width: min(88vw, 370px); margin-top: 34px; }
-      .cover { padding: 78px 27px 30px; }
-      .cover::before { inset: 10px; }
-      .cover::after { inset: 17px; }
+      .opening-screen { padding-inline: 15px; }
+      .scene { width: 94vw; margin: 24px auto 30px; }
+      .envelope-button { width: min(88vw, 410px); }
+      .cover-screen { padding: 76px 25px 30px; }
       .topbar { top: 18px; left: 27px; right: 27px; }
       .rule { margin: 13px auto; }
       .date { margin-bottom: 12px; }
-      .countdown { margin-top: 16px; }
+      .countdown { margin-top: 15px; }
     }
+
+    @media (max-height: 650px) and (min-width: 521px) {
+      .opening-screen, .cover-screen { padding-top: 55px; padding-bottom: 24px; }
+      .scene { margin-block: 17px 22px; }
+      .rule { margin-block: 11px; }
+    }
+
+    @media (hover: none) {
+      .envelope-shell { transition-duration: .35s; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         scroll-behavior: auto !important;
         animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
       }
     }
   </style>
 </head>
+
 <body>
   <main>
-    <section class="envelope-screen" id="envelopeScreen" aria-label="Wedding invitation envelope">
-      <div class="intro">
-        <p class="intro-km">សិរីសួស្តីអាពាហ៍ពិពាហ៍</p>
-        <p class="intro-en">The Wedding Invitation</p>
+    <section class="opening-screen" id="opening">
+      <div class="opening-content">
+        <p class="heading-km">សិរីសួស្តីអាពាហ៍ពិពាហ៍</p>
+        <p class="heading-en">The Wedding Invitation</p>
 
-        <button class="envelope-button" id="openInvitation" type="button"
-                aria-label="បើកសំបុត្រអញ្ជើញ">
-          <span class="shadow" aria-hidden="true"></span>
-          <span class="back" aria-hidden="true"></span>
-          <span class="card" aria-hidden="true">
-            <small>The wedding of</small>
-            <strong>ណារ៉ា សិរីបុត្រ &amp; យឹម សុម៉ាលីន</strong>
-            <span class="card-date">19 · 12 · 2026</span>
-          </span>
-          <span class="pocket" aria-hidden="true"></span>
-          <span class="flap" aria-hidden="true">
-            <span class="flap-front"></span>
-            <span class="flap-back"></span>
-          </span>
-          <span class="seal" aria-hidden="true">N ♥ S</span>
-          <span class="open-label">ប៉ះដើម្បីបើកសំបុត្រ</span>
-        </button>
+        <div class="scene" id="scene">
+          <button class="envelope-button" id="openButton" type="button"
+                  aria-label="បើកសំបុត្រអញ្ជើញ">
+            <span class="envelope-shell" id="envelope">
+              <span class="env-back" aria-hidden="true"></span>
 
-        <p class="intro-km">សូមបើកសំបុត្រអញ្ជើញ</p>
+              <span class="invite-card" aria-hidden="true">
+                <small>The wedding of</small>
+                <strong>បុត្រ <span class="join">♥</span> លីន</strong>
+                <span class="card-date">19 · 12 · 2026</span>
+              </span>
+
+              <span class="pocket" aria-hidden="true"></span>
+              <span class="corner-flourish left" aria-hidden="true">❧</span>
+              <span class="corner-flourish right" aria-hidden="true">❧</span>
+
+              <span class="flap" aria-hidden="true">
+                <span class="flap-face">
+                  <span class="crest">✥</span>
+                  <span class="name-logo">
+                    <span>បុត្រ</span><span class="join">♥</span><span>លីន</span>
+                  </span>
+                </span>
+                <span class="flap-back"></span>
+              </span>
+
+              <span class="seal" aria-hidden="true">✥</span>
+              <span class="mouse-glow" aria-hidden="true"></span>
+            </span>
+          </button>
+        </div>
+
+        <p class="open-hint">ប៉ះ ឬ ចុចលើស្រោមសំបុត្រ ដើម្បីបើក</p>
       </div>
     </section>
 
-    <section class="cover" id="cover" aria-label="Wedding invitation cover">
+    <section class="cover-screen" id="cover" aria-label="Wedding invitation cover">
       <header class="topbar">
-        <a class="mini-mark" href="#cover">ណារ៉ា &amp; សុម៉ាលីន</a>
-        <button class="language" id="languageToggle" type="button" aria-label="Switch to English">EN</button>
+        <a class="mini-logo km" href="#cover">បុត្រ &amp; លីន</a>
+        <a class="mini-logo en hidden" href="#cover">Buth &amp; Lin</a>
+        <button class="language-button" id="languageButton" type="button">EN</button>
       </header>
 
-      <div class="cover-inner">
+      <div class="cover-content">
         <div class="crest" aria-hidden="true">✥</div>
-        <p class="cover-kicker km">សិរីសួស្តីអាពាហ៍ពិពាហ៍</p>
-        <p class="small-caps km">The Wedding Invitation</p>
-        <p class="cover-kicker en hidden">The Wedding Invitation</p>
-        <p class="small-caps en hidden">With joyful hearts</p>
 
-        <h1 class="couple-km km">ណារ៉ា សិរីបុត្រ <span style="color:#d3b777">♥</span> យឹម សុម៉ាលីន</h1>
-        <h1 class="couple-en en hidden">Nara &amp; Somalin</h1>
-        <p class="full-names en hidden">Nara Sereyboth &amp; Yim Somalin</p>
+        <p class="cover-km km">សិរីសួស្តីអាពាហ៍ពិពាហ៍</p>
+        <p class="cover-en km">The Wedding Invitation</p>
+        <p class="cover-km en hidden">The Wedding Invitation</p>
+        <p class="cover-en en hidden">With joyful hearts</p>
+
+        <h1 class="full-names-km km">ណារ៉ា សិរីបុត្រ <span style="color:#d5b978">♥</span> យឹម សុម៉ាលីន</h1>
+        <h1 class="full-names-en en hidden">Nara &amp; Somalin</h1>
+        <p class="romanized-names en hidden">Nara Sereyboth &amp; Yim Somalin</p>
 
         <div class="rule" aria-hidden="true"></div>
-        <p class="invite km">សូមគោរពអញ្ជើញចូលរួមក្នុងពិធីអាពាហ៍ពិពាហ៍របស់យើងខ្ញុំ</p>
-        <p class="invite en hidden">You are warmly invited to celebrate our wedding.</p>
+
+        <p class="invite-line km">សូមគោរពអញ្ជើញចូលរួមក្នុងពិធីអាពាហ៍ពិពាហ៍របស់យើងខ្ញុំ</p>
+        <p class="invite-line en hidden">You are warmly invited to celebrate our wedding.</p>
 
         <div class="date km">
           <span class="date-day">១៩</span><span class="date-month">ធ្នូ</span><span>២០២៦</span>
@@ -449,6 +681,7 @@
         <p class="venue-label km">ទីតាំងពិធី</p>
         <p class="venue-label en hidden">Wedding venue</p>
         <p class="venue">មជ្ឈមណ្ឌលមង្គលសេដ្ឋាច័ន្ទ (អាគារ B + C)</p>
+
         <a class="map-link km" id="mapKm" target="_blank" rel="noopener noreferrer">មើលផែនទី ↗</a>
         <a class="map-link en hidden" id="mapEn" target="_blank" rel="noopener noreferrer">Open map ↗</a>
 
@@ -459,37 +692,65 @@
   </main>
 
   <script>
-    const envelope = document.getElementById("envelopeScreen");
+    const opening = document.getElementById("opening");
     const cover = document.getElementById("cover");
-    const openButton = document.getElementById("openInvitation");
-    const languageButton = document.getElementById("languageToggle");
+    const scene = document.getElementById("scene");
+    const envelope = document.getElementById("envelope");
+    const openButton = document.getElementById("openButton");
+    const languageButton = document.getElementById("languageButton");
+    let opened = false;
     let language = "km";
 
+    scene.addEventListener("pointermove", event => {
+      if (event.pointerType !== "mouse" || opened) return;
+
+      const box = scene.getBoundingClientRect();
+      const x = (event.clientX - box.left) / box.width - 0.5;
+      const y = (event.clientY - box.top) / box.height - 0.5;
+
+      envelope.style.setProperty("--tilt-x", `${-y * 9}deg`);
+      envelope.style.setProperty("--tilt-y", `${x * 12}deg`);
+      envelope.style.setProperty("--move-x", `${x * 8}px`);
+      envelope.style.setProperty("--move-y", `${y * 7}px`);
+      envelope.style.setProperty("--light-x", `${(x + 0.5) * 100}%`);
+      envelope.style.setProperty("--light-y", `${(y + 0.5) * 100}%`);
+    });
+
+    scene.addEventListener("pointerleave", () => {
+      envelope.style.setProperty("--tilt-x", "0deg");
+      envelope.style.setProperty("--tilt-y", "0deg");
+      envelope.style.setProperty("--move-x", "0px");
+      envelope.style.setProperty("--move-y", "0px");
+      envelope.style.setProperty("--light-x", "50%");
+      envelope.style.setProperty("--light-y", "30%");
+    });
+
     openButton.addEventListener("click", () => {
-      if (envelope.classList.contains("is-opening")) return;
-      envelope.classList.add("is-opening");
-      const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 100 : 2700;
+      if (opened) return;
+      opened = true;
+      opening.classList.add("is-opening");
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.setTimeout(() => opening.classList.add("flap-behind"), reducedMotion ? 50 : 2100);
       window.setTimeout(() => {
-        envelope.classList.add("is-away");
+        opening.classList.add("is-gone");
         cover.classList.add("is-visible");
         window.scrollTo(0, 0);
-      }, delay);
+      }, reducedMotion ? 120 : 4700);
     });
 
     languageButton.addEventListener("click", () => {
       language = language === "km" ? "en" : "km";
       document.documentElement.lang = language;
-      document.querySelectorAll(".km").forEach(el =>
-        el.classList.toggle("hidden", language !== "km")
+
+      document.querySelectorAll(".km").forEach(element =>
+        element.classList.toggle("hidden", language !== "km")
       );
-      document.querySelectorAll(".en").forEach(el =>
-        el.classList.toggle("hidden", language !== "en")
+      document.querySelectorAll(".en").forEach(element =>
+        element.classList.toggle("hidden", language !== "en")
       );
+
       languageButton.textContent = language === "km" ? "EN" : "ខ្មែរ";
-      languageButton.setAttribute(
-        "aria-label",
-        language === "km" ? "Switch to English" : "ប្ដូរទៅភាសាខ្មែរ"
-      );
     });
 
     const venue = "មជ្ឈមណ្ឌលមង្គលសេដ្ឋាច័ន្ទ (អាគារ B + C)";
@@ -504,6 +765,7 @@
         String(days).replace(/[0-9]/g, digit => "០១២៣៤៥៦៧៨៩"[Number(digit)]);
       document.getElementById("daysEn").textContent = days;
     }
+
     updateCountdown();
     window.setInterval(updateCountdown, 60000);
   </script>
